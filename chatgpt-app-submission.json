@@ -3920,30 +3920,6 @@
         "destructive_justification": "Does not delete, overwrite, revoke access, or send an irreversible action."
       }
     },
-    "macro_protocol_health": {
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justifications": {
-        "read_only_justification": "Retrieves or computes macro protocol health information without changing Opsphere or provider state.",
-        "open_world_justification": "Does not change public internet state or write to an external third-party system.",
-        "destructive_justification": "Does not delete, overwrite, revoke access, or send an irreversible action."
-      }
-    },
-    "macro_protocol_release_check": {
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justifications": {
-        "read_only_justification": "Retrieves or computes macro protocol release check information without changing Opsphere or provider state.",
-        "open_world_justification": "Does not change public internet state or write to an external third-party system.",
-        "destructive_justification": "Does not delete, overwrite, revoke access, or send an irreversible action."
-      }
-    },
     "macro_release_business_impact": {
       "annotations": {
         "readOnlyHint": true,
@@ -4254,90 +4230,6 @@
         "read_only_justification": "Sends a digest through configured Slack, email, or webhook delivery channels.",
         "open_world_justification": "Sends the digest to external Slack, email, or webhook destinations.",
         "destructive_justification": "Sends messages to configured recipients and delivery cannot be recalled after success."
-      }
-    },
-    "onchain_artifact_coherence": {
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justifications": {
-        "read_only_justification": "Retrieves or computes onchain artifact coherence information without changing Opsphere or provider state.",
-        "open_world_justification": "Does not change public internet state or write to an external third-party system.",
-        "destructive_justification": "Does not delete, overwrite, revoke access, or send an irreversible action."
-      }
-    },
-    "onchain_indexer_lag": {
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justifications": {
-        "read_only_justification": "Retrieves or computes onchain indexer lag information without changing Opsphere or provider state.",
-        "open_world_justification": "Does not change public internet state or write to an external third-party system.",
-        "destructive_justification": "Does not delete, overwrite, revoke access, or send an irreversible action."
-      }
-    },
-    "onchain_oracle_freshness": {
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justifications": {
-        "read_only_justification": "Retrieves or computes onchain oracle freshness information without changing Opsphere or provider state.",
-        "open_world_justification": "Does not change public internet state or write to an external third-party system.",
-        "destructive_justification": "Does not delete, overwrite, revoke access, or send an irreversible action."
-      }
-    },
-    "onchain_program_or_contract_info": {
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justifications": {
-        "read_only_justification": "Retrieves or computes onchain program or contract info information without changing Opsphere or provider state.",
-        "open_world_justification": "Does not change public internet state or write to an external third-party system.",
-        "destructive_justification": "Does not delete, overwrite, revoke access, or send an irreversible action."
-      }
-    },
-    "onchain_release_correlation": {
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justifications": {
-        "read_only_justification": "Retrieves or computes onchain release correlation information without changing Opsphere or provider state.",
-        "open_world_justification": "Does not change public internet state or write to an external third-party system.",
-        "destructive_justification": "Does not delete, overwrite, revoke access, or send an irreversible action."
-      }
-    },
-    "onchain_rpc_health": {
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justifications": {
-        "read_only_justification": "Retrieves or computes onchain rpc health information without changing Opsphere or provider state.",
-        "open_world_justification": "Does not change public internet state or write to an external third-party system.",
-        "destructive_justification": "Does not delete, overwrite, revoke access, or send an irreversible action."
-      }
-    },
-    "onchain_upgrade_authority": {
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justifications": {
-        "read_only_justification": "Retrieves or computes onchain upgrade authority information without changing Opsphere or provider state.",
-        "open_world_justification": "Does not change public internet state or write to an external third-party system.",
-        "destructive_justification": "Does not delete, overwrite, revoke access, or send an irreversible action."
       }
     },
     "ops_account_link_start": {
@@ -5780,30 +5672,6 @@
         "destructive_justification": "Does not delete, overwrite, revoke access, or send an irreversible action."
       }
     },
-    "vercel_deployment_diagnose": {
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justifications": {
-        "read_only_justification": "Retrieves or computes vercel deployment diagnose information without changing Opsphere or provider state.",
-        "open_world_justification": "Does not change public internet state or write to an external third-party system.",
-        "destructive_justification": "Does not delete, overwrite, revoke access, or send an irreversible action."
-      }
-    },
-    "vercel_deployment_get": {
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justifications": {
-        "read_only_justification": "Retrieves or computes vercel deployment get information without changing Opsphere or provider state.",
-        "open_world_justification": "Does not change public internet state or write to an external third-party system.",
-        "destructive_justification": "Does not delete, overwrite, revoke access, or send an irreversible action."
-      }
-    },
     "vercel_deployment_logs": {
       "annotations": {
         "readOnlyHint": true,
@@ -5896,18 +5764,6 @@
       },
       "justifications": {
         "read_only_justification": "Retrieves or computes vercel projects list information without changing Opsphere or provider state.",
-        "open_world_justification": "Does not change public internet state or write to an external third-party system.",
-        "destructive_justification": "Does not delete, overwrite, revoke access, or send an irreversible action."
-      }
-    },
-    "vercel_runtime_logs_search": {
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "justifications": {
-        "read_only_justification": "Retrieves or computes vercel runtime logs search information without changing Opsphere or provider state.",
         "open_world_justification": "Does not change public internet state or write to an external third-party system.",
         "destructive_justification": "Does not delete, overwrite, revoke access, or send an irreversible action."
       }
