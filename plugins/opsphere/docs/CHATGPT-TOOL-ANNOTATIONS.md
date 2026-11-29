@@ -6,8 +6,8 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 - `destructiveHint`: puede borrar, sobrescribir, revocar o ejecutar una acción irreversible.
 - `openWorldHint`: puede cambiar un sistema público o un tercero externo.
 
-- Tools auditadas: 484
-- Solo lectura: 420
+- Tools auditadas: 496
+- Solo lectura: 432
 - Con efectos o cambios de estado: 64
 - Destructivas o irreversibles: 35
 - Cambian sistemas públicos o externos: 19
@@ -341,6 +341,8 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `macro_env_health` | true | false | false | Solo consulta | Permitida |
 | `macro_organic_seo_pack` | true | false | false | Solo consulta | Permitida |
 | `macro_outage_triage` | true | false | false | Solo consulta | Permitida |
+| `macro_protocol_health` | true | false | false | Solo consulta | Permitida |
+| `macro_protocol_release_check` | true | false | false | Solo consulta | Permitida |
 | `macro_release_business_impact` | true | false | false | Solo consulta | Permitida |
 | `macro_seo_technical_diagnostic` | true | false | false | Solo consulta | Permitida |
 | `macro_tracking_integrity_audit` | true | false | false | Solo consulta | Permitida |
@@ -367,6 +369,13 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `observability_daily_digest` | true | false | false | Solo consulta | Permitida |
 | `observability_query` | true | false | false | Solo consulta | Permitida |
 | `observability_trigger_digest` | false | true | true | Cambio externo o irreversible | Bloqueada |
+| `onchain_artifact_coherence` | true | false | false | Solo consulta | Permitida |
+| `onchain_indexer_lag` | true | false | false | Solo consulta | Permitida |
+| `onchain_oracle_freshness` | true | false | false | Solo consulta | Permitida |
+| `onchain_program_or_contract_info` | true | false | false | Solo consulta | Permitida |
+| `onchain_release_correlation` | true | false | false | Solo consulta | Permitida |
+| `onchain_rpc_health` | true | false | false | Solo consulta | Permitida |
+| `onchain_upgrade_authority` | true | false | false | Solo consulta | Permitida |
 | `ops_account_link_start` | true | false | false | Solo consulta | Permitida |
 | `ops_account_unlink` | false | true | false | Sobrescribe, elimina o revoca estado privado | Bloqueada |
 | `ops_accounts_list` | true | false | false | Solo consulta | Permitida |
@@ -487,6 +496,8 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `trello_cards_recent` | true | false | false | Solo consulta | Permitida |
 | `trello_cards_search` | true | false | false | Solo consulta | Permitida |
 | `trello_members_me` | true | false | false | Solo consulta | Permitida |
+| `vercel_deployment_diagnose` | true | false | false | Solo consulta | Permitida |
+| `vercel_deployment_get` | true | false | false | Solo consulta | Permitida |
 | `vercel_deployment_logs` | true | false | false | Solo consulta | Permitida |
 | `vercel_deploys_latest` | true | false | false | Solo consulta | Permitida |
 | `vercel_env_diff` | true | false | false | Solo consulta | Permitida |
@@ -495,6 +506,7 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `vercel_env_sources` | true | false | false | Solo consulta | Permitida |
 | `vercel_project_status` | true | false | false | Solo consulta | Permitida |
 | `vercel_projects_list` | true | false | false | Solo consulta | Permitida |
+| `vercel_runtime_logs_search` | true | false | false | Solo consulta | Permitida |
 | `xray_test_create` | false | true | false | Sobrescribe, elimina o revoca estado privado | Bloqueada |
 | `xray_test_get` | true | false | false | Solo consulta | Permitida |
 | `xray_test_steps_update` | false | true | false | Sobrescribe, elimina o revoca estado privado | Bloqueada |
