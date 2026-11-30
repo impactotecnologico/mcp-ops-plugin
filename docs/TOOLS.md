@@ -328,9 +328,22 @@ List the most recent deployments for a project.
 ---
 
 ### `vercel_deployment_logs`
-Build and runtime log events for a deployment (latest or explicit `deploymentId`).
+Build log events for a deployment (latest or explicit `deploymentId`).
 
 **Example**: _"Show build logs for the latest storefront-prod deploy"_
+
+---
+
+### `vercel_deployment_get`
+Inspect a selected deployment's state, failure reason and Git metadata reported by Vercel.
+
+### `vercel_deployment_diagnose`
+Combine deployment details and bounded build events into an evidence-based diagnosis. This does not independently verify GitHub checks or application health.
+
+### `vercel_runtime_logs_search`
+Read a bounded runtime log snapshot for a selected deployment, with local time, level and message filters. Provider permissions and retention apply; an empty snapshot is not proof of health or a complete historical search.
+
+Availability depends on the current plan, workspace configuration and gateway release. Check the tools advertised by the connected workspace before use.
 
 ---
 
