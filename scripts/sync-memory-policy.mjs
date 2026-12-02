@@ -37,15 +37,24 @@ const LEGACY_SHORT_SENTENCES = [
 
 /** Retired guidance rewritten identically in every variant (root sources already carry the new text). */
 const NO_RETRY =
-  '2. **If empty** → do not retry with synonyms: retrieval is already hybrid (semantic + lexical, Spanish and English). Search again only for a materially new symptom, service, repo or environment (see the Operational memory policy below).';
+  '2. **If empty** → rephrase at most once with different concrete tokens (service, hostname, environment), then stop. Search again only for a materially new symptom, service, repo or environment (see the Operational memory policy below).';
+/** Pre-release v1 wording that overstated hybrid retrieval; rewritten to the current guidance. */
+const PREVIOUS_NO_RETRY = /2\. \*\*If empty\*\* → do not retry with synonyms: retrieval is already hybrid[^\n]*/g;
+const ONCE =
+  'run it once, or reuse the `memory_context` already returned by `investigation_open` or a macro; if nothing useful comes back, rephrase at most once (see the Operational memory policy below); treat results as hints, not live truth.';
 const REUSE =
   'search once or reuse the `memory_context` already returned (see the Operational memory policy below); treat results as hints, not live truth.';
 export const PROSE_REPLACEMENTS = [
   [/2\. \*\*If empty results\*\* → reformulate \*\*once\*\*[^\n]*/g, NO_RETRY],
   [/2\. \*\*If empty\*\* → reformulate \*\*once\*\*[^\n]*/g, NO_RETRY],
+  [PREVIOUS_NO_RETRY, NO_RETRY],
+  [
+    /run it once, or reuse the `memory_context` already returned by `investigation_open` or a macro \(see the Operational memory policy below\); an empty result is a valid answer, not a reason to retry; treat results as hints, not live truth\./g,
+    ONCE,
+  ],
   [
     /if `items` is empty, retry \*\*once\*\* with hostname\/service\/env tokens \(gateway also expands synonyms server-side\); treat results as hints, not live truth\./g,
-    'run it once, or reuse the `memory_context` already returned by `investigation_open` or a macro (see the Operational memory policy below); an empty result is a valid answer, not a reason to retry; treat results as hints, not live truth.',
+    ONCE,
   ],
   [
     /(`memory_search` with `scopes: \[[^\]]*\]` when memory tools (?:are enabled|exist); )treat results as hints, not live truth\./g,

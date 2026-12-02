@@ -71,6 +71,11 @@ test('no variant keeps the retired retry-with-synonyms guidance', () => {
     /reformulate \*\*once\*\*/i,
     /retry \*\*once\*\* with hostname/i,
     /gateway auto-retries with synonym expansion/i,
+    // Pre-release v1 claims the gateway does not support.
+    /retrieval is already hybrid/i,
+    /never retry with synonyms/i,
+    /scope_unresolved/,
+    /not a reason to retry/i,
   ];
   for (const file of walk()) {
     const text = read(file);
@@ -84,10 +89,10 @@ test('the policy states the non-negotiables', () => {
   const block = canonicalBlock();
   for (const required of [
     'Search once',
-    'do not retry with synonyms',
-    'scope_unresolved',
+    'at most once',
     'never as proof of current state',
-    'memory:<id>@r<revision>',
+    'memory:<id>',
+    'only when the result gives a revision',
     'Never invent references',
     'no raw logs, no secrets',
   ]) {
