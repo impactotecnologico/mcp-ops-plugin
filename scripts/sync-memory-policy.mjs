@@ -44,7 +44,14 @@ const ONCE =
   'run it once, or reuse the `memory_context` already returned by `investigation_open` or a macro; if nothing useful comes back, rephrase at most once (see the Operational memory policy below); treat results as hints, not live truth.';
 const REUSE =
   'search once or reuse the `memory_context` already returned (see the Operational memory policy below); treat results as hints, not live truth.';
+/** Old step 3 saved without asking; it now defers to the approval rule. */
+const STORE_ON_APPROVAL =
+  '3. **After** a useful investigation → offer to save a **short** summary; call `memory_store` only if the user approves (no raw logs, no secrets; see the Operational memory policy below).';
 export const PROSE_REPLACEMENTS = [
+  [
+    /3\. \*\*After\*\* a useful investigation → `memory_store` with a \*\*short\*\* summary \(no raw logs, no secrets\)\./g,
+    STORE_ON_APPROVAL,
+  ],
   [/2\. \*\*If empty results\*\* → reformulate \*\*once\*\*[^\n]*/g, NO_RETRY],
   [/2\. \*\*If empty\*\* → reformulate \*\*once\*\*[^\n]*/g, NO_RETRY],
   [PREVIOUS_NO_RETRY, NO_RETRY],

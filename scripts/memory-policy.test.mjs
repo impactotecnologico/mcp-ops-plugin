@@ -76,6 +76,8 @@ test('no variant keeps the retired retry-with-synonyms guidance', () => {
     /never retry with synonyms/i,
     /scope_unresolved/,
     /not a reason to retry/i,
+    // Saving without approval contradicts the approval rule.
+    /a useful investigation → `memory_store`/,
   ];
   for (const file of walk()) {
     const text = read(file);
@@ -95,6 +97,10 @@ test('the policy states the non-negotiables', () => {
     'only when the result gives a revision',
     'Never invent references',
     'no raw logs, no secrets',
+    'only when the user approves',
+    'include_memory_precedents=true',
+    'integer `revision`',
+    '`tenant`',
   ]) {
     assert.ok(block.toLowerCase().includes(required.toLowerCase()), `policy mentions: ${required}`);
   }
