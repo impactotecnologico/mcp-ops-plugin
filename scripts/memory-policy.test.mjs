@@ -90,7 +90,9 @@ test('no variant keeps the retired retry-with-synonyms guidance', () => {
 test('the policy states the non-negotiables', () => {
   const block = canonicalBlock();
   for (const required of [
-    'Search once',
+    'at most two searches per symptom',
+    'two `memory_search` calls in total',
+    'unrelated count as an answer',
     'at most once',
     'never as proof of current state',
     'memory:<id>',
