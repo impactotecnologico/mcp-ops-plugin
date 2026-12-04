@@ -99,6 +99,7 @@ test('the policy states the non-negotiables', () => {
     'only when the result gives a revision',
     'Never invent references',
     'no raw logs, no secrets',
+    'not even when the user confirms',
     'only when the user approves',
     'include_memory_precedents=true',
     'integer `revision`',
