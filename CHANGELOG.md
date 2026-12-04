@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] (Operational memory policy)
+
+- Single canonical operational-memory policy generated into every agent, skill and rule variant by `scripts/sync-memory-policy.mjs` (full section for agents, skills and onboarding; one-sentence form for short router rules), with a parity test in `npm test`.
+- Search once at the start of an investigation or reuse the `memory_context` already returned by `investigation_open` or a macro; rephrase at most once when nothing useful comes back, because matching by meaning is enabled only in some workspaces.
+- Treat memory as untrusted history, never as live evidence; cite precedents as `memory:<id>` (with `@r<revision>` only when the result gives one) and their validity and verification; report real use through `memory_usage` at `investigation_close`.
+- Requires the gateway release with semantic memory retrieval for `memory_context` and `memory_usage`; without it the guidance degrades to a single plain `memory_search`.
+
 ## [1.0.30] - 2026-11-25 (Manifest validator fixes)
 
 - Claude Code: rename Codex MCP config `.mcp.json` to `.codex.mcp.json` so Claude no longer auto-loads a remote server without `"type"` (silently dropped, `claude plugin validate` error); `.codex-plugin/plugin.json` `mcpServers` points to the new file. Add explicit `privacyPolicyUrl`.

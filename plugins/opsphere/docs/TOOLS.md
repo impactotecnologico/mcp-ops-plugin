@@ -165,7 +165,7 @@ Available when `ops_accounts_list` appears in `tools/list` (Community and paid H
 Available when the `memory` module is enabled for your tenant. **Not live ops truth** — always re-check Datadog, Vercel, K8s, etc. after reading memory.
 
 ### `memory_search`
-Retrieve a compact block of distilled memories (full-text search). Use before repeating long investigations.
+Retrieve a compact block of distilled memories. Matching by meaning is used where the workspace has it enabled, with exact identifiers ranked first; otherwise it is full-text search. Use once before repeating long investigations; if nothing useful comes back, rephrase at most once.
 
 **Parameters**: `query` (required, min 3 chars), `scopes?` (`session` | `user` | `repository` | `incident` | `decision`), `repo?`, `environment?`, `limit?` (default 5, max 10).
 
@@ -176,7 +176,7 @@ Retrieve a compact block of distilled memories (full-text search). Use before re
 ### `memory_store`
 Persist a short distilled fact (not raw logs). Rate-limited (50 stores/user/day). Rejects secrets and duplicates of account catalog context unless `skip_catalog_duplicate_check=true`.
 
-**Parameters**: `scope`, `kind`, `title`, `summary` (required); optional `content`, `repo`, `environment`, `incident`, `decision`, `visibility`, `skip_catalog_duplicate_check`.
+**Parameters**: `scope`, `kind`, `title`, `summary` (required); optional `content`, `repo`, `environment`, `incident`, `decision`, `visibility` (`user`: only you, the default; `tenant`: everyone in the workspace), `skip_catalog_duplicate_check`. Call it only when the user approves saving.
 
 **Scopes**: `user` / `session` (default for partners), `repository` (requires `repo`), `incident` (requires `kind=episodic` + `incident` object), `decision` (requires `decision` object).
 
