@@ -1240,6 +1240,19 @@ Pass `environment` as `staging` or `prod` (default `prod`). Do not ask the user 
 
 ---
 
+## Kairo Security
+
+Requires the workspace bearer token `KAIRO_TOKEN`. The gateway calls only `https://app.kairo.security/mcp`. The module stays off until the workspace enables it. Availability also depends on the plan: Community does not include these tools. Developer and Team include them when the module is on. Enterprise and Custom inherit them. Use the live `tools/list` for the active workspace.
+
+Both tools are read-only. A missing total stays unknown. A review covers a release only when a returned commit SHA matches `deployed_commit`. If Kairo does not offer the tool, the result is capability unavailable, not an empty list.
+
+| Tool | Purpose |
+|------|---------|
+| `kairo_findings_list` | Open findings by default, at most 25 rows, with the provider-reported total and the scan versus pull request breakdown |
+| `kairo_pr_findings` | Latest review for one `owner/repo`, including findings, links, and whether the review covers the deployed commit |
+
+---
+
 ## Plan-gated tools
 
 The following categories may be available when their individual tools are included in the current plan and their tenant modules/integrations are configured:
