@@ -6,8 +6,8 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 - `destructiveHint`: puede borrar, sobrescribir, revocar o ejecutar una acción irreversible.
 - `openWorldHint`: puede cambiar un sistema público o un tercero externo.
 
-- Tools auditadas: 496
-- Solo lectura: 432
+- Tools auditadas: 525
+- Solo lectura: 461
 - Con efectos o cambios de estado: 64
 - Destructivas o irreversibles: 35
 - Cambian sistemas públicos o externos: 19
@@ -49,6 +49,7 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `aws_bedrock_knowledge_base_retrieve` | true | false | false | Solo consulta | Permitida |
 | `aws_bedrock_knowledge_bases_list` | true | false | false | Solo consulta | Permitida |
 | `aws_bedrock_metrics_summary` | true | false | false | Solo consulta | Permitida |
+| `aws_budget_status` | true | false | false | Solo consulta | Permitida |
 | `aws_cli_query` | true | false | false | Solo consulta | Permitida |
 | `aws_cloudwatch_log_groups_list` | true | false | false | Solo consulta | Permitida |
 | `aws_cloudwatch_log_streams_list` | true | false | false | Solo consulta | Permitida |
@@ -58,6 +59,14 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `aws_cloudwatch_logs_search` | true | false | false | Solo consulta | Permitida |
 | `aws_codeartifact_packages` | true | false | false | Solo consulta | Permitida |
 | `aws_codeartifact_versions` | true | false | false | Solo consulta | Permitida |
+| `aws_cost_account_summary` | true | false | false | Solo consulta | Permitida |
+| `aws_cost_anomalies_list` | true | false | false | Solo consulta | Permitida |
+| `aws_cost_by_service` | true | false | false | Solo consulta | Permitida |
+| `aws_cost_by_tag` | true | false | false | Solo consulta | Permitida |
+| `aws_cost_compare_periods` | true | false | false | Solo consulta | Permitida |
+| `aws_cost_daily_trend` | true | false | false | Solo consulta | Permitida |
+| `aws_cost_forecast` | true | false | false | Solo consulta | Permitida |
+| `aws_cost_record_types` | true | false | false | Solo consulta | Permitida |
 | `aws_dynamodb_describe_table` | true | false | false | Solo consulta | Permitida |
 | `aws_dynamodb_query` | true | false | false | Solo consulta | Permitida |
 | `aws_ecr_images` | true | false | false | Solo consulta | Permitida |
@@ -80,9 +89,12 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `azure_ai_deployment_status` | true | false | false | Solo consulta | Permitida |
 | `azure_ai_deployments` | true | false | false | Solo consulta | Permitida |
 | `azure_blob_find` | true | false | false | Solo consulta | Permitida |
+| `azure_budget_status` | true | false | false | Solo consulta | Permitida |
 | `azure_cli_query` | true | false | false | Solo consulta | Permitida |
 | `azure_copilot_agent_status` | true | false | false | Solo consulta | Permitida |
 | `azure_copilot_agents` | true | false | false | Solo consulta | Permitida |
+| `azure_cost_breakdown` | true | false | false | Solo consulta | Permitida |
+| `azure_cost_summary` | true | false | false | Solo consulta | Permitida |
 | `azure_devops_pipeline_run_get` | true | false | false | Solo consulta | Permitida |
 | `azure_devops_pipelines_latest` | true | false | false | Solo consulta | Permitida |
 | `azure_devops_projects` | true | false | false | Solo consulta | Permitida |
@@ -128,6 +140,7 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `bb_pr_search` | true | false | false | Solo consulta | Permitida |
 | `bb_repos_list` | true | false | false | Solo consulta | Permitida |
 | `bb_tags_list` | true | false | false | Solo consulta | Permitida |
+| `bb_usage_summary` | true | false | false | Solo consulta | Permitida |
 | `cert_status` | true | false | false | Solo consulta | Permitida |
 | `cf_account_ruleset_entrypoint_get` | true | false | false | Solo consulta | Permitida |
 | `cf_account_ruleset_get` | true | false | false | Solo consulta | Permitida |
@@ -215,6 +228,8 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `dd_monitors_lookup` | true | false | false | Solo consulta | Permitida |
 | `dd_synthetics_results` | true | false | false | Solo consulta | Permitida |
 | `dd_synthetics_summary` | true | false | false | Solo consulta | Permitida |
+| `dd_usage_breakdown` | true | false | false | Solo consulta | Permitida |
+| `dd_usage_summary` | true | false | false | Solo consulta | Permitida |
 | `dd_waf_bots` | true | false | false | Solo consulta | Permitida |
 | `deployment_status` | true | false | false | Solo consulta | Permitida |
 | `dns_lookup` | true | false | false | Solo consulta | Permitida |
@@ -244,6 +259,8 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `ghe_actions_latest` | true | false | false | Solo consulta | Permitida |
 | `ghe_actions_latest_jobs` | true | false | false | Solo consulta | Permitida |
 | `ghe_actions_latest_logs` | true | false | false | Solo consulta | Permitida |
+| `ghe_actions_usage` | true | false | false | Solo consulta | Permitida |
+| `ghe_billing_summary` | true | false | false | Solo consulta | Permitida |
 | `ghe_branches_list` | true | false | false | Solo consulta | Permitida |
 | `ghe_commits_list` | true | false | false | Solo consulta | Permitida |
 | `ghe_org_repos` | true | false | false | Solo consulta | Permitida |
@@ -257,7 +274,9 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `ghe_workflow_dispatch` | false | true | true | Cambio externo o irreversible | Bloqueada |
 | `ghe_workflow_list` | true | false | false | Solo consulta | Permitida |
 | `ghe_workflow_runs_list` | true | false | false | Solo consulta | Permitida |
+| `gl_billing_summary` | true | false | false | Solo consulta | Permitida |
 | `gl_branches_list` | true | false | false | Solo consulta | Permitida |
+| `gl_ci_usage` | true | false | false | Solo consulta | Permitida |
 | `gl_commits_list` | true | false | false | Solo consulta | Permitida |
 | `gl_mr_changes` | true | false | false | Solo consulta | Permitida |
 | `gl_mr_commits` | true | false | false | Solo consulta | Permitida |
@@ -275,6 +294,8 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `grafana_alert_rules_list` | true | false | false | Solo consulta | Permitida |
 | `grafana_alerts_firing` | true | false | false | Solo consulta | Permitida |
 | `grafana_annotations_list` | true | false | false | Solo consulta | Permitida |
+| `grafana_cloud_usage_breakdown` | true | false | false | Solo consulta | Permitida |
+| `grafana_cloud_usage_summary` | true | false | false | Solo consulta | Permitida |
 | `grafana_dashboard_get` | true | false | false | Solo consulta | Permitida |
 | `grafana_dashboard_panel_promql` | true | false | false | Solo consulta | Permitida |
 | `grafana_dashboards_search` | true | false | false | Solo consulta | Permitida |
@@ -335,7 +356,10 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `k8s_replicasets_list` | true | false | false | Solo consulta | Permitida |
 | `k8s_resource_yaml` | true | false | false | Solo consulta | Permitida |
 | `k8s_rollout_history` | true | false | false | Solo consulta | Permitida |
+| `kairo_findings_list` | true | false | false | Solo consulta | Permitida |
+| `kairo_pr_findings` | true | false | false | Solo consulta | Permitida |
 | `macro_cf_ecom_abuse_triage` | true | false | false | Solo consulta | Permitida |
+| `macro_cost_overview` | true | false | false | Solo consulta | Permitida |
 | `macro_digital_experience_overview` | true | false | false | Solo consulta | Permitida |
 | `macro_endpoint_health` | true | false | false | Solo consulta | Permitida |
 | `macro_env_health` | true | false | false | Solo consulta | Permitida |
@@ -379,6 +403,7 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `ops_account_link_start` | true | false | false | Solo consulta | Permitida |
 | `ops_account_unlink` | false | true | false | Sobrescribe, elimina o revoca estado privado | Bloqueada |
 | `ops_accounts_list` | true | false | false | Solo consulta | Permitida |
+| `ops_automation_runs_list` | true | false | false | Solo consulta | Permitida |
 | `ops_configure_integration` | false | true | false | Sobrescribe, elimina o revoca estado privado | Permitida |
 | `ops_context_close` | false | false | false | Cambia estado privado de forma acotada | Permitida |
 | `ops_context_open` | false | true | false | Sobrescribe, elimina o revoca estado privado | Permitida |
@@ -453,6 +478,8 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `sentry_projects_stats` | true | false | false | Solo consulta | Permitida |
 | `sentry_release_detail` | true | false | false | Solo consulta | Permitida |
 | `sentry_sessions_by_release` | true | false | false | Solo consulta | Permitida |
+| `sentry_usage_breakdown` | true | false | false | Solo consulta | Permitida |
+| `sentry_usage_summary` | true | false | false | Solo consulta | Permitida |
 | `sq_analyses_latest` | true | false | false | Solo consulta | Permitida |
 | `sq_branches_list` | true | false | false | Solo consulta | Permitida |
 | `sq_duplications_show` | true | false | false | Solo consulta | Permitida |
@@ -496,6 +523,7 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `trello_cards_recent` | true | false | false | Solo consulta | Permitida |
 | `trello_cards_search` | true | false | false | Solo consulta | Permitida |
 | `trello_members_me` | true | false | false | Solo consulta | Permitida |
+| `vercel_billing_summary` | true | false | false | Solo consulta | Permitida |
 | `vercel_deployment_diagnose` | true | false | false | Solo consulta | Permitida |
 | `vercel_deployment_get` | true | false | false | Solo consulta | Permitida |
 | `vercel_deployment_logs` | true | false | false | Solo consulta | Permitida |
@@ -507,6 +535,7 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `vercel_project_status` | true | false | false | Solo consulta | Permitida |
 | `vercel_projects_list` | true | false | false | Solo consulta | Permitida |
 | `vercel_runtime_logs_search` | true | false | false | Solo consulta | Permitida |
+| `vercel_usage_breakdown` | true | false | false | Solo consulta | Permitida |
 | `xray_test_create` | false | true | false | Sobrescribe, elimina o revoca estado privado | Bloqueada |
 | `xray_test_get` | true | false | false | Solo consulta | Permitida |
 | `xray_test_steps_update` | false | true | false | Sobrescribe, elimina o revoca estado privado | Bloqueada |
