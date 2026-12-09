@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.31] - 2026-12-09 (Skills and subagent inventory)
+
+- Document the canonical catalog: **18** root `skills/` and **6** `agents/` (4 operational + 2 QA) in [docs/PLUGIN-INVENTORY.md](docs/PLUGIN-INVENTORY.md).
+- Add `scripts/plugin-inventory.test.mjs` to CI so `agents/` and `skills/` stay aligned with the inventory.
+- Refresh README, INSTALL, Claude plugin notes, and `rules/onboarding-guide.mdc` (replace outdated “11 skills / 4 subagents / 16 skills” wording).
+- Distribution versions: Cursor **1.0.31**, Codex **1.0.25**, Claude Code **1.0.19**.
+
 ## [Unreleased] (Operational memory policy)
 
 - Single canonical operational-memory policy generated into every agent, skill and rule variant by `scripts/sync-memory-policy.mjs` (full section for agents, skills and onboarding; one-sentence form for short router rules), with a parity test in `npm test`.
