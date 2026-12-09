@@ -142,7 +142,7 @@ See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for common issues.
 
 ## Codex / ChatGPT
 
-Opsphere ships a **Codex plugin** manifest at `.codex-plugin/plugin.json` (version **1.0.19**, separate from Cursor). Both clients use the same gateway: `https://mcp-cursor.opsphere.io/mcp`. Skills under `skills/` are shared (including **`link-account`**, **`open-work-context`**, **`qa-test-investigation`**, and **`qa-release-readiness`**).
+Opsphere ships a **Codex plugin** manifest at `.codex-plugin/plugin.json` (version **1.0.25**, separate from Cursor). Both clients use the same gateway: `https://mcp-cursor.opsphere.io/mcp`. The root plugin has **18** skills and **6** subagents — see [PLUGIN-INVENTORY.md](./PLUGIN-INVENTORY.md). Skills are shared across clients (including **`link-account`**, **`open-work-context`**, **`qa-test-investigation`**, and **`qa-release-readiness`**).
 
 ### Codex CLI (recommended path)
 

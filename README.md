@@ -2,9 +2,9 @@
 
 > Query logs, diagnose incidents, check deploys, and manage your infrastructure — without leaving the IDE.
 
-[![Cursor plugin](https://img.shields.io/badge/Cursor-1.0.30-blue)](https://github.com/opsphere-io/opsphere-plugin/releases)
-[![Codex plugin](https://img.shields.io/badge/Codex-1.0.24-teal)](https://github.com/opsphere-io/opsphere-plugin/releases)
-[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-1.0.18-orange)](https://github.com/opsphere-io/opsphere-plugin/releases)
+[![Cursor plugin](https://img.shields.io/badge/Cursor-1.0.31-blue)](https://github.com/opsphere-io/opsphere-plugin/releases)
+[![Codex plugin](https://img.shields.io/badge/Codex-1.0.25-teal)](https://github.com/opsphere-io/opsphere-plugin/releases)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-1.0.19-orange)](https://github.com/opsphere-io/opsphere-plugin/releases)
 [![OpenCode package](https://img.shields.io/badge/OpenCode-1.0.2-lightgrey)](https://github.com/opsphere-io/opsphere-plugin)
 [![Antigravity package](https://img.shields.io/badge/Antigravity-1.0.2-lightgrey)](https://github.com/opsphere-io/opsphere-plugin)
 [![Copilot package](https://img.shields.io/badge/Copilot%20CLI-1.0.2-lightgrey)](https://github.com/opsphere-io/opsphere-plugin)
@@ -459,7 +459,7 @@ See [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) for the full guide.
 
 ## Codex / ChatGPT
 
-Opsphere is also packaged as a **Codex plugin** (same remote gateway as Cursor). Version **1.0.24** lives in `.codex-plugin/plugin.json` — independent from the Cursor marketplace version in `.cursor-plugin/plugin.json`.
+Opsphere is also packaged as a **Codex plugin** (same remote gateway as Cursor). Version **1.0.25** lives in `.codex-plugin/plugin.json` — independent from the Cursor marketplace version in `.cursor-plugin/plugin.json`.
 
 ### Quick start (Codex CLI)
 
@@ -485,9 +485,17 @@ Verify: ask Codex to call **`ops_my_usage`** or use **`@configure-integration`**
 | `@set-work-context` | Account work context (Team plans) |
 | `@configure-deployment-catalog` | Deployment sources (Community vs Team) |
 | `@run-macro-workflows` | Team/Enterprise macro workflows |
+| `@plan-and-usage` | Plan limits and conversational usage summary |
+| `@link-account` | Link external organization workspaces (paid) |
+| `@open-work-context` | Switch to a linked external workspace (paid) |
+| `@reconnect` | Recover stale MCP OAuth sessions |
+| `@qa-test-investigation` | QA cases and bug evidence |
+| `@qa-release-readiness` | Traceable release go/no-go |
 | `@noibu-analytics` | Noibu store health (Store Pulse text), KPIs, domains, issues (`preset: checkout`, broker aliases, console links) — OAuth in Admin (module `noibu`); see `skills/noibu-analytics/references/opsphere-broker-aliases.md` |
 
-Cursor **agents** (`/outage-triage`, etc.) map to the first four skills above; keep `agents/` and ported skills in sync when editing.
+Codex validates **14** of the **18** root skills in CI; the full catalog is in [docs/PLUGIN-INVENTORY.md](docs/PLUGIN-INVENTORY.md).
+
+**Subagents** (`agents/`, six read-only) are separate from skills: `/outage-triage`, `/endpoint-health`, `/ci-investigator`, `/postmortem-writer`, `/qa-test-investigator`, `/qa-release-readiness` (Claude: `@opsphere:<name>`). Keep `agents/` and `skills/` in sync when editing; several names overlap by design.
 
 Full install paths (desktop marketplace, troubleshooting): **[docs/INSTALL.md](docs/INSTALL.md#codex--chatgpt)** · **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md#codex--chatgpt-cli)** · Codex client README: **[opsphere-codex/](opsphere-codex/README.md)**
 
@@ -495,7 +503,7 @@ Full install paths (desktop marketplace, troubleshooting): **[docs/INSTALL.md](d
 
 ## Claude Code
 
-Opsphere is also packaged as a **Claude Code plugin** (same remote gateway as Cursor and Codex). Version **1.0.18** lives in `.claude-plugin/plugin.json` — independent from the Cursor and Codex manifest versions. MCP configuration is a dedicated `.claude.mcp.json` (Claude requires `"type": "http"` and a camelCase `oauth.clientId`; it is **not** compatible with Codex's `.codex.mcp.json`).
+Opsphere is also packaged as a **Claude Code plugin** (same remote gateway as Cursor and Codex). Version **1.0.19** lives in `.claude-plugin/plugin.json` — independent from the Cursor and Codex manifest versions. MCP configuration is a dedicated `.claude.mcp.json` (Claude requires `"type": "http"` and a camelCase `oauth.clientId`; it is **not** compatible with Codex's `.codex.mcp.json`).
 
 ### Quick start (Claude Code CLI)
 
@@ -534,7 +542,7 @@ The manifest `name: opsphere` namespaces every skill and subagent:
 | Connect MCP | Settings → Extensions | `codex mcp login` | `/mcp` or `claude mcp login opsphere` |
 | Reload after edits | Reload Window | new Codex task | `/reload-plugins` |
 
-The plugin includes 16 `skills/` and 6 `agents/`; the portable Warp, OpenCode, Antigravity and Copilot packages include the 10 operational skills that apply there. Claude Code has no always-on rule mechanism (unlike Cursor's [`rules/onboarding-guide.mdc`](rules/onboarding-guide.mdc)); the closest substitute is [`skills/opsphere-onboarding/SKILL.md`](skills/opsphere-onboarding/SKILL.md), invoked with `/opsphere:opsphere-onboarding`.
+The repository root ships **18** portable `skills/` and **6** `agents/` ([inventory](docs/PLUGIN-INVENTORY.md)). Warp, OpenCode, Antigravity, and Copilot packages include subsets (for example Warp documents **12** skill folders in [`opsphere-warp/agents/catalog.md`](opsphere-warp/agents/catalog.md)). Claude Code has no always-on rule mechanism (unlike Cursor's [`rules/onboarding-guide.mdc`](rules/onboarding-guide.mdc)); the closest substitute is [`skills/opsphere-onboarding/SKILL.md`](skills/opsphere-onboarding/SKILL.md), invoked with `/opsphere:opsphere-onboarding`.
 
 Claude Code client README: **[opsphere-claude/](opsphere-claude/README.md)**.
 
@@ -571,6 +579,7 @@ Removing the plugin does not automatically delete your Opsphere account or serve
 - **Support**: [contact@opsphere.io](mailto:contact@opsphere.io)
 - **Architecture (remote MCP)**: [docs/REMOTE-MCP-ARCHITECTURE.md](docs/REMOTE-MCP-ARCHITECTURE.md)
 - **Codex publish (Fase 5)**: [docs/PRE-PUBLISH-AUDIT.md](docs/PRE-PUBLISH-AUDIT.md) · [docs/CODEX-TEST-CASES.md](docs/CODEX-TEST-CASES.md)
+- **Skills & subagents inventory**: [docs/PLUGIN-INVENTORY.md](docs/PLUGIN-INVENTORY.md)
 - **Plans & subagents**: [docs/PLANS.md](docs/PLANS.md)
 - **Tool reference**: [docs/TOOLS.md](docs/TOOLS.md)
 - **Security & Trust**: [SECURITY.md](SECURITY.md) · [docs/SECURITY-AND-TRUST.md](docs/SECURITY-AND-TRUST.md)

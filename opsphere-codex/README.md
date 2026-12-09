@@ -95,7 +95,7 @@ The plugin detail page in these shots uses the Spanish ChatGPT UI. Labels below 
 
 **2. Check MCP and skills.** **Servidores MCP** shows **1** server, **Opsphere**, with the toggle on. **Habilidades** shows **16** skills. This shot is the first half: CI Investigation through Opsphere Onboarding, with Plan and Usage starting at the bottom.
 
-![ChatGPT plugin page showing one Opsphere MCP server enabled and the first half of 16 skills](../assets/screenshots/codex-plugin-capabilities.png)
+![ChatGPT plugin page showing one Opsphere MCP server enabled and the first half of the Codex skill list](../assets/screenshots/codex-plugin-capabilities.png)
 
 **3. Read the rest of the skills and plugin info.** The list continues from Plan and Usage through Set Work Context. **Información** lists capabilities **Interactive, Read**, developer **Opsphere**, category **Developer Tools** and version **1.0.20** (the version in [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json)).
 

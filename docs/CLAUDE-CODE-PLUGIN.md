@@ -51,9 +51,9 @@ Documento operativo para añadir un **tercer host** al bundle `mcp-ops-plugin`, 
 
 | Directorio | Cantidad | Notas |
 |------------|----------|-------|
-| `skills/` | 11 skills (`SKILL.md`) | Auto-descubiertos por Claude en la raíz del plugin |
+| `skills/` | 18 skills (`SKILL.md`) | Auto-descubiertos por Claude en la raíz del plugin; ver [PLUGIN-INVENTORY.md](./PLUGIN-INVENTORY.md) |
 | `commands/` | 6 comandos legacy | Claude los carga igual que skills con namespace |
-| `agents/` | 4 subagents | Ver frontmatter más abajo |
+| `agents/` | 6 subagents (4 operativos + 2 QA) | Ver [PLUGIN-INVENTORY.md](./PLUGIN-INVENTORY.md) y frontmatter en cada `agents/*.md` |
 | `rules/onboarding-guide.mdc` | 1 regla always-on | **Solo Cursor** — no tiene equivalente en Claude |
 
 ### CI actual

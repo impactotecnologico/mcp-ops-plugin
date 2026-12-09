@@ -424,7 +424,7 @@ If `memory_*` tools are missing from `tools/list`, do not invent them or infer t
 
 ## Subagent delegation
 
-Opsphere ships read-only subagents in `agents/`. They are visible to all plans in Cursor; **plan gating** is enforced inside each subagent and by these rules.
+Opsphere ships **six** read-only subagents in `agents/` (four operational runbooks plus two QA agents — see [docs/PLUGIN-INVENTORY.md](../docs/PLUGIN-INVENTORY.md)). They are visible to all plans in Cursor; **plan gating** is enforced inside each subagent and by these rules.
 
 ### Before delegating (mandatory when plan is unknown)
 
