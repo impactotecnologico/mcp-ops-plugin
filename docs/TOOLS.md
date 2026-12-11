@@ -1218,9 +1218,9 @@ Read-only Management API diagnostics. The module is off until the tenant enables
 
 ## Protocol operations
 
-Read-only EVM and Solana checks against the profile an admin stores for the tenant. The whole `protocol-ops` module is on or off together. Developer tenants start with it on. Team, Enterprise and Custom start with it off. Community does not include it. The Developer plan ceiling for counted tools is 259. EVM uses Chainlink feeds; Solana uses Pyth price accounts and the same tool names.
+Read-only EVM and Solana checks against the profile an admin stores for the tenant. The whole `protocol-ops` module is on or off together. Developer tenants start with it on. Team, Enterprise and Custom start with it off. Community does not include it. EVM uses Chainlink feeds. Solana uses Pyth price accounts, the BPF loader, ELF artifacts and slot cursors, under the same tool names.
 
-The gateway reads only addresses from that profile. It calls the tenant's public HTTPS RPC and rejects `eth_send*`, `debug_*` and `trace_*`. A stored RPC URL is never returned. Solana is accepted in the profile and answered with `UNSUPPORTED_CHAIN_FAMILY` until that adapter exists.
+The gateway reads only addresses from that profile. It calls the tenant's public HTTPS RPC and rejects `eth_send*`, `debug_*`, `trace_*`, Solana `sendTransaction` and other write methods. A stored RPC URL is never returned. `onchain_artifact_coherence` compares the registered hash with EVM bytecode or a Solana ELF. It does not call Pinata. When the profile records a CID and the Pinata module is enabled, call `pinata_pin_status` as a separate tool.
 
 An artifact or upgrade-authority mismatch is a successful result with a verdict (`match`, `mismatch`, `inconclusive`, `aligned`, `drift` or `partial`). It is not a transport error.
 
@@ -1228,10 +1228,10 @@ An artifact or upgrade-authority mismatch is a successful result with a verdict 
 |------|---------|
 | `onchain_rpc_health` | Compare the configured public RPC endpoints and their chain head |
 | `onchain_program_or_contract_info` | Read code and proxy metadata for one registered contract |
-| `onchain_upgrade_authority` | Read the EIP-1967 implementation and admin of a registered proxy |
-| `onchain_artifact_coherence` | Compare deployed bytecode with the expected checksum or tag |
-| `onchain_oracle_freshness` | Report Chainlink feed age against the configured maximum |
-| `onchain_indexer_lag` | Compare the chain head with a block number from an existing read-only credential |
+| `onchain_upgrade_authority` | Read the EIP-1967 implementation and admin, or the Solana BPF loader authority, of a registered program |
+| `onchain_artifact_coherence` | Compare deployed EVM bytecode or Solana ELF with the expected checksum or tag |
+| `onchain_oracle_freshness` | Report Chainlink or Pyth feed age against the configured maximum, using the block or the slot |
+| `onchain_indexer_lag` | Compare the chain head with a block or slot cursor from an existing read-only credential |
 | `onchain_release_correlation` | Compare a release tag and on-chain address, and name the build variable such as `NEXT_PUBLIC_PROGRAM_ID` |
 | `macro_protocol_health` | Read the profile, head, contracts, feeds and indexer together |
 | `macro_protocol_release_check` | Check one configured service against its expected tag and address |
@@ -1250,6 +1250,31 @@ Both tools are read-only. A missing total stays unknown. A review covers a relea
 |------|---------|
 | `kairo_findings_list` | Open findings by default, at most 25 rows, with the provider-reported total and the scan versus pull request breakdown |
 | `kairo_pr_findings` | Latest review for one `owner/repo`, including findings, links, and whether the review covers the deployed commit |
+
+---
+
+## Helius
+
+Read-only lookups against `https://api.helius.xyz`. The module does not replace `onchain_rpc_health` and does not sign, transfer, or edit webhooks. Community and Developer do not include these tools. Team includes them. Enterprise and Custom inherit them. The module stays off until the workspace enables it. The API key is never returned.
+
+| Tool | Purpose |
+|------|---------|
+| `helius_asset` | DAS-style asset metadata and authorities for one mint or id. No transfer |
+| `helius_transactions` | Enriched transactions for one address, at most 25 rows |
+| `helius_webhook_list` | Webhook ids and counts for the API key. No create or delete, and no webhook URL or secret |
+
+---
+
+## Pinata
+
+Read-only lookups against `https://api.pinata.cloud`. The JWT or API key is never returned. Community and Developer do not include these tools. Team includes them. Enterprise and Custom inherit them. The module stays off until the workspace enables it.
+
+| Tool | Purpose |
+|------|---------|
+| `pinata_pin_status` | Whether a CID is pinned, and its status |
+| `pinata_file_get` | File name, size and mime type. The bytes are not downloaded |
+
+`onchain_artifact_coherence` does not call these tools.
 
 ---
 
