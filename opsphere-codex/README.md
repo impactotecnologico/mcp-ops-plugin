@@ -127,3 +127,16 @@ are specifications until executed with the dedicated account; supply reviewer
 credentials and the real demonstration recording through the portal before review.
 Keep those credentials outside the package. Changes to package metadata and skills
 require a ZIP update; gateway tool scans are managed separately.
+
+For an initial upload to a new listing, build the CIMD variant with:
+
+```sh
+npm run package:openai -- --new-listing --output-dir /absolute/path/to/release
+```
+
+Upload the ZIP with the `-new-listing-cimd` suffix from the Platform Plugins
+list. It uses the Opsphere package name and declares CIMD at the same MCP URL.
+Use the callback and client metadata document from the new connection panel.
+If Platform requests a different domain-verification token on a hostname
+already serving a challenge, follow the eligible-origin options in the
+submission guide before changing that response.

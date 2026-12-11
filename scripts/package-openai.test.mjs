@@ -12,17 +12,46 @@ test('public ZIP is reproducible, complete, and isolated from desktop/client con
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'openai-package-test-'));
   const desktop = fs.readFileSync(path.join(root, '.codex.mcp.json'));
   try {
-    const run = name => execFileSync(process.execPath, [
-      path.join(root, 'scripts/package-openai.mjs'), '--output-dir', path.join(tmp, name),
+    const run = (name, ...options) => execFileSync(process.execPath, [
+      path.join(root, 'scripts/package-openai.mjs'), '--output-dir', path.join(tmp, name), ...options,
     ], { encoding: 'utf8' }).trim();
     const first = run('a');
     const second = run('b');
     assert.deepEqual(fs.readFileSync(first), fs.readFileSync(second));
-    const entries = JSON.parse(execFileSync('python3', ['-c', [
+    const readEntries = zip => JSON.parse(execFileSync('python3', ['-c', [
       'import zipfile,json,sys',
       'with zipfile.ZipFile(sys.argv[1]) as z:',
       ' print(json.dumps({n:z.read(n).decode() for n in z.namelist() if not n.endswith(".svg")}))',
-    ].join('\n'), first], { encoding: 'utf8' }));
+    ].join('\n'), zip], { encoding: 'utf8' }));
+    const entries = readEntries(first);
+    const newListing = run('a', '--new-listing');
+    assert.match(newListing, /-new-listing-cimd\.zip$/);
+    assert.deepEqual(fs.readFileSync(newListing), fs.readFileSync(run('b', '--new-listing')));
+    assert.deepEqual(fs.readFileSync(first), fs.readFileSync(second));
+    const initialEntries = readEntries(newListing);
+    const initialManifest = JSON.parse(initialEntries['.codex-plugin/plugin.json']);
+    assert.equal(initialManifest.name, 'opsphere');
+    assert.equal(initialManifest.interface.displayName, 'Opsphere');
+    assert.deepEqual(JSON.parse(initialEntries['.mcp.json']), {
+      mcpServers: {
+        opsphere: {
+          url: 'https://mcp-cursor.opsphere.io/mcp',
+          type: 'streamable-http',
+          extensions: {
+            'com.openai': {
+              auth: {
+                type: 'oauth',
+                authorizationUrl: 'https://mcp-cursor.opsphere.io/oauth/authorize',
+                tokenUrl: 'https://mcp-cursor.opsphere.io/oauth/token',
+                client: { mode: 'cimd' },
+              },
+            },
+          },
+        },
+      },
+    });
+    const changedEntries = Object.keys(initialEntries).filter(name => initialEntries[name] !== entries[name]);
+    assert.deepEqual(changedEntries, ['.codex-plugin/plugin.json', '.mcp.json']);
     for (const name of Object.keys(entries)) {
       assert.match(name, /^(\.codex-plugin\/plugin.json|\.mcp.json|LICENSE|skills\/)/);
       assert.doesNotMatch(name, /\.DS_Store|__MACOSX|\.app.json|AGENTS.md|hooks\/|scripts\//);

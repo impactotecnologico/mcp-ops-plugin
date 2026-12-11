@@ -7,13 +7,17 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const args = process.argv.slice(2);
-if (args.length && (args.length !== 2 || args[0] !== '--output-dir')) {
-  throw new Error('Usage: npm run package:openai -- [--output-dir DIRECTORY]');
-}
-const output = path.resolve(args[1] ?? path.join(root, 'dist/openai'));
+const { values } = parseArgs({
+  options: {
+    'new-listing': { type: 'boolean', default: false },
+    'output-dir': { type: 'string' },
+  },
+});
+const newListing = values['new-listing'];
+const output = path.resolve(values['output-dir'] ?? path.join(root, 'dist/openai'));
 const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'opsphere-openai-'));
 const digest = data => createHash('sha256').update(data).digest('hex');
 const readJson = name => JSON.parse(fs.readFileSync(path.join(root, name), 'utf8'));
@@ -43,7 +47,7 @@ try {
   copy('assets/logo-icon.svg', 'assets/logo-icon.svg');
   copy('LICENSE', 'LICENSE');
   // Preserve the existing portal package identity when uploading a new version.
-  manifest.name = 'app-6a5e3fdca2648191a9819e5e50a115ab';
+  if (!newListing) manifest.name = 'app-6a5e3fdca2648191a9819e5e50a115ab';
   manifest.description = 'DevOps and SRE workflows for investigating incidents, checking releases, and diagnosing endpoint health.';
   manifest.interface.longDescription = 'Use Opsphere to investigate service incidents, diagnose failed deployments and pipelines, and check DNS, HTTP, and TLS. Connect your Opsphere account to see your plan and usage. Operational workflows use the integrations configured for your workspace.';
   manifest.keywords = manifest.keywords.filter(keyword => !['chatgpt', 'codex', 'openai'].includes(keyword));
@@ -56,20 +60,29 @@ try {
         test_cases: readJson('scripts/openai-review-cases.json'),
       },
       publication: {
-        release_notes: '1.0.26: Add connection-aware onboarding and same-conversation verification; reuse the existing portal OAuth connection for OpenAI distribution.',
+        release_notes: newListing
+          ? '1.0.26: Connect using OAuth with CIMD and verify the connection from the welcome skill.'
+          : '1.0.26: Add connection-aware onboarding and same-conversation verification; reuse the existing portal OAuth connection for OpenAI distribution.',
       },
     },
   };
   put('.codex-plugin/plugin.json', JSON.stringify(manifest, null, 2) + '\n');
-  put('.mcp.json', JSON.stringify({
-    mcpServers: {
-      opsphere: {
-        url: 'https://mcp-cursor.opsphere.io/mcp',
-        // Existing portal app already owns its OAuth setup. An auth override
-        // is rejected on updates; retain the connection and callback identity.
+  const opsphere = { url: 'https://mcp-cursor.opsphere.io/mcp' };
+  // Declare CIMD explicitly for the initial upload to a new listing.
+  if (newListing) {
+    opsphere.type = 'streamable-http';
+    opsphere.extensions = {
+      'com.openai': {
+        auth: {
+          type: 'oauth',
+          authorizationUrl: 'https://mcp-cursor.opsphere.io/oauth/authorize',
+          tokenUrl: 'https://mcp-cursor.opsphere.io/oauth/token',
+          client: { mode: 'cimd' },
+        },
       },
-    },
-  }, null, 2) + '\n');
+    };
+  }
+  put('.mcp.json', JSON.stringify({ mcpServers: { opsphere } }, null, 2) + '\n');
   for (const reference of [
     manifest.mcpServers,
     manifest.extensions['com.openai'].onboardingSkill,
@@ -85,7 +98,7 @@ try {
     fs.writeFileSync(path.join(stage, name), data);
   }
   fs.mkdirSync(output, { recursive: true });
-  const stem = 'opsphere-openai-' + manifest.version;
+  const stem = 'opsphere-openai-' + manifest.version + (newListing ? '-new-listing-cimd' : '');
   const zipPath = path.join(output, stem + '.zip');
   // Python stdlib gives fixed timestamps, permissions and sorted archive members.
   execFileSync('python3', ['-c', [
