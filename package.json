@@ -2,19 +2,20 @@
   "name": "opsphere-cursor-plugin",
   "version": "1.0.31",
   "private": true,
-  "description": "Opsphere DevOps & SRE intelligence plugin for Cursor (manifest, rules, skills — no npm runtime deps)",
+  "description": "Opsphere DevOps & SRE intelligence plugin for Cursor (manifest, rules, skills \u2014 no npm runtime deps)",
   "scripts": {
     "hooks:install": "npx --yes husky@9.1.7",
     "ci:supply-chain": "bash .husky/lib/run-supply-chain.sh",
     "ci:pre-push": "bash .husky/lib/pre-push.sh",
     "sync:portable-skills": "node scripts/sync-portable-skills.mjs",
     "sync:cursor-marketplace": "node scripts/sync-cursor-marketplace.mjs",
-    "validate": "node scripts/sync-memory-policy.mjs --check && node --test scripts/memory-policy.test.mjs && node scripts/generate-client-guides.mjs --check && node scripts/sync-cursor-marketplace.mjs --check && node scripts/sync-portable-skills.mjs --check && bash scripts/ci-validate.sh && node scripts/plan-entitlement-invariants.mjs && node scripts/phase6-ux-invariants.mjs && node scripts/multiclient-release-invariants.mjs && node --test scripts/plugin-inventory.test.mjs && node --test scripts/warp-package.test.mjs scripts/opencode-package.test.mjs scripts/antigravity-package.test.mjs scripts/copilot-package.test.mjs",
+    "validate": "node scripts/sync-memory-policy.mjs --check && node --test scripts/memory-policy.test.mjs && node scripts/generate-client-guides.mjs --check && node scripts/sync-cursor-marketplace.mjs --check && node scripts/sync-portable-skills.mjs --check && bash scripts/ci-validate.sh && node scripts/plan-entitlement-invariants.mjs && node scripts/phase6-ux-invariants.mjs && node scripts/multiclient-release-invariants.mjs && node --test scripts/plugin-inventory.test.mjs && node --test scripts/warp-package.test.mjs scripts/opencode-package.test.mjs scripts/antigravity-package.test.mjs scripts/copilot-package.test.mjs && node --test scripts/package-openai.test.mjs opsphere-vscode/tests/package.test.mjs",
     "test": "npm run validate",
     "test:phase6": "node scripts/phase6-ux-invariants.mjs",
     "test:multiclient-release": "node scripts/generate-client-guides.mjs --check && node scripts/multiclient-release-invariants.mjs && node --test scripts/warp-package.test.mjs scripts/opencode-package.test.mjs scripts/antigravity-package.test.mjs scripts/copilot-package.test.mjs",
     "generate:client-guides": "node scripts/generate-client-guides.mjs",
-    "audit": "node -e \"console.log('No npm dependencies — audit skipped')\""
+    "audit": "node -e \"console.log('No npm dependencies \u2014 audit skipped')\"",
+    "package:openai": "node scripts/package-openai.mjs"
   },
   "lint-staged": {
     "*.{js,mjs,cjs,ts}": [

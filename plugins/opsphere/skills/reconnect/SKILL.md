@@ -15,15 +15,15 @@ Use this skill when Opsphere authentication or connectivity fails. It must remai
 
 ## Terminal-grant rule
 
-After `invalid_grant`, make zero additional Opsphere tool calls in the current task. Do not poll, wait for the Gateway's ten-minute negative cache, or call `ops_my_usage`. Resume only after the user confirms a new browser authentication and opens a new Codex task/session.
+After `invalid_grant`, make zero additional Opsphere tool calls in the current task. Do not poll, wait for the Gateway's ten-minute negative cache, or call `ops_my_usage`. Resume only after the user confirms a new browser authentication. Verify once in the same conversation if real tools have refreshed; request a new task/session only if the host retains the old authorization or catalog.
 
 ## Codex reconnect flow
 
 1. Tell the user to open **Plugins → Opsphere → Connect/Reconnect** and finish the browser login.
-2. Tell them to open a new Codex task so MCP authorization is reloaded.
-3. In that new task, after the user confirms authentication, call `ops_my_usage` with no parameters exactly once and without announcing the internal verification.
+2. Tell them to return to the same conversation. The callback may say "You may close this window"; the host controls that page and application focus.
+3. After the user confirms authentication and real tools are available, call `ops_my_usage` with no parameters exactly once and without announcing the internal verification.
 4. On success, report only that Opsphere is reconnected unless the user requested plan or usage details.
-5. If it still returns `invalid_grant`, stop calls and ask for one full disconnect/reconnect cycle. Never loop.
+5. If it still returns `invalid_grant`, stop calls and open a new task/session to reload authorization. If a fresh session still fails, ask for one disconnect/reconnect cycle. Never loop.
 
 For Codex CLI, the user runs `npx @openai/codex mcp logout opsphere` and then `npx @openai/codex mcp login opsphere` outside the active session, followed by a new session.
 

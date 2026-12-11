@@ -104,3 +104,26 @@ The plugin detail page in these shots uses the Spanish ChatGPT UI. Labels below 
 ## Testing
 
 Reviewer steps: [docs/CODEX-TEST-CASES.md](../docs/CODEX-TEST-CASES.md). Install paths and troubleshooting: [docs/INSTALL.md](../docs/INSTALL.md#codex--chatgpt) and [docs/TROUBLESHOOTING.md](../docs/TROUBLESHOOTING.md#codex--chatgpt-cli).
+
+## OpenAI public directory package
+
+The Git marketplace uses the Codex manifest and desktop MCP configuration. Build a
+public-directory variant from that same source with Node.js 22, Python 3 and:
+
+```sh
+npm run package:openai -- --output-dir /absolute/path/to/release
+```
+
+The command creates a deterministic ZIP, SHA-256 file and per-file inventory. It
+preserves the existing portal identity `app-6a5e3fdca2648191a9819e5e50a115ab`
+while the Git package remains `opsphere`. The ZIP contains one remote MCP with
+explicit CIMD OAuth metadata and no custom headers. Its onboarding and review
+metadata follow the [OpenAI submission guide](https://developers.openai.com/plugins/deploy/submission).
+
+Use **Create draft from ZIP** in the existing Opsphere portal entry. Confirm the
+version, MCP URL, authentication and skills after import. A successful local build
+does not prove OAuth, reviewer-account cases or portal review passed. Review cases
+are specifications until executed with the dedicated account; supply reviewer
+credentials and the real demonstration recording through the portal before review.
+Keep those credentials outside the package. Changes to package metadata and skills
+require a ZIP update; gateway tool scans are managed separately.
