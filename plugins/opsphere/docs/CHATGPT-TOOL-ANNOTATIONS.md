@@ -6,8 +6,8 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 - `destructiveHint`: puede borrar, sobrescribir, revocar o ejecutar una acción irreversible.
 - `openWorldHint`: puede cambiar un sistema público o un tercero externo.
 
-- Tools auditadas: 525
-- Solo lectura: 461
+- Tools auditadas: 530
+- Solo lectura: 466
 - Con efectos o cambios de estado: 64
 - Destructivas o irreversibles: 35
 - Cambian sistemas públicos o externos: 19
@@ -328,6 +328,9 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `gtm_version_diff` | true | false | false | Solo consulta | Permitida |
 | `gtm_versions_list` | true | false | false | Solo consulta | Permitida |
 | `gtm_workspaces_status` | true | false | false | Solo consulta | Permitida |
+| `helius_asset` | true | false | false | Solo consulta | Permitida |
+| `helius_transactions` | true | false | false | Solo consulta | Permitida |
+| `helius_webhook_list` | true | false | false | Solo consulta | Permitida |
 | `http_check` | true | false | false | Solo consulta | Permitida |
 | `infra_tfvars_catalog` | true | false | false | Solo consulta | Permitida |
 | `infra_tfvars_find` | true | false | false | Solo consulta | Permitida |
@@ -421,6 +424,8 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `pd_incidents_search` | true | false | false | Solo consulta | Permitida |
 | `pd_service_get` | true | false | false | Solo consulta | Permitida |
 | `pd_services_list` | true | false | false | Solo consulta | Permitida |
+| `pinata_file_get` | true | false | false | Solo consulta | Permitida |
+| `pinata_pin_status` | true | false | false | Solo consulta | Permitida |
 | `pingdom_actions_recent` | true | false | false | Solo consulta | Permitida |
 | `pingdom_check_get` | true | false | false | Solo consulta | Permitida |
 | `pingdom_check_outages` | true | false | false | Solo consulta | Permitida |
