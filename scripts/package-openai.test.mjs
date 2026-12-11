@@ -41,8 +41,15 @@ test('public ZIP is reproducible, complete, and isolated from desktop/client con
     assert.equal(server.extensions, undefined); // Reuse the portal's existing OAuth connection.
     assert.equal(server.headers, undefined);
     assert.equal(server.http_headers, undefined);
-    assert.equal(manifest.extensions['com.openai'].review.test_cases.positive.length, 5);
-    assert.equal(manifest.extensions['com.openai'].review.test_cases.negative.length, 3);
+    const cases = manifest.extensions['com.openai'].review.test_cases;
+    assert.deepEqual(cases.positive.map(entry => entry.tools_triggered), [
+      'ops_my_usage', 'ops_my_usage, ops_execution_budget', 'dns_lookup', 'http_check', 'cert_status',
+    ]);
+    assert.equal(cases.negative.length, 3);
+    assert.ok(cases.negative.every(entry => entry.expected_behavior && entry.tools_triggered === ''));
+    for (const field of [manifest.description, manifest.interface.longDescription, ...manifest.keywords]) {
+      assert.doesNotMatch(field, /\b(chatgpt|codex|openai|claude|cursor)\b/i);
+    }
     const inventory = JSON.parse(fs.readFileSync(first.replace('.zip', '.inventory.json')));
     assert.equal(inventory.files.length, Object.keys(entries).length + 1);
     assert.deepEqual(fs.readFileSync(path.join(root, '.codex.mcp.json')), desktop);

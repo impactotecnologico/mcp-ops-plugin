@@ -44,23 +44,16 @@ try {
   copy('LICENSE', 'LICENSE');
   // Preserve the existing portal package identity when uploading a new version.
   manifest.name = 'app-6a5e3fdca2648191a9819e5e50a115ab';
-  manifest.description = manifest.description.replace(' for ChatGPT Codex', '');
-  manifest.interface.longDescription = manifest.interface.longDescription.replace('ChatGPT Codex', 'your assistant');
+  manifest.description = 'DevOps and SRE workflows for investigating incidents, checking releases, and diagnosing endpoint health.';
+  manifest.interface.longDescription = 'Use Opsphere to investigate service incidents, diagnose failed deployments and pipelines, and check DNS, HTTP, and TLS. Connect your Opsphere account to see your plan and usage. Operational workflows use the integrations configured for your workspace.';
+  manifest.keywords = manifest.keywords.filter(keyword => !['chatgpt', 'codex', 'openai'].includes(keyword));
   manifest.mcpServers = './.mcp.json';
   delete manifest.onboardingSkill;
   manifest.extensions = {
     'com.openai': {
       onboardingSkill: './skills/get-started/SKILL.md',
       review: {
-        test_cases: {
-          positive: readJson('chatgpt-app-submission.json').test_cases.map(t => ({
-            description: t.description, prompt: t.user_prompt,
-            tools_triggered: t.tools_triggered, expected_behavior: t.expected_output,
-          })),
-          negative: readJson('chatgpt-app-submission.json').negative_test_cases.map(t => ({
-            description: t.description, prompt: t.user_prompt,
-          })),
-        },
+        test_cases: readJson('scripts/openai-review-cases.json'),
       },
       publication: {
         release_notes: '1.0.26: Add connection-aware onboarding and same-conversation verification; reuse the existing portal OAuth connection for OpenAI distribution.',
