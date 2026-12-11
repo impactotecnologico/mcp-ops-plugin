@@ -44,6 +44,8 @@ try {
   copy('LICENSE', 'LICENSE');
   // Preserve the existing portal package identity when uploading a new version.
   manifest.name = 'app-6a5e3fdca2648191a9819e5e50a115ab';
+  manifest.description = manifest.description.replace(' for ChatGPT Codex', '');
+  manifest.interface.longDescription = manifest.interface.longDescription.replace('ChatGPT Codex', 'your assistant');
   manifest.mcpServers = './.mcp.json';
   delete manifest.onboardingSkill;
   manifest.extensions = {
