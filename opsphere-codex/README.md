@@ -117,7 +117,7 @@ npm run package:openai -- --output-dir /absolute/path/to/release
 The command creates a deterministic ZIP, SHA-256 file and per-file inventory. It
 preserves the existing portal identity `app-6a5e3fdca2648191a9819e5e50a115ab`
 while the Git package remains `opsphere`. The ZIP contains one remote MCP with
-explicit CIMD OAuth metadata and no custom headers. Its onboarding and review
+the existing portal-managed OAuth connection and no custom headers. Its onboarding and review
 metadata follow the [OpenAI submission guide](https://developers.openai.com/plugins/deploy/submission).
 
 Use **Create draft from ZIP** in the existing Opsphere portal entry. Confirm the

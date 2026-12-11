@@ -38,7 +38,7 @@ test('public ZIP is reproducible, complete, and isolated from desktop/client con
     assert.deepEqual(Object.keys(mcp.mcpServers), ['opsphere']);
     const server = mcp.mcpServers.opsphere;
     assert.equal(server.url, 'https://mcp-cursor.opsphere.io/mcp');
-    assert.deepEqual(server.extensions['com.openai'].auth.client, { mode: 'cimd' });
+    assert.equal(server.extensions, undefined); // Reuse the portal's existing OAuth connection.
     assert.equal(server.headers, undefined);
     assert.equal(server.http_headers, undefined);
     assert.equal(manifest.extensions['com.openai'].review.test_cases.positive.length, 5);

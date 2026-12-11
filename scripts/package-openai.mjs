@@ -61,7 +61,7 @@ try {
         },
       },
       publication: {
-        release_notes: '1.0.26: Add connection-aware onboarding and same-conversation verification; package explicit OAuth metadata for OpenAI distribution.',
+        release_notes: '1.0.26: Add connection-aware onboarding and same-conversation verification; reuse the existing portal OAuth connection for OpenAI distribution.',
       },
     },
   };
@@ -70,18 +70,8 @@ try {
     mcpServers: {
       opsphere: {
         url: 'https://mcp-cursor.opsphere.io/mcp',
-        extensions: {
-          'com.openai': {
-            auth: {
-              type: 'oauth',
-              authorizationUrl: 'https://mcp-cursor.opsphere.io/oauth/authorize',
-              tokenUrl: 'https://mcp-cursor.opsphere.io/oauth/token',
-              client: { mode: 'cimd' },
-              resource: 'https://mcp-cursor.opsphere.io/mcp',
-              baseScopes: ['mcp:tools'],
-            },
-          },
-        },
+        // Existing portal app already owns its OAuth setup. An auth override
+        // is rejected on updates; retain the connection and callback identity.
       },
     },
   }, null, 2) + '\n');
