@@ -98,6 +98,7 @@ while IFS= read -r script; do
   [[ -z "$script" ]] && continue
   # Exact maintainer-only R08 paths; do not allow arbitrary new scripts/directories.
   case "$script" in
+    scripts/openai-public-skills/configure-integration/SKILL.md|scripts/openai-public-skills/plan-and-usage/SKILL.md) continue ;;
     scripts/supply-chain/check.mjs|scripts/supply-chain/inventory.mjs|scripts/supply-chain/verify-image.mjs|scripts/supply-chain/supply-chain.test.mjs|scripts/supply-chain/sign-release.mjs|scripts/supply-chain/sign-release.test.mjs|scripts/supply-chain/scan-release.mjs) continue ;;
   esac
   base="$(basename "$script")"

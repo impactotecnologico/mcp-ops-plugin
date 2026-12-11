@@ -50,16 +50,15 @@ test('public ZIP is reproducible, complete, and isolated from desktop/client con
         },
       },
     });
-    const changedEntries = Object.keys(initialEntries).filter(name => initialEntries[name] !== entries[name]);
-    assert.deepEqual(changedEntries, ['.codex-plugin/plugin.json', '.mcp.json']);
+    assert.deepEqual(initialEntries, entries);
     for (const name of Object.keys(entries)) {
       assert.match(name, /^(\.codex-plugin\/plugin.json|\.mcp.json|LICENSE|skills\/)/);
       assert.doesNotMatch(name, /\.DS_Store|__MACOSX|\.app.json|AGENTS.md|hooks\/|scripts\//);
     }
     const manifest = JSON.parse(entries['.codex-plugin/plugin.json']);
     const source = JSON.parse(fs.readFileSync(path.join(root, '.codex-plugin/plugin.json')));
-    assert.equal(manifest.version, source.version);
-    assert.equal(manifest.name, 'app-6a5e3fdca2648191a9819e5e50a115ab');
+    assert.equal(manifest.version, '1.0.27');
+    assert.equal(manifest.name, source.name);
     assert.equal(source.name, 'opsphere');
     assert.equal(manifest.mcpServers, './.mcp.json');
     assert.ok(entries[manifest.extensions['com.openai'].onboardingSkill.slice(2)]);
@@ -67,7 +66,7 @@ test('public ZIP is reproducible, complete, and isolated from desktop/client con
     assert.deepEqual(Object.keys(mcp.mcpServers), ['opsphere']);
     const server = mcp.mcpServers.opsphere;
     assert.equal(server.url, 'https://mcp-cursor.opsphere.io/mcp');
-    assert.equal(server.extensions, undefined); // Reuse the portal's existing OAuth connection.
+    assert.equal(server.extensions['com.openai'].auth.client.mode, 'cimd');
     assert.equal(server.headers, undefined);
     assert.equal(server.http_headers, undefined);
     const cases = manifest.extensions['com.openai'].review.test_cases;
@@ -81,6 +80,13 @@ test('public ZIP is reproducible, complete, and isolated from desktop/client con
     }
     const inventory = JSON.parse(fs.readFileSync(first.replace('.zip', '.inventory.json')));
     assert.equal(inventory.files.length, Object.keys(entries).length + 1);
+    for (const [member, text] of Object.entries(entries)) {
+      if (!member.startsWith('skills/')) continue;
+      assert.doesNotMatch(text, /ops_configure_integration|opsphere\.io\/pricing|collect credentials one at a time/i, member);
+    }
+    assert.match(entries['skills/configure-integration/SKILL.md'], /https:\/\/admin\.opsphere\.io/);
+    assert.ok(!entries['skills/configure-integration/references/providers.md']);
+    assert.match(entries['skills/plan-and-usage/SKILL.md'], /ops_my_usage/);
     assert.deepEqual(fs.readFileSync(path.join(root, '.codex.mcp.json')), desktop);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
