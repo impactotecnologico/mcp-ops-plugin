@@ -92,12 +92,13 @@ sys.exit(1 if bad else 0)
 fi
 
 # 6. scripts/ — maintainer CI only (no runtime shell in bundle)
-ALLOWED_SCRIPTS=(ci-validate.sh codex-install.sh codex-mcp-config.sh plan-entitlement-invariants.mjs phase6-ux-invariants.mjs multiclient-release-invariants.mjs plugin-inventory.test.mjs sync-cursor-marketplace.mjs sync-portable-skills.mjs warp-package.test.mjs opencode-package.test.mjs antigravity-package.test.mjs copilot-package.test.mjs generate-client-guides.mjs sync-memory-policy.mjs memory-policy.test.mjs memory-policy.canonical.md memory-policy.short.md)
+ALLOWED_SCRIPTS=(openai-review-cases.json package-openai.mjs package-openai.test.mjs ci-validate.sh codex-install.sh codex-mcp-config.sh plan-entitlement-invariants.mjs phase6-ux-invariants.mjs multiclient-release-invariants.mjs plugin-inventory.test.mjs sync-cursor-marketplace.mjs sync-portable-skills.mjs warp-package.test.mjs opencode-package.test.mjs antigravity-package.test.mjs copilot-package.test.mjs generate-client-guides.mjs sync-memory-policy.mjs memory-policy.test.mjs memory-policy.canonical.md memory-policy.short.md)
 EXTRA_SCRIPTS=()
 while IFS= read -r script; do
   [[ -z "$script" ]] && continue
   # Exact maintainer-only R08 paths; do not allow arbitrary new scripts/directories.
   case "$script" in
+    scripts/openai-public-skills/configure-integration/SKILL.md|scripts/openai-public-skills/plan-and-usage/SKILL.md) continue ;;
     scripts/supply-chain/check.mjs|scripts/supply-chain/inventory.mjs|scripts/supply-chain/verify-image.mjs|scripts/supply-chain/supply-chain.test.mjs|scripts/supply-chain/sign-release.mjs|scripts/supply-chain/sign-release.test.mjs|scripts/supply-chain/scan-release.mjs) continue ;;
   esac
   base="$(basename "$script")"

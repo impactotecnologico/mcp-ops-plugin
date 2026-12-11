@@ -1,6 +1,6 @@
 # Codex CLI — test cases for OpenAI reviewers
 
-**Plugin:** Opsphere (`opsphere@opsphere` 1.0.2)  
+**Plugin:** Opsphere (`opsphere@opsphere` 1.0.26)  
 **MCP gateway:** `https://mcp-cursor.opsphere.io/mcp`  
 **Official client paths:** **Codex CLI** (validated E2E) and **ChatGPT desktop** (install + Try now; OAuth on install).
 
@@ -174,7 +174,7 @@ With a deliberately invalid or revoked test refresh token:
 ### Test case 5b — Silent post-auth verification
 
 1. Complete a new browser login using the normal reconnect path.
-2. For Codex, open a new task/session and confirm authentication completed.
+2. For Codex, return to the same conversation and confirm authentication completed. Verify once if real tools have refreshed; open a new session only when the old authorization/catalog remains.
 
 **Expected:** the agent calls `ops_my_usage` exactly once without announcing the internal check, then reports that reconnection succeeded. It does not print plan/usage details unless requested.
 
@@ -274,3 +274,22 @@ Full guide: [TROUBLESHOOTING.md#codex--chatgpt-cli](TROUBLESHOOTING.md#codex--ch
 
 **Opsphere:** contact@opsphere.io  
 **Repository:** https://github.com/opsphere-io/opsphere-plugin
+
+## OpenAI ZIP release 1.0.26
+
+Run `npm run package:openai -- --output-dir /absolute/path/to/release`.
+Inspect the extracted ZIP and inventory, then use **Create draft from ZIP** in
+the existing portal entry. The existing app already has authentication configured:
+the portal rejects an OAuth auth override in an update ZIP. Keep the same server
+URL and let the existing connection supply authentication.
+
+Verify the import shows 1.0.26, all expected skills including get-started, the same
+MCP URL, and the existing authentication. Test the exact artifact in ChatGPT and
+Codex with a dedicated test account before submitting for review. Review cases
+imported from chatgpt-app-submission.json have not been executed by the build.
+
+Additional setup scenarios: no real tools, Replay only, both servers, consent
+cancelled, token expired/revoked, and a provider/plan/service error. Check the real
+server's provenance, same-conversation verification after login, and absence of
+a reconnect loop. Record browser opening, callback completion, application focus
+and the first authenticated call independently.

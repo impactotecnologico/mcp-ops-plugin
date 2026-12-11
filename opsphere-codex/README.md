@@ -104,3 +104,39 @@ The plugin detail page in these shots uses the Spanish ChatGPT UI. Labels below 
 ## Testing
 
 Reviewer steps: [docs/CODEX-TEST-CASES.md](../docs/CODEX-TEST-CASES.md). Install paths and troubleshooting: [docs/INSTALL.md](../docs/INSTALL.md#codex--chatgpt) and [docs/TROUBLESHOOTING.md](../docs/TROUBLESHOOTING.md#codex--chatgpt-cli).
+
+## OpenAI public directory package
+
+The Git marketplace uses the Codex manifest and desktop MCP configuration. Build a
+public-directory variant from that same source with Node.js 22, Python 3 and:
+
+```sh
+npm run package:openai -- --output-dir /absolute/path/to/release
+```
+
+The command creates a deterministic ZIP, SHA-256 file and per-file inventory. It
+preserves the existing portal identity `app-6a5e3fdca2648191a9819e5e50a115ab`
+while the Git package remains `opsphere`. The ZIP contains one remote MCP with
+the existing portal-managed OAuth connection and no custom headers. Its onboarding and review
+metadata follow the [OpenAI submission guide](https://developers.openai.com/plugins/deploy/submission).
+
+Use **Create draft from ZIP** in the existing Opsphere portal entry. Confirm the
+version, MCP URL, authentication and skills after import. A successful local build
+does not prove OAuth, reviewer-account cases or portal review passed. Review cases
+are specifications until executed with the dedicated account; supply reviewer
+credentials and the real demonstration recording through the portal before review.
+Keep those credentials outside the package. Changes to package metadata and skills
+require a ZIP update; gateway tool scans are managed separately.
+
+For an initial upload to a new listing, build the CIMD variant with:
+
+```sh
+npm run package:openai -- --new-listing --output-dir /absolute/path/to/release
+```
+
+Upload the ZIP with the `-new-listing-cimd` suffix from the Platform Plugins
+list. It uses the Opsphere package name and declares CIMD at the same MCP URL.
+Use the callback and client metadata document from the new connection panel.
+If Platform requests a different domain-verification token on a hostname
+already serving a challenge, follow the eligible-origin options in the
+submission guide before changing that response.

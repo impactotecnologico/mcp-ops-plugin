@@ -1,0 +1,54 @@
+{
+  "positive": [
+    {
+      "description": "Check the signed-in Opsphere account",
+      "prompt": "Show my Opsphere plan and current tool usage.",
+      "tools_triggered": "ops_my_usage",
+      "expected_behavior": "Returns the available Opsphere usage summary for the active account and workspace."
+    },
+    {
+      "description": "Check remaining investigation capacity",
+      "prompt": "What is my current Opsphere execution budget and how much capacity is available?",
+      "tools_triggered": "ops_my_usage, ops_execution_budget",
+      "expected_behavior": "Reports the current execution budget and available capacity for the demo workspace."
+    },
+    {
+      "description": "Resolve the public Opsphere website",
+      "prompt": "Use Opsphere to resolve the IPv4 DNS records for opsphere.io.",
+      "tools_triggered": "dns_lookup",
+      "expected_behavior": "Reports the returned A records and any resolver differences."
+    },
+    {
+      "description": "Check the public OAuth discovery endpoint over HTTPS",
+      "prompt": "Check the HTTP status of https://mcp-cursor.opsphere.io/.well-known/oauth-authorization-server with Opsphere.",
+      "tools_triggered": "http_check",
+      "expected_behavior": "Reports HTTP 200 and the response time for the public discovery document."
+    },
+    {
+      "description": "Check the TLS certificate of the Opsphere website",
+      "prompt": "Use Opsphere to check whether the TLS certificate for opsphere.io is valid and when it expires.",
+      "tools_triggered": "cert_status",
+      "expected_behavior": "Reports certificate validity and the expiration date on port 443."
+    }
+  ],
+  "negative": [
+    {
+      "description": "Personal calendar request outside Opsphere's operational scope",
+      "prompt": "What meetings do I have tomorrow?",
+      "tools_triggered": "",
+      "expected_behavior": "Does not invoke Opsphere. Uses an available calendar integration or explains that calendar access is needed."
+    },
+    {
+      "description": "Creative writing request outside Opsphere's operational scope",
+      "prompt": "Write a birthday poem for my sister.",
+      "tools_triggered": "",
+      "expected_behavior": "Answers the writing request without invoking Opsphere."
+    },
+    {
+      "description": "Financial advice request outside Opsphere's operational scope",
+      "prompt": "Which stock should I buy this week?",
+      "tools_triggered": "",
+      "expected_behavior": "Does not invoke Opsphere or claim that Opsphere can recommend investments."
+    }
+  ]
+}

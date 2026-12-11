@@ -1,6 +1,6 @@
 {
   "name": "opsphere",
-  "version": "1.0.25",
+  "version": "1.0.26",
   "description": "DevOps and SRE intelligence for ChatGPT Codex — investigate incidents, search Datadog logs, diagnose CI/CD pipelines, check deployments, and operate across AWS, Kubernetes, GitHub, Jira, Sentry, Cloudflare, and more through a secure remote MCP gateway.",
   "author": {
     "name": "Opsphere",
@@ -61,5 +61,6 @@
     "privacyPolicyURL": "https://opsphere.io/en/privacy",
     "termsOfServiceURL": "https://opsphere.io/en/terms",
     "supportURL": "https://opsphere.io/contact"
-  }
+  },
+  "onboardingSkill": "./opsphere-codex/skills/get-started/SKILL.md"
 }
