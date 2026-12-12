@@ -46,7 +46,7 @@ tracked_match_exists() {
 echo "=== Opsphere plugin — public repo validation ==="
 
 # 1. Required manifest files
-for f in .cursor-plugin/plugin.json .codex-plugin/plugin.json .claude-plugin/plugin.json .codex.mcp.json mcp.json .claude.mcp.json README.md CHANGELOG.md LICENSE; do
+for f in .cursor-plugin/plugin.json .codex-plugin/plugin.json .claude-plugin/marketplace.json opsphere-claude/.claude-plugin/plugin.json opsphere-claude/.mcp.json .codex.mcp.json mcp.json README.md CHANGELOG.md LICENSE; do
   [[ -f "$f" ]] || { red "missing $f"; continue; }
   ok "$f exists"
 done
@@ -57,7 +57,7 @@ done
 [[ -f assets/icon.png ]] && ok "assets/icon.png"
 
 # 3. JSON syntax
-for j in .cursor-plugin/plugin.json .cursor-plugin/marketplace.json .codex-plugin/plugin.json .claude-plugin/plugin.json .claude-plugin/marketplace.json .agents/plugins/marketplace.json .codex.mcp.json mcp.json .claude.mcp.json client-connectivity/catalog.json opsphere-opencode/mcp/opsphere.json opsphere-opencode/opencode.json opsphere-antigravity/plugin.json opsphere-antigravity/mcp.json opsphere-antigravity/mcp_config.json opsphere-warp/mcp/opsphere.json opsphere-copilot/plugin.json opsphere-copilot/mcp.json .github/plugin/marketplace.json; do
+for j in .cursor-plugin/plugin.json .cursor-plugin/marketplace.json .codex-plugin/plugin.json .claude-plugin/marketplace.json opsphere-claude/.claude-plugin/plugin.json opsphere-claude/.mcp.json .agents/plugins/marketplace.json .codex.mcp.json mcp.json client-connectivity/catalog.json opsphere-opencode/mcp/opsphere.json opsphere-opencode/opencode.json opsphere-antigravity/plugin.json opsphere-antigravity/mcp.json opsphere-antigravity/mcp_config.json opsphere-warp/mcp/opsphere.json opsphere-copilot/plugin.json opsphere-copilot/mcp.json .github/plugin/marketplace.json; do
   [[ -f "$j" ]] || continue
   python3 -m json.tool "$j" >/dev/null || red "invalid JSON: $j"
 done
@@ -92,13 +92,14 @@ sys.exit(1 if bad else 0)
 fi
 
 # 6. scripts/ — maintainer CI only (no runtime shell in bundle)
-ALLOWED_SCRIPTS=(openai-review-cases.json package-openai.mjs package-openai.test.mjs ci-validate.sh codex-install.sh codex-mcp-config.sh plan-entitlement-invariants.mjs phase6-ux-invariants.mjs multiclient-release-invariants.mjs plugin-inventory.test.mjs sync-cursor-marketplace.mjs sync-portable-skills.mjs warp-package.test.mjs opencode-package.test.mjs antigravity-package.test.mjs copilot-package.test.mjs generate-client-guides.mjs sync-memory-policy.mjs memory-policy.test.mjs memory-policy.canonical.md memory-policy.short.md)
+ALLOWED_SCRIPTS=(openai-review-cases.json package-openai.mjs package-openai.test.mjs ci-validate.sh codex-install.sh codex-mcp-config.sh plan-entitlement-invariants.mjs phase6-ux-invariants.mjs multiclient-release-invariants.mjs plugin-inventory.test.mjs sync-cursor-marketplace.mjs sync-portable-skills.mjs sync-claude-package.mjs claude-package.test.mjs warp-package.test.mjs opencode-package.test.mjs antigravity-package.test.mjs copilot-package.test.mjs generate-client-guides.mjs sync-memory-policy.mjs memory-policy.test.mjs memory-policy.canonical.md memory-policy.short.md)
 EXTRA_SCRIPTS=()
 while IFS= read -r script; do
   [[ -z "$script" ]] && continue
   # Exact maintainer-only R08 paths; do not allow arbitrary new scripts/directories.
   case "$script" in
     scripts/openai-public-skills/configure-integration/SKILL.md|scripts/openai-public-skills/plan-and-usage/SKILL.md) continue ;;
+    scripts/claude-package/config.mjs|scripts/claude-package/overlay-pins.json|scripts/claude-package/overlays/skills/reconnect/SKILL.md|scripts/claude-package/overlays/skills/opsphere-welcome/SKILL.md) continue ;;
     scripts/supply-chain/check.mjs|scripts/supply-chain/inventory.mjs|scripts/supply-chain/verify-image.mjs|scripts/supply-chain/supply-chain.test.mjs|scripts/supply-chain/sign-release.mjs|scripts/supply-chain/sign-release.test.mjs|scripts/supply-chain/scan-release.mjs) continue ;;
   esac
   base="$(basename "$script")"
@@ -230,9 +231,9 @@ MANIFESTS = (
     ".cursor-plugin/plugin.json",
     ".cursor-plugin/marketplace.json",
     "mcp.json",
-    ".claude-plugin/plugin.json",
     ".claude-plugin/marketplace.json",
-    ".claude.mcp.json",
+    "opsphere-claude/.claude-plugin/plugin.json",
+    "opsphere-claude/.mcp.json",
 )
 
 
@@ -387,7 +388,7 @@ else
   FAIL=1
 fi
 
-# 17. Claude Code plugin manifest + MCP config (independent version from Cursor/Codex)
+# 17. Claude plugin package (opsphere-claude/) + marketplace (independent version from Cursor/Codex)
 if ROOT="$ROOT" python3 <<'PY'
 import json
 import os
@@ -403,53 +404,74 @@ def fail(msg: str) -> None:
     print(f"FAIL: {msg}")
 
 
-claude_plugin_path = os.path.join(ROOT, ".claude-plugin/plugin.json")
-claude_mcp_path = os.path.join(ROOT, ".claude.mcp.json")
+PACKAGE = "opsphere-claude"
+claude_plugin_path = os.path.join(ROOT, PACKAGE, ".claude-plugin/plugin.json")
+claude_mcp_path = os.path.join(ROOT, PACKAGE, ".mcp.json")
 claude_marketplace_path = os.path.join(ROOT, ".claude-plugin/marketplace.json")
+
+# The repo root must not look like a Claude plugin: the directory submission is the package folder.
+for legacy in (".claude-plugin/plugin.json", ".claude.mcp.json"):
+    if os.path.exists(os.path.join(ROOT, legacy)):
+        fail(f"{legacy} must not exist at the repo root — the Claude plugin lives in {PACKAGE}/")
+    else:
+        print(f"OK: no root {legacy}")
 
 claude_plugin: dict = {}
 if not os.path.isfile(claude_plugin_path):
-    fail("missing .claude-plugin/plugin.json")
+    fail(f"missing {PACKAGE}/.claude-plugin/plugin.json")
 else:
     with open(claude_plugin_path, encoding="utf-8") as f:
         claude_plugin = json.load(f)
+    if claude_plugin.get("name") != "opsphere":
+        fail(f"{PACKAGE} plugin name must stay 'opsphere' (got {claude_plugin.get('name')!r})")
     version = claude_plugin.get("version")
     if not version or not re.match(r"^\d+\.\d+\.\d+", str(version)):
-        fail(f".claude-plugin/plugin.json invalid version: {version!r}")
+        fail(f"{PACKAGE}/.claude-plugin/plugin.json invalid version: {version!r}")
     else:
-        print(f"OK: .claude-plugin/plugin.json version ({version})")
-    mcp_ref = claude_plugin.get("mcpServers")
-    if mcp_ref != "./.claude.mcp.json":
-        fail(
-            f".claude-plugin/plugin.json mcpServers must be ./.claude.mcp.json "
-            f"(got {mcp_ref!r}) — must never point at .codex.mcp.json (Codex)"
-        )
+        print(f"OK: {PACKAGE}/.claude-plugin/plugin.json version ({version})")
+    if "mcpServers" in claude_plugin:
+        fail(f"{PACKAGE}/.claude-plugin/plugin.json must not set mcpServers (use {PACKAGE}/.mcp.json)")
+    for key in ("description", "author", "license", "icon", "privacyPolicyUrl", "termsOfServiceUrl", "supportUrl", "documentationUrl"):
+        if not claude_plugin.get(key):
+            fail(f"{PACKAGE}/.claude-plugin/plugin.json missing directory field {key}")
+    for key in ("homepage", "privacyPolicyUrl", "termsOfServiceUrl", "supportUrl", "documentationUrl"):
+        value = claude_plugin.get(key)
+        if value and not str(value).startswith("https://"):
+            fail(f"{PACKAGE}/.claude-plugin/plugin.json {key} must be https: {value!r}")
+    icon = claude_plugin.get("icon")
+    if icon and not os.path.isfile(os.path.join(ROOT, PACKAGE, icon)):
+        fail(f"{PACKAGE} icon not found: {icon!r}")
     else:
-        print("OK: .claude-plugin/plugin.json mcpServers points to ./.claude.mcp.json")
+        print(f"OK: {PACKAGE} directory listing fields")
 
 if not os.path.isfile(claude_mcp_path):
-    fail("missing .claude.mcp.json")
+    fail(f"missing {PACKAGE}/.mcp.json")
 else:
     with open(claude_mcp_path, encoding="utf-8") as f:
         claude_mcp = json.load(f)
-    opsphere = (claude_mcp.get("mcpServers") or {}).get("opsphere") or {}
+    servers = claude_mcp.get("mcpServers") or {}
+    if list(servers) != ["opsphere"]:
+        fail(f"{PACKAGE}/.mcp.json must declare exactly one server named 'opsphere' (got {list(servers)!r})")
+    opsphere = servers.get("opsphere") or {}
     if opsphere.get("type") != "http":
-        fail(f'.claude.mcp.json mcpServers.opsphere.type must be "http" (got {opsphere.get("type")!r})')
+        fail(f'{PACKAGE}/.mcp.json opsphere.type must be "http" (got {opsphere.get("type")!r})')
     else:
-        print('OK: .claude.mcp.json sets mcpServers.opsphere.type "http"')
-    if "mcp-cursor.opsphere.io" not in str(opsphere.get("url")):
-        fail(f".claude.mcp.json unexpected gateway URL: {opsphere.get('url')!r}")
+        print(f'OK: {PACKAGE}/.mcp.json sets opsphere.type "http"')
+    if opsphere.get("url") != "https://mcp-cursor.opsphere.io/mcp":
+        fail(f"{PACKAGE}/.mcp.json unexpected gateway URL: {opsphere.get('url')!r}")
     else:
-        print("OK: .claude.mcp.json uses public gateway URL")
+        print(f"OK: {PACKAGE}/.mcp.json uses public gateway URL")
+    if "headers" in opsphere:
+        fail(f"{PACKAGE}/.mcp.json must not carry headers (no credentials in plugin files)")
     oauth = opsphere.get("oauth") or {}
     if oauth.get("clientId") != "claude-mcp":
-        fail(f'.claude.mcp.json oauth.clientId must be "claude-mcp" (got {oauth.get("clientId")!r})')
+        fail(f'{PACKAGE}/.mcp.json oauth.clientId must be "claude-mcp" (got {oauth.get("clientId")!r})')
     else:
-        print("OK: .claude.mcp.json bundles claude-mcp OAuth clientId")
+        print(f"OK: {PACKAGE}/.mcp.json bundles claude-mcp OAuth clientId")
     if oauth.get("callbackPort") != 8787:
-        fail(f".claude.mcp.json oauth.callbackPort must be 8787 (got {oauth.get('callbackPort')!r})")
+        fail(f"{PACKAGE}/.mcp.json oauth.callbackPort must be 8787 (got {oauth.get('callbackPort')!r})")
     else:
-        print("OK: .claude.mcp.json pins oauth.callbackPort 8787")
+        print(f"OK: {PACKAGE}/.mcp.json pins oauth.callbackPort 8787")
 
 RESERVED_MARKETPLACE_NAMES = {
     "claude-plugins-official",
@@ -468,23 +490,25 @@ else:
     else:
         print(f"OK: .claude-plugin/marketplace.json name ({mp_name})")
     entries = claude_marketplace.get("plugins") or []
-    if not entries:
-        fail(".claude-plugin/marketplace.json has no plugins entries")
+    if len(entries) != 1:
+        fail(".claude-plugin/marketplace.json must list exactly one plugin")
     plugin_version = claude_plugin.get("version")
     for i, entry in enumerate(entries):
+        if entry.get("name") != "opsphere":
+            fail(f".claude-plugin/marketplace.json plugins[{i}].name must stay 'opsphere'")
         entry_source = entry.get("source")
-        if entry_source != "./":
-            fail(f".claude-plugin/marketplace.json plugins[{i}].source must be './' (got {entry_source!r})")
+        if entry_source != f"./{PACKAGE}":
+            fail(f".claude-plugin/marketplace.json plugins[{i}].source must be './{PACKAGE}' (got {entry_source!r})")
         else:
             print(f"OK: .claude-plugin/marketplace.json plugins[{i}].source ({entry_source})")
         entry_version = entry.get("version")
         if plugin_version and entry_version != plugin_version:
             fail(
-                f"version mismatch: .claude-plugin/plugin.json={plugin_version!r} vs "
+                f"version mismatch: {PACKAGE}/.claude-plugin/plugin.json={plugin_version!r} vs "
                 f".claude-plugin/marketplace.json plugins[{i}]={entry_version!r}"
             )
         else:
-            print(f"OK: .claude-plugin/plugin.json and marketplace plugins[{i}] version ({entry_version})")
+            print(f"OK: Claude plugin and marketplace plugins[{i}] version ({entry_version})")
 
 sys.exit(1 if failures else 0)
 PY

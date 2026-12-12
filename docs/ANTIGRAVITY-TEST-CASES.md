@@ -40,7 +40,7 @@ Executed 2026-09-15. Do not mark a GitHub install as passed.
 |---|---|
 | `agy plugin validate https://github.com/opsphere-io/opsphere-plugin/opsphere-antigravity` | Fails: treats the URL as a local path (`missing plugin.json`). |
 | `agy plugin install https://github.com/opsphere-io/opsphere-plugin/opsphere-antigravity` | Clones `opsphere-io/opsphere-plugin.git`, then fails: `subpath "opsphere-antigravity" not found` (directory not on published `main`). |
-| `agy plugin install https://github.com/opsphere-io/opsphere-plugin` | **Must not be used.** Installs the Cursor/Claude repo root as `opsphere` (wrong `mcp.json` / empty `mcp_config.json` `command`). Reinstall from the local `opsphere-antigravity/` path afterward. |
+| `agy plugin install https://github.com/opsphere-io/opsphere-plugin` | **Must not be used.** Installs the repo-root bundle as `opsphere` (wrong `mcp.json` / empty `mcp_config.json` `command`). Reinstall from the local `opsphere-antigravity/` path afterward. |
 
 Supported install remains the local package directory. Re-test the tree URL only after `opsphere-antigravity/` is on the default branch; do not document it as supported until that pass succeeds and `mcp_config.json` still uses `serverUrl` only.
 

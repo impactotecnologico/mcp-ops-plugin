@@ -50,19 +50,19 @@ Opsphere works with several AI clients. All of them use the same remote MCP gate
 | Client | What you get | Installs from | Details |
 |--------|--------------|---------------|---------|
 | **Codex / ChatGPT** | Codex plugin: shared skills plus the gateway MCP config, for Codex CLI and ChatGPT desktop | Repo root | [`opsphere-codex/`](opsphere-codex/README.md) |
-| **Claude Code** | Claude Code plugin: skills, subagents, slash commands and MCP config, namespaced `/opsphere:` | Repo root | [`opsphere-claude/`](opsphere-claude/README.md) |
+| **Claude Code, claude.ai, Cowork** | Claude plugin: skills, subagents and MCP connector, namespaced `/opsphere:` | `opsphere-claude/` | [`opsphere-claude/`](opsphere-claude/README.md) |
 | **Antigravity** | Agent plugin for `agy`: skills, agents, rules and `mcp_config.json`, with stable CIMD OAuth | `opsphere-antigravity/` | [`opsphere-antigravity/`](opsphere-antigravity/README.md) |
 | **GitHub Copilot CLI** | Agent Plugins package: skills plus Copilot agents, commands and rules, with DCR OAuth | `opsphere-copilot/` | [`opsphere-copilot/`](opsphere-copilot/README.md) |
 | **Warp** (local) | Skills, `AGENTS.md` rules, agent catalog and profile checklist merged into a project by an installer | `opsphere-warp/` | [`opsphere-warp/`](opsphere-warp/README.md) |
 | **OpenCode** | Skills, agents, commands and `AGENTS.md` rules merged into a project, plus `opencode.json` MCP config | `opsphere-opencode/` | [`opsphere-opencode/`](opsphere-opencode/README.md) |
 
-Cursor is covered by the rest of this README. `opsphere-codex/` and `opsphere-claude/` are documentation-only folders, because those two plugins live at the repo root.
+Cursor is covered by the rest of this README. `opsphere-codex/` is a documentation-only folder, because the Codex plugin lives at the repo root. `opsphere-claude/` is the Claude plugin itself (generated skills and agents plus its own manifest).
 
 ### Install from the public repo
 
-Source: [`https://github.com/opsphere-io/opsphere-plugin`](https://github.com/opsphere-io/opsphere-plugin). Claude Code and Codex use the **repo root**; Antigravity, Copilot CLI, Warp and OpenCode use their **nested directory**.
+Source: [`https://github.com/opsphere-io/opsphere-plugin`](https://github.com/opsphere-io/opsphere-plugin). Codex uses the **repo root**; Claude (through `.claude-plugin/marketplace.json`), Antigravity, Copilot CLI, Warp and OpenCode use their **nested directory**.
 
-**Claude Code** (repo root)
+**Claude Code** (marketplace at the repo root, plugin in `opsphere-claude/`)
 
 ```sh
 claude plugin marketplace add opsphere-io/opsphere-plugin
@@ -105,7 +105,7 @@ For Warp, enable the project MCP in Warp and complete browser OAuth. Then start 
 
 ### Screenshots and prompts for each client
 
-Every client README already shows the **shared sign-in screenshots** ([`oauth-login.png`](assets/screenshots/oauth-login.png) and [`oauth-signup.png`](assets/screenshots/oauth-signup.png), reused from the Cursor set), because the browser sign-in page is the same for all clients. Do not capture those again per client. Each README also has a template for the client-specific shots. To fill it in, capture the shots below and save them as PNG in `assets/screenshots/` with the client slug as a prefix, for example `assets/screenshots/warp-install.png`. Use the slugs `codex`, `claude`, `antigravity`, `copilot`, `warp` and `opencode`. Then uncomment the template in that client's README and remove the "coming soon" line. **Antigravity, Claude Code, Copilot and OpenCode are already done:** their `antigravity-*.png`, `claude-*.png`, `copilot-*.png` and `opencode-*.png` sets are in place and shown in [`opsphere-antigravity/`](opsphere-antigravity/README.md#screenshots), [`opsphere-claude/`](opsphere-claude/README.md#screenshots), [`opsphere-copilot/`](opsphere-copilot/README.md#screenshots) and [`opsphere-opencode/`](opsphere-opencode/README.md#screenshots). Use them as the model for the others: each walks through sign-in and the first call step by step, with a caption per shot. The number of shots depends on the client's setup flow.
+Every client README already shows the **shared sign-in screenshots** ([`oauth-login.png`](assets/screenshots/oauth-login.png) and [`oauth-signup.png`](assets/screenshots/oauth-signup.png), reused from the Cursor set), because the browser sign-in page is the same for all clients. Do not capture those again per client. Each README also has a template for the client-specific shots. To fill it in, capture the shots below and save them as PNG in `assets/screenshots/` with the client slug as a prefix, for example `assets/screenshots/warp-install.png`. Use the slugs `codex`, `claude`, `antigravity`, `copilot`, `warp` and `opencode`. Then uncomment the template in that client's README and remove the "coming soon" line. **Antigravity, Claude Code, Copilot and OpenCode are already done:** their `antigravity-*.png`, `claude-*.png`, `copilot-*.png` and `opencode-*.png` sets are in place and shown in [`opsphere-antigravity/`](opsphere-antigravity/README.md#screenshots), [`opsphere-claude/`](opsphere-claude/README.md), [`opsphere-copilot/`](opsphere-copilot/README.md#screenshots) and [`opsphere-opencode/`](opsphere-opencode/README.md#screenshots). Use them as the model for the others: each walks through sign-in and the first call step by step, with a caption per shot. The number of shots depends on the client's setup flow.
 
 **Capture rules**
 
@@ -131,7 +131,7 @@ Antigravity used a longer sequence of self-explanatory names (`antigravity-mcp-n
 | Client | Install (`<client>-install.png`) | Connected (`<client>-connected.png`) | Prompts to run |
 |--------|-------------------------|-----------------------------|----------------|
 | **Codex / ChatGPT** | `npx @openai/codex plugin marketplace add opsphere-io/opsphere-plugin --ref main`, then **Install** in Plugins | **Plugins → Opsphere**, or `/mcp` | `Call ops_my_usage` · `@endpoint-health check https://example.com` · `Which integrations do I have set up?` |
-| **Claude Code** | `claude plugin marketplace add …` then `claude plugin install opsphere@opsphere` | `/mcp` showing `opsphere` Connected | `/opsphere:opsphere-welcome` · `@opsphere:endpoint-health check https://example.com` · `/opsphere:integration-status` |
+| **Claude Code** | `claude plugin marketplace add …` then `claude plugin install opsphere@opsphere` | `/mcp` showing `plugin:opsphere:opsphere` Connected | `/opsphere:opsphere-welcome` · `@agent-opsphere:endpoint-health check https://example.com` · `/opsphere:integration-status` |
 | **Antigravity** | `agy plugin install <tree URL>` and `agy plugin validate ~/.gemini/config/plugins/opsphere` (`mcpServers : 1 processed`) | MCP section of a **new** `agy` session, with Opsphere listed once | Prompts below, worded as "Use opsphere-onboarding…" |
 | **GitHub Copilot CLI** | `copilot plugin install opsphere-io/opsphere-plugin:opsphere-copilot`, then `copilot plugin list` | `/mcp` and `/skills list` | Prompts below, worded as "Use opsphere-onboarding…" |
 | **Warp** | `node opsphere-warp/install.mjs install <project>` | Warp MCP settings with Opsphere enabled and running | Prompts below, worded as "Use opsphere-onboarding…" |
@@ -268,7 +268,7 @@ The plugin bundle is **markdown and JSON only** — agent guidance, skills, and 
 
 The onboarding rule tells the main agent **when to delegate** vs handle inline, to call `ops_my_usage` before premium subagents when plan is unknown, and **not** to paste secrets outside the configure flow.
 
-> **Claude Code** does not load `rules/*.mdc` as always-on context — see [Claude Code](#claude-code) above for the `opsphere-onboarding` skill substitute and `/opsphere:` / `@opsphere:` namespacing.
+> **Claude Code** does not load `rules/*.mdc` as always-on context — see [Claude Code](#claude-code) above for the `opsphere-onboarding` skill substitute and `/opsphere:` / `@agent-opsphere:` namespacing.
 
 ---
 
@@ -495,7 +495,7 @@ Verify: ask Codex to call **`ops_my_usage`** or use **`@configure-integration`**
 
 Codex validates **14** of the **18** root skills in CI; the full catalog is in [docs/PLUGIN-INVENTORY.md](docs/PLUGIN-INVENTORY.md).
 
-**Subagents** (`agents/`, six read-only) are separate from skills: `/outage-triage`, `/endpoint-health`, `/ci-investigator`, `/postmortem-writer`, `/qa-test-investigator`, `/qa-release-readiness` (Claude: `@opsphere:<name>`). Keep `agents/` and `skills/` in sync when editing; several names overlap by design.
+**Subagents** (`agents/`, six read-only) are separate from skills: `/outage-triage`, `/endpoint-health`, `/ci-investigator`, `/postmortem-writer`, `/qa-test-investigator`, `/qa-release-readiness` (Claude: `@agent-opsphere:<name>`). Keep `agents/` and `skills/` in sync when editing; several names overlap by design.
 
 Full install paths (desktop marketplace, troubleshooting): **[docs/INSTALL.md](docs/INSTALL.md#codex--chatgpt)** · **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md#codex--chatgpt-cli)** · Codex client README: **[opsphere-codex/](opsphere-codex/README.md)**
 
@@ -503,11 +503,13 @@ Full install paths (desktop marketplace, troubleshooting): **[docs/INSTALL.md](d
 
 ## Claude Code
 
-Opsphere is also packaged as a **Claude Code plugin** (same remote gateway as Cursor and Codex). Version **1.0.19** lives in `.claude-plugin/plugin.json` — independent from the Cursor and Codex manifest versions. MCP configuration is a dedicated `.claude.mcp.json` (Claude requires `"type": "http"` and a camelCase `oauth.clientId`; it is **not** compatible with Codex's `.codex.mcp.json`).
+Opsphere is also packaged as a **Claude plugin** for Claude Code, claude.ai and Cowork (same remote gateway as Cursor and Codex). The plugin lives in **[`opsphere-claude/`](opsphere-claude/README.md)**, the folder submitted to Anthropic's plugin directory. Version **1.1.0** is set in `opsphere-claude/.claude-plugin/plugin.json`, independent from the Cursor and Codex manifests. MCP configuration is `opsphere-claude/.mcp.json` (`"type": "http"`, camelCase `oauth.clientId: claude-mcp`; not compatible with Codex's `.codex.mcp.json`).
+
+`opsphere-claude/skills/` and `opsphere-claude/agents/` are **generated** from the shared root `skills/`, `commands/` and `agents/` by `npm run sync:claude-package` (Claude-specific wording comes from `scripts/claude-package/`). Never edit them by hand; CI fails on drift. Maintainer guide: [docs/CLAUDE-CODE-PLUGIN.md](docs/CLAUDE-CODE-PLUGIN.md).
 
 ### Quick start (Claude Code CLI)
 
-**From the marketplace** (`.claude-plugin/marketplace.json`):
+**From the marketplace** (`.claude-plugin/marketplace.json` → `./opsphere-claude`):
 
 ```bash
 claude plugin marketplace add opsphere-io/opsphere-plugin
@@ -519,32 +521,31 @@ claude plugin install opsphere@opsphere
 ```bash
 git clone https://github.com/opsphere-io/opsphere-plugin.git
 cd opsphere-plugin
-claude --plugin-dir .
+claude --plugin-dir ./opsphere-claude
 ```
 
 Inside Claude Code:
 
 ```
 /reload-plugins                     # after pulling changes
-/mcp                                # opsphere → Connected (or Needs authentication → login)
-claude mcp login opsphere           # re-auth from the shell if needed
+/mcp                                # plugin:opsphere:opsphere → Connected (or Authenticate)
 /opsphere:opsphere-welcome
 ```
 
-### Skills and subagents (`/opsphere:` and `@opsphere:` in Claude Code)
+Re-authenticate from a shell with `claude mcp login plugin:opsphere:opsphere`. In claude.ai, Claude Desktop or Cowork, connect from **Customize → Plugins → Opsphere → Connectors**.
+
+### Skills and subagents (`/opsphere:` and `@agent-opsphere:` in Claude)
 
 The manifest `name: opsphere` namespaces every skill and subagent:
 
-| Concept | Cursor | Codex | Claude Code |
-|---------|--------|-------|--------------|
+| Concept | Cursor | Codex | Claude |
+|---------|--------|-------|--------|
 | Skill invoke | `/opsphere-welcome` | `@opsphere-welcome` | `/opsphere:opsphere-welcome` |
-| Agent invoke | `/outage-triage` | `@incident-investigation` | `@opsphere:outage-triage` |
-| Connect MCP | Settings → Extensions | `codex mcp login` | `/mcp` or `claude mcp login opsphere` |
+| Agent invoke | `/outage-triage` | `@incident-investigation` | `@agent-opsphere:outage-triage` (Claude Code, Cowork) |
+| Connect MCP | Settings → Extensions | `codex mcp login` | `/mcp` (Claude Code) or the plugin's **Connectors** tab |
 | Reload after edits | Reload Window | new Codex task | `/reload-plugins` |
 
-The repository root ships **18** portable `skills/` and **6** `agents/` ([inventory](docs/PLUGIN-INVENTORY.md)). Warp, OpenCode, Antigravity, and Copilot packages include subsets (for example Warp documents **12** skill folders in [`opsphere-warp/agents/catalog.md`](opsphere-warp/agents/catalog.md)). Claude Code has no always-on rule mechanism (unlike Cursor's [`rules/onboarding-guide.mdc`](rules/onboarding-guide.mdc)); the closest substitute is [`skills/opsphere-onboarding/SKILL.md`](skills/opsphere-onboarding/SKILL.md), invoked with `/opsphere:opsphere-onboarding`.
-
-Claude Code client README: **[opsphere-claude/](opsphere-claude/README.md)**.
+The Claude package ships **22** skills (the 18 root skills plus `execution-budget`, `integration-status`, `opsphere-setup` and `opsphere-welcome` converted from commands) and **6** agents. It has no `commands/`: commands that duplicate a skill are left out, so `/opsphere:opsphere-reconnect` is now `/opsphere:reconnect`. Claude has no always-on rule mechanism; the closest substitute is the `opsphere-onboarding` skill, invoked with `/opsphere:opsphere-onboarding`.
 
 ---
 

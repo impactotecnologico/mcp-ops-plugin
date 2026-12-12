@@ -1,0 +1,20 @@
+{
+  "name": "opsphere",
+  "displayName": "Opsphere — DevOps & SRE Intelligence",
+  "version": "1.1.0",
+  "description": "Investigate outages, failed CI pipelines, deployments, endpoint health and release readiness from Claude, using your Datadog, GitHub, Vercel, AWS, Kubernetes, Sentry, Jira and other connected tools through the Opsphere remote MCP gateway.",
+  "author": {
+    "name": "Opsphere",
+    "email": "contact@opsphere.io",
+    "url": "https://opsphere.io"
+  },
+  "homepage": "https://opsphere.io",
+  "repository": "https://github.com/opsphere-io/opsphere-plugin",
+  "license": "MIT",
+  "keywords": ["devops", "sre", "incident-response", "observability", "ci-cd", "deployments", "datadog", "kubernetes", "mcp"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://opsphere.io/en/claude-integration",
+  "supportUrl": "https://opsphere.io/en/contact",
+  "privacyPolicyUrl": "https://opsphere.io/en/privacy",
+  "termsOfServiceUrl": "https://opsphere.io/en/terms"
+}
