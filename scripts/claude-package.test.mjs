@@ -40,8 +40,8 @@ test('manifest, README and license meet directory requirements', () => {
   assert.match(manifest.name, /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/);
   assert.equal(manifest.license, 'MIT');
   assert.ok(fs.existsSync(path.join(pkg, 'LICENSE')));
-  assert.equal(manifest.icon, './assets/icon.png');
-  const png = fs.readFileSync(path.join(pkg, 'assets/icon.png'));
+  assert.equal(manifest.icon, './.claude-plugin/icon.png');
+  const png = fs.readFileSync(path.join(pkg, '.claude-plugin/icon.png'));
   assert.equal(png.subarray(1, 4).toString('ascii'), 'PNG');
   const width = png.readUInt32BE(16);
   const height = png.readUInt32BE(20);

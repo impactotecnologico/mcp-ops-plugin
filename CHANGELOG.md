@@ -4,7 +4,7 @@
 
 - **Claude:** the plugin moves from the repo root to [`opsphere-claude/`](opsphere-claude/README.md), the folder submitted to Anthropic's plugin directory. `.claude-plugin/marketplace.json` now points at `./opsphere-claude`; install commands (`claude plugin install opsphere@opsphere`) and the plugin name are unchanged. Root `.claude-plugin/plugin.json` and `.claude.mcp.json` are removed (the MCP config is now `opsphere-claude/.mcp.json`, same server and OAuth settings).
 - **Claude:** `opsphere-claude/skills/` and `agents/` are generated from the shared sources by `scripts/sync-claude-package.mjs` with Claude-specific wording (no Cursor/Codex instructions). 22 skills (four former commands become skills), 6 agents without the Cursor-only `readonly` field, no `commands/`. `/opsphere:opsphere-reconnect` becomes `/opsphere:reconnect`; agents are invoked as `@agent-opsphere:<name>`.
-- **Claude:** directory listing metadata (1024 px icon, documentation, support, privacy and terms URLs) and a listing README that discloses what data is sent.
+- **Claude:** directory listing metadata (1024 px icon at `.claude-plugin/icon.png`, documentation, support, privacy and terms URLs) and a listing README that discloses what data is sent.
 - **CI:** `sync-claude-package --check`, `scripts/claude-package.test.mjs` (directory file limits, host hygiene, manifest) and a `claude-plugin` job running `claude plugin validate --strict`.
 - Requires the gateway release that accepts claude.ai's CIMD client and callback for claude.ai, Claude Desktop and Cowork. Claude Code is unaffected.
 - Distribution versions: Claude **1.1.0** (Cursor, Codex and portable packages unchanged).
