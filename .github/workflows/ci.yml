@@ -26,6 +26,29 @@ jobs:
       - name: Validate isolated VS Code package
         run: node --test opsphere-vscode/tests/package.test.mjs
 
+  claude-plugin:
+    name: Claude plugin package (claude plugin validate --strict)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22.23.2'
+      - name: Package is generated from shared sources and directory-ready
+        run: |
+          node scripts/sync-claude-package.mjs --check
+          node --test scripts/claude-package.test.mjs
+      # Official validator, pinned to an exact version; runs without credentials or network writes.
+      - name: Validate plugin and marketplace with the Claude Code CLI
+        env:
+          DISABLE_AUTOUPDATER: '1'
+          DISABLE_TELEMETRY: '1'
+        run: |
+          npx --yes @anthropic-ai/claude-code@2.1.341 plugin validate ./opsphere-claude --strict
+          npx --yes @anthropic-ai/claude-code@2.1.341 plugin validate . --strict
+
   validate:
     runs-on: ubuntu-latest
     permissions:

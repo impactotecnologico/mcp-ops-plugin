@@ -243,7 +243,7 @@ Use the isolated package, not the Cursor plugin tree.
 
 Official path on current `agy` 1.2.x: `~/.gemini/config/plugins/opsphere/`. Do not use `~/.gemini/antigravity-cli/plugins/` or `.agents/plugins/`. MCP-only uses `serverUrl` in `~/.gemini/config/mcp_config.json` or `.agents/mcp_config.json` **without** the plugin.
 
-Do not run `agy plugin install https://github.com/opsphere-io/opsphere-plugin` (repo root). Live `agy` 1.2.3 accepts that URL and installs the Cursor/Claude bundle instead of [`opsphere-antigravity/`](../opsphere-antigravity/README.md). Do not install the plugin and a manual `opsphere` MCP entry at the same time.
+Do not run `agy plugin install https://github.com/opsphere-io/opsphere-plugin` (repo root). Live `agy` 1.2.3 accepts that URL and installs the repo-root bundle instead of [`opsphere-antigravity/`](../opsphere-antigravity/README.md). Do not install the plugin and a manual `opsphere` MCP entry at the same time.
 
 ---
 

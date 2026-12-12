@@ -183,7 +183,7 @@ assert.equal(fs.existsSync('opsphere-copilot/hooks.json'), false);
 assert.equal(fs.existsSync('opsphere-copilot/install.mjs'), false);
 assert.equal(fs.existsSync('opsphere-copilot/agents'), false);
 assert.equal(JSON.parse(read('.github/plugin/marketplace.json')).plugins[0].source, './opsphere-copilot');
-assert.equal(JSON.parse(read('.claude-plugin/marketplace.json')).plugins[0].source, './');
+assert.equal(JSON.parse(read('.claude-plugin/marketplace.json')).plugins[0].source, './opsphere-claude');
 assert.equal(fs.existsSync('marketplace.json'), false);
 assert.equal(fs.existsSync('.github/mcp.json'), false);
 assert.equal(fs.existsSync('.github/plugin/plugin.json'), false);

@@ -1,6 +1,6 @@
 {
   "name": "opsphere",
-  "description": "DevOps & SRE intelligence for Claude Code: search Datadog logs, triage site-down incidents, diagnose GitHub Actions and Bitbucket pipelines, check Vercel and multi-platform deployment status, run DNS/HTTP/TLS health checks, and manage AWS, Kubernetes, Cloudflare, Jira, and Sentry from chat.",
+  "description": "DevOps & SRE intelligence for Claude: search Datadog logs, triage site-down incidents, diagnose GitHub Actions and Bitbucket pipelines, check Vercel and multi-platform deployment status, run DNS/HTTP/TLS health checks, and manage AWS, Kubernetes, Cloudflare, Jira, and Sentry from chat.",
   "owner": {
     "name": "Opsphere",
     "email": "contact@opsphere.io"
@@ -8,9 +8,9 @@
   "plugins": [
     {
       "name": "opsphere",
-      "source": "./",
-      "description": "DevOps, SRE, and QA intelligence for Claude Code: investigate bugs, assess release readiness, search logs, triage incidents, diagnose pipelines, check deployments, and query connected operational platforms through a secure remote MCP gateway. Free Community trial.",
-      "version": "1.0.19"
+      "source": "./opsphere-claude",
+      "description": "DevOps, SRE, and QA intelligence for Claude: investigate bugs, assess release readiness, search logs, triage incidents, diagnose pipelines, check deployments, and query connected operational platforms through a secure remote MCP gateway. Free Community trial.",
+      "version": "1.1.0"
     }
   ]
 }

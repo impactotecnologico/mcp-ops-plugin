@@ -53,7 +53,7 @@ test('portable skills exist and README documents Copilot install', () => {
   assert.doesNotMatch(readme, /cursor-mcp|codex-mcp|claude-mcp/);
 });
 
-test('Copilot marketplace points at opsphere-copilot and Claude marketplace is unchanged', () => {
+test('Copilot marketplace points at opsphere-copilot and Claude marketplace points at opsphere-claude', () => {
   const marketplace = JSON.parse(fs.readFileSync(path.join(root, '.github/plugin/marketplace.json'), 'utf8'));
   assert.equal(marketplace.name, 'opsphere');
   assert.equal(marketplace.plugins.length, 2);
@@ -62,7 +62,7 @@ test('Copilot marketplace points at opsphere-copilot and Claude marketplace is u
   assert.equal(marketplace.plugins[0].name, 'opsphere');
   assert.equal(marketplace.plugins[0].source, './opsphere-copilot');
   const claude = JSON.parse(fs.readFileSync(path.join(root, '.claude-plugin/marketplace.json'), 'utf8'));
-  assert.equal(claude.plugins[0].source, './');
+  assert.equal(claude.plugins[0].source, './opsphere-claude');
   assert.equal(fs.existsSync(path.join(root, 'marketplace.json')), false);
   assert.equal(fs.existsSync(path.join(root, '.github/mcp.json')), false);
   assert.equal(fs.existsSync(path.join(root, '.github/plugin/plugin.json')), false);
