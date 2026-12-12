@@ -12,7 +12,7 @@
   "repository": "https://github.com/opsphere-io/opsphere-plugin",
   "license": "MIT",
   "keywords": ["devops", "sre", "incident-response", "observability", "ci-cd", "deployments", "datadog", "kubernetes", "mcp"],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://opsphere.io/en/claude-integration",
   "supportUrl": "https://opsphere.io/en/contact",
   "privacyPolicyUrl": "https://opsphere.io/en/privacy",
