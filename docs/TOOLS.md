@@ -292,6 +292,7 @@ Returns `deployments[]` (newest first) and `gaps[]` when a platform is missing o
 
 **Parameters:**
 - `env?` — environment label (e.g. `PRD`, `prod`) — optional; defaults to catalog default env
+- `target?` — product or service used to narrow the deployment lookup when available
 - `scope` — `auto` (default) | `vercel` | `ci` | `gitops` | `static_web` | `ecs` | `all`
 
 **Examples:**
@@ -304,6 +305,13 @@ Returns `deployments[]` (newest first) and `gaps[]` when a platform is missing o
 2. If `capabilities.vercel` is false, never call `vercel_*`.
 3. Read `gaps[]` — Community: `set-work-context` + `configure-integration`; Team: admin **https://admin.opsphere.io** (see `ops_my_usage` → Catalog configuration).
 4. Use `vercel_deploys_latest` only for explicit Vercel-only questions or when gaps direct you there.
+
+**Cloud Catalog access**
+
+A tenant admin manages sources under **Cloud Catalog → Services** and checks routing in **Resolution**. Use the requested environment and target. An AWS profile is a separate input on tools that expose it. The audience (`human`, `automation`, `both`) guides selection without granting access. Only use an automation-only key for a person when explicitly named and authorized.
+
+- On `AMBIGUOUS_AWS_PROFILE`, ask which account and environment the user means. Confirm a unique profile before continuing.
+- On `CATALOG_ACCESS_MISMATCH`, stop. Ask an admin to verify the equivalent access and expected AWS account ID. Never fall back to another key, role or workspace.
 
 **Community:** included in the Community operational catalog.
 

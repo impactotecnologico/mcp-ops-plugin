@@ -25,7 +25,7 @@ Call `ops_my_usage` and read **Catalog configuration**:
 | `catalog_config_surface` | Who configures structured sources |
 |--------------------------|-------------------------------------|
 | `plugin` | User via **`ops_set_work_context`** + integrations |
-| `admin_portal` | Org **tenant_admin** at **https://admin.opsphere.io** → Cloud Catalog → Deployment sources |
+| `admin_portal` | Org **tenant_admin** at **https://admin.opsphere.io** → Cloud Catalog → Services |
 
 If `work_context_editable_via_plugin: no`, **do not** call `ops_set_work_context` — Team/Enterprise returns `WorkContextForbiddenError`. Tell the user to contact their admin.
 
@@ -43,12 +43,21 @@ If `work_context_editable_via_plugin: no`, **do not** call `ops_set_work_context
 
 ### 3. Team / Enterprise (admin portal path)
 
-1. Explain that **Deployment sources** (JSON: Vercel, CI, GitOps, S3+CloudFront, ECS) are configured in **Cloud Catalog** by a tenant admin.
-2. Share **`admin_portal_url`** from `ops_my_usage` (default **https://admin.opsphere.io**).
-3. User action: admin adds sources per environment (PRD, TST, …) in the admin UI.
-4. After admin updates catalog, retry `deployment_status`.
+1. Share the `admin_portal_url` from `ops_my_usage` (default **https://admin.opsphere.io**). Ask the tenant admin to confirm the workspace in **Cloud Catalog → Overview**.
+2. For a new project, choose **Add → Cloud project**. For an existing account, choose **Add → Environment** if the environment is missing.
+3. Open **Services** and choose a cell, or use **Add → Deployed service**. Check the environment and any suggested values before saving. Production and staging may have different repositories, branches, applications, buckets or ECS services.
+4. Allow up to five minutes for the gateway cache to refresh. Retry the same read with the requested `env`, any known `target` and the appropriate `scope`. Check both the returned source and `gaps[]`.
 
-Do **not** tell Team users that `ops_set_work_context` will work — it will not.
+Team users need a tenant admin for these changes. Keep credentials in the provider setup flow.
+
+### Choose the intended access
+
+In **Accesses**, the audience (`human`, `automation` or `both`) guides selection. It grants no permissions. Never infer an automation-only key for a person. An authorized person may explicitly name that access on a tool that accepts a profile. Keep `deployment_status` limited to its advertised arguments.
+
+An admin can use **Add → Automation access** to link a verified IAM key to existing environments in the same workspace. The AWS account IDs must match and links cannot be chained. Automatic equivalent access requires `active` mode and the equivalent-access setting. Use **Resolution** to preview a selection without changing policy.
+
+- `AMBIGUOUS_AWS_PROFILE` means a name matches conflicting AWS identities. Ask for the exact account and environment in the active workspace, then confirm a unique profile. Never pick the first match.
+- `CATALOG_ACCESS_MISMATCH` means the live AWS identity check could not confirm the expected account for equivalent access. Stop and ask an admin to verify the key and link in **Accesses**. Never retry with a different identity or request a secret in chat.
 
 ### ArgoCD installations and GitOps destinations
 
@@ -57,7 +66,7 @@ When available, read **`opsphere://argocd/installations`** for the active worksp
 - `legacy` / `shadow`: existing deployment sources still execute. Shadow compares the new selection without executing a second provider request. Do not claim a newly added association is active yet.
 - `active`: use the association's exact `target` and `environment` with `deployment_status(target=..., env=..., scope="gitops")`. Multiple matching products require clarification; never choose the first or infer that `pre` means `nonprod`.
 - For a direct ArgoCD tool, use the discovered installation slug in its existing `instance` parameter when that parameter is exposed. Do not invent a new parameter or an installation name.
-- Configuration lives in **Admin → Cloud Catalog → + ArgoCD**, independently of the cloud-account capability checkbox. A workspace installation can serve multiple account environments or a standalone product/environment.
+- Configuration lives in **Admin → Cloud Catalog → Add → Argo CD installation**, independently of the cloud-account capability checkbox. A workspace installation can serve multiple account environments or a standalone product/environment.
 - The current connection method is Kubernetes through the existing AWS/SSO identity. Keep the management cluster's profile, Kubernetes context and namespace. An associated destination profile is **not** the management identity. Do not request an ArgoCD API token or bypass SSO.
 - Association changes do not grant tool permissions or cross-workspace access. `valid_profiles` applies to explicit connection-profile overrides; adding a destination does not require adding that destination's profile to this list.
 - An admin enables `active` only after reviewing associations and validating shadow results; configuration completeness alone does not prove connectivity. Do not change resolution mode as part of a read-only query.

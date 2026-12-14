@@ -25,6 +25,11 @@ Interpret requests such as "PRE", "PRE of X", or "is X PRE ready?" as an environ
 
 After this context gate, use the active workspace only. When advertised, use `ops_my_usage` and `ops_list_integrations` to validate context and availability. Visible tools remain subject to Gateway authorization. Label every result with the effective tenant/workspace, environment, and resolved scope; never mix evidence between tenants.
 
+Check the Cloud Catalog audience (`human`, `automation`, `both`) when available. A person must explicitly name an automation-only access and still needs authorization. Never infer it from a release request.
+
+- On `AMBIGUOUS_AWS_PROFILE`, pause the affected lookup and ask for a unique account, environment and profile in the active workspace.
+- On `CATALOG_ACCESS_MISMATCH`, stop the lookup and request admin verification of the equivalent key and AWS account ID. Treat that evidence as missing. Never substitute another identity or count an access failure as a failed release.
+
 ## Establish identity and criteria
 
 Before issuing a verdict, identify the release/commit or immutable artifact, or discover the immutable version currently deployed. Identify source and target environments, affected services, critical journeys, mandatory criteria, and intended promotion. A multi-service release may have one immutable identity per component. Reuse the thread; ask only for decisive gaps. Never treat evidence from another commit, branch, workspace, environment, or scoped target as evidence for this release.
