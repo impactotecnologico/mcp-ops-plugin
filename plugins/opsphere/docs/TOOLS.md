@@ -131,7 +131,7 @@ Available when `ops_accounts_list` appears in `tools/list` (Community and paid H
 
 | Tool | Purpose |
 |------|---------|
-| `ops_accounts_list` | List Personal Workspace + any external links |
+| `ops_accounts_list` | List Personal Workspace + any external links, and answer "which workspace/context am I in?", "which email am I signed in with?" and "since when?": signed-in user (email, role, organization), session start and client, active workspace (since, expiry), Hub plan and link quota. Read-only; never switches workspace |
 | `ops_account_link_start` | Start OAuth to link an **external** workspace (when plan quota allows) |
 | `ops_account_unlink` | Revoke an **external** link (Personal Workspace cannot be unlinked) |
 | `ops_context_open` / `ops_context_close` | Advanced: switch to an **external** linked workspace (paid). Not required for Community Personal Workspace |

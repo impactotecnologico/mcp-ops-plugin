@@ -4,6 +4,11 @@
 
 - Updated setup and QA instructions for service selection, ambiguous AWS profiles and equivalent access verification. Codex 1.0.27, Cursor 1.0.32 and Claude 1.1.1 include the updated guidance.
 
+## Session facts and workspace switching (gateway release pending)
+
+- `ops_accounts_list` also answers where and who you are: signed-in email, role and organization, session start and client, the active workspace (since when) and the Hub plan and link quota. It is read-only and the model is told to answer from it instead of switching workspace.
+- Hosts that never ask for `tools/list` again after `ops_context_open` (observed with Grok Build) keep the previous workspace's list. The gateway can announce the tools of every linked workspace to such hosts; each call is still authorized in the active workspace and a denial names the workspaces that enable the tool. Until that is enabled for your host, reload the connection after a switch. No plugin package version is published by this note.
+
 ## [Unreleased] (Claude plugin package for the Anthropic directory)
 
 - **Claude:** the plugin moves from the repo root to [`opsphere-claude/`](opsphere-claude/README.md), the folder submitted to Anthropic's plugin directory. `.claude-plugin/marketplace.json` now points at `./opsphere-claude`; install commands (`claude plugin install opsphere@opsphere`) and the plugin name are unchanged. Root `.claude-plugin/plugin.json` and `.claude.mcp.json` are removed (the MCP config is now `opsphere-claude/.mcp.json`, same server and OAuth settings).
