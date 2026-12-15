@@ -22,8 +22,10 @@ the fingerprint changes, when the host sends `notifications/tools/list_changed`,
 or when `ops_context_open` / `ops_context_close` returns `tools_discovery.stale`.
 Use `ops_my_usage`, workspace availability and `ops_list_integrations` to describe
 what is usable in the active workspace. Unknown status is not missing setup.
-When `catalog.mode` is `stable`, workspace changes do not require a catalog
-refresh or reconnection. Never change workspace to bypass a denied operation.
+After `ops_context_open` / `ops_context_close`, request `tools/list` again: the
+announced tools follow the active workspace (some hosts ignore
+`notifications/tools/list_changed`; reload the connection if the host cannot
+list again). Never change workspace to bypass a denied operation.
 
 Tools can include the following once authenticated, entitled, and configured:
 

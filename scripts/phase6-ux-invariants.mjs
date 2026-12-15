@@ -96,7 +96,7 @@ const checks = [
       /Live capability discovery \(mandatory\)/i,
       /MCP `tools\/list` describes callable definitions, not workspace authorization/i,
       /Use `ops_my_usage`, workspace availability and `ops_list_integrations`/i,
-      /With `catalog.mode: stable`, no catalog refresh\s+or reconnection is needed/i,
+      /Request `tools\/list` again after every switch \(no\s+new sign-in is needed\)/i,
       /self-service `ops_\*` tools are not\s+guaranteed in a direct corporate-workspace login/i,
       /Jira retry discipline/i,
       /Do not brute-force query variants/i,
