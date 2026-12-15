@@ -420,11 +420,22 @@ Contact us at **contact@opsphere.io** with:
 - Your Cursor version (`Help → About`).
 # Stable catalog and workspace changes
 
-If `ops_my_usage` reports `catalog.mode: stable`, the public tool count stays the
-same across workspaces. That is expected: configured modules, integration
-credentials and execution permissions still depend on the active workspace.
-Switching workspace does not require reconnecting. Check workspace availability
-and `ops_list_integrations`; never switch automatically to work around a denial.
+The tools announced by `tools/list` follow the active workspace, so the count can
+differ between workspaces. A listed tool is not a grant: configured modules,
+integration credentials and execution permissions are checked on every call in the
+active workspace. After `ops_context_open` or `ops_context_close` the announced tools follow the
+active workspace: ask the host to list tools again (hosts that support
+`notifications/tools/list_changed` do it automatically). Switching workspace never
+requires re-signing in. Check workspace availability and `ops_list_integrations`;
+never switch automatically to work around a denial.
+
+**Symptom (Grok Build and similar hosts)**: after switching workspace the tool count
+and the tools do not change (for example 130 tools after moving to a workspace that
+has 269). **Cause**: the host does not list tools again after the switch. **What to do**:
+reload the connection; or ask the Opsphere administrator to enable the all-workspaces
+tool list for that host. To see where you are, ask _"Which workspace am I in?"_: the
+assistant answers from `ops_accounts_list` (active workspace, since when, signed-in
+email, session and plan).
 
 Clients already connected before stable discovery was activated need one catalog
 reload. New product tools or schema changes may also require one reload in clients
