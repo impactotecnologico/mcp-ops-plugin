@@ -1,5 +1,9 @@
 # Changelog
 
+## Cloud Catalog access guidance
+
+- Updated setup and QA instructions for service selection, ambiguous AWS profiles and equivalent access verification. Codex 1.0.27, Cursor 1.0.32 and Claude 1.1.1 include the updated guidance.
+
 ## [Unreleased] (Claude plugin package for the Anthropic directory)
 
 - **Claude:** the plugin moves from the repo root to [`opsphere-claude/`](opsphere-claude/README.md), the folder submitted to Anthropic's plugin directory. `.claude-plugin/marketplace.json` now points at `./opsphere-claude`; install commands (`claude plugin install opsphere@opsphere`) and the plugin name are unchanged. Root `.claude-plugin/plugin.json` and `.claude.mcp.json` are removed (the MCP config is now `opsphere-claude/.mcp.json`, same server and OAuth settings).
