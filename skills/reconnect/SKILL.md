@@ -16,8 +16,7 @@ authentication error reported is a discovery question, not an authentication fai
 the session is fine and no reconnection is needed. `false` with `listState=incomplete` still means
 some tools may be missing — that is not an authentication failure. If discovery recommends refresh (`true`), request
 `tools/list` again when the host allows it, and ask for a new client session only if the host
-keeps the old list (the sign-in stays valid). If it is unknown (`null`), ask once and do not
-claim a tool count. Reconnect only for the authentication failures below.
+keeps the old list (the sign-in stays valid). If `discovery.refreshRecommended` is `null` with `listState=unknown`, read `discovery.refreshReasons`: without `current_catalog_degraded` you may request `tools/list` once if the host allows it; with `current_catalog_degraded` do not refresh blindly — keep visible tools and explain the gateway cannot rebuild the full catalog. Do not claim a tool count. Reconnect only for the authentication failures below.
 
 ## Classify before acting
 

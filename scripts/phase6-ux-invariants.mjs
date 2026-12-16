@@ -37,11 +37,13 @@ const checks = [
   {
     file: 'rules/onboarding-guide.mdc',
     forbid: [
+      /`unknown`[^`\n]{0,80}ask once if the host allows/i,
       /not an operational workspace/i,
       /Pass `context_id` on every scoped call/i,
       /\*\*Tools:\*\*\s*\d+\s*MCP tools enabled/i,
     ],
     require: [
+      /current_catalog_degraded/i,
       /Personal Workspace/i,
       /Work Context/i,
       /External Workspace/i,
@@ -130,7 +132,7 @@ const checks = [
       /listState=current/i,
       /listState=incomplete/i,
       /basis=announcement/i,
-      /With `unknown` ask once/i,
+      /current_catalog_degraded/i,
       /confirm with `ops_accounts_list`/i,
     ],
   },
@@ -142,7 +144,7 @@ const checks = [
       /`union` announces every linked workspace/i,
       /do not\s+assume the refresh rule from the strategy alone/i,
       /`not_required`: keep the session/i,
-      /`unknown`: ask once/i,
+      /current_catalog_degraded/i,
       /Never change\s+workspace\s+to\s+bypass a denied operation or to repair discovery/i,
     ],
   },
@@ -189,6 +191,7 @@ const checks = [
     require: [
       /discovery\.refreshRecommended/i,
       /discovery\.refreshBasis/i,
+      /current_catalog_degraded/i,
       /ask for a new client session only if the host\s+keeps the old list/i,
       /zero additional Opsphere tool calls/i,
       /exactly once/i,

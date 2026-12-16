@@ -26,8 +26,7 @@ assume the refresh rule from the strategy alone. Read the gateway's signal:
 refresh, reconnection or new sign-in. `recommended`: request `tools/list` again if the host
 allows it (also when the fingerprint changes or the host sends
 `notifications/tools/list_changed`); if the host cannot repeat `tools/list`, say that a new
-client session may be needed (the sign-in stays valid). `unknown`: ask once if the host allows
-it, never reconnect, and do not state how many tools are visible. `stale: true` only says the
+client session may be needed (the sign-in stays valid). `unknown` (`null`) without `current_catalog_degraded` in `discovery.refreshReasons` may try `tools/list` once if the host allows it; `unknown` with `current_catalog_degraded` must not refresh blindly (that can shrink a healthy union list). Never reconnect for discovery; do not state visible tool counts unless the host reported them. `stale: true` only says the
 execution context changed. Keep counts apart: A public catalog, B configured in a workspace,
 C effectively enabled after plan and modules, D announced to this session, E retained by the
 client (unknown unless the host says so).

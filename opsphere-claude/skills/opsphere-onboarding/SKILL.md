@@ -32,8 +32,12 @@ proof that a provider or tool is active in the current workspace.
     (some hosts do it on `notifications/tools/list_changed`). If the host cannot repeat
     `tools/list` and the list is really out of date, say that a new client session may be
     needed; the sign-in stays valid unless the host reports otherwise.
-  - `unknown` (`null`): the gateway cannot confirm which list this session holds. Ask once if
-    the host allows it, never reconnect, and do not state how many tools are visible.
+  - `unknown` (`null`) without `current_catalog_degraded` in `discovery.refreshReasons` (missing
+    or unreadable evidence only): you may request `tools/list` once if the host allows it.
+  - `unknown` (`null`) with `current_catalog_degraded`: do not request `tools/list` blindly —
+    that can replace a healthy union list with a smaller one; keep visible tools and explain
+    the limitation. Never reconnect for discovery; do not state how many tools are visible unless
+    the host reported them.
   `stale: true` only says that the execution context changed, and a
   `MODULE_DISABLED_IN_WORKSPACE` denial alone does not mean the list is outdated. Never
   switch workspace to repair discovery.
