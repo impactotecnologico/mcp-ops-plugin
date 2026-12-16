@@ -287,11 +287,49 @@ Run **`ops_my_usage`** to confirm your plan name.
 
 ## Agent says it can't find a tool
 
-**Symptom**: You ask the agent to do something (e.g., "check Kubernetes pods") and it says it doesn't have that capability.
+**Symptom**: The agent says a tool does not exist, or a call fails with **Tool not found**, even though you expected that capability.
 
-**Cause**: That tool may be part of the Premium tier.
+Do not treat this as one failure. The client can reject a tool before Opsphere is contacted, and the gateway can reject a call that did arrive. Plan upgrades, a new OAuth login, and reinstalling the plugin are not universal fixes.
 
-**Fix**: Check [TOOLS.md](TOOLS.md) to see which tier includes that tool. Upgrade at **https://opsphere.io/pricing** if needed.
+### A. The client cannot find the tool
+
+**Signal**: **Tool not found** (or the agent says it has no such tool) with no Opsphere error code. Settings can still list every tool, and the MCP descriptors can already be saved on disk.
+
+**Known IDE limit**: Since Grok Build / Cursor **3.34**, the agent in the IDE window receives at most **128 tools per MCP server**. Tools after that limit can fail in the IDE even when Settings shows the full list. Cursor staff confirmed this on 14 December 2026 and treated it as a client bug under investigation, not a permanent product limit. Check the current status before assuming it still applies: [IDE agent limited to the first 128 MCP tools](https://forum.cursor.com/t/in-the-ide-the-agent-can-only-call-the-first-128-mcp-tools-the-agents-window-can-call-them-all/180665).
+
+Cursor also describes [dynamic context discovery](https://cursor.com/blog/dynamic-context-discovery) for MCP: tool descriptors can live in files the agent looks up. That mechanism is separate from the 128-tool invocation limit above. A complete descriptor set does not prove the IDE agent can call every tool.
+
+**What to do**:
+
+1. Open the **Agents Window** from the command palette (**Open Agents Window**) and retry the same tool there. That window is a verified way to call tools the IDE window drops past the limit.
+2. A successful call there still depends on the active workspace, plan, permissions, and whether the integration is configured.
+3. Do not start with a plan upgrade, OAuth reconnect, or reinstall when the only symptom is a client-side **Tool not found**.
+
+### B. `MODULE_DISABLED_IN_WORKSPACE`
+
+The call reached Opsphere. The module is turned off in the **active** workspace. Enable it for that workspace, or switch to a workspace where it is enabled. This is not a missing client descriptor and not an expired login. See [Stable catalog and workspace changes](#stable-catalog-and-workspace-changes).
+
+### C. `PLAN_TOOL_NOT_INCLUDED`
+
+The call reached Opsphere. The tool is outside the current plan. Check [TOOLS.md](TOOLS.md) and `ops_my_usage`. Upgrade at **https://opsphere.io/pricing** only when the gateway returns this code. See [PLAN_TOOL_NOT_INCLUDED error](#plan_tool_not_included-error).
+
+### D. `INTEGRATION_NOT_CONFIGURED`
+
+The call reached Opsphere. That provider is not connected in the active workspace. Run `/integration-status` and configure a provider that is available to connect. This is not a plan upgrade and not an OAuth refresh.
+
+### E. Provider credentials or configuration
+
+The call reached the provider and failed because a key, host, org, or permission is wrong. See ["Missing credentials" for a tool](#missing-credentials-for-a-tool) and [Integration test fails after configuration](#integration-test-fails-after-configuration).
+
+### F. The OAuth session is actually expired
+
+Use reconnect only for a real auth failure: `invalid_grant`, a revoked token, or **401 Unauthorized** from Opsphere. See [Session expired or Opsphere unavailable?](#session-expired-or-opsphere-unavailable) and [401 Unauthorized](#401-unauthorized). A client **Tool not found** is not this case.
+
+---
+
+## Vercel — `vercel_deploys_latest` needs a project
+
+`vercel_deploys_latest` requires **project** or **projectId**. Either value may be a project name, a project ID, or a catalog alias. Blank or whitespace-only values are rejected before Vercel is called. Use `vercel_projects_list` to see projects you can pass.
 
 ---
 
