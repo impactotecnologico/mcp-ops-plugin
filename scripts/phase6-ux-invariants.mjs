@@ -37,11 +37,13 @@ const checks = [
   {
     file: 'rules/onboarding-guide.mdc',
     forbid: [
+      /`unknown`[^`\n]{0,80}ask once if the host allows/i,
       /not an operational workspace/i,
       /Pass `context_id` on every scoped call/i,
       /\*\*Tools:\*\*\s*\d+\s*MCP tools enabled/i,
     ],
     require: [
+      /current_catalog_degraded/i,
       /Personal Workspace/i,
       /Work Context/i,
       /External Workspace/i,
@@ -91,13 +93,21 @@ const checks = [
   },
   {
     file: 'skills/opsphere-onboarding/SKILL.md',
-    forbid: [],
+    forbid: [
+      /so do \*\*not\*\* re-list or reconnect/i,
+      /with `union` the list is\s+unchanged and only the execution context moved/i,
+    ],
     require: [
       /Live capability discovery \(mandatory\)/i,
       /MCP `tools\/list` describes callable definitions, not workspace authorization/i,
       /Use `ops_my_usage`, workspace availability and `ops_list_integrations`/i,
-      /With the `effective` strategy request `tools\/list`\s+again after every switch \(no new sign-in is needed\)/i,
-      /with `union` the list is\s+unchanged and only the execution context moved/i,
+      /follow the refresh signal the gateway reports/i,
+      /`recommended` \(`true`\)/i,
+      /a new client session may be\s+needed/i,
+      /`unknown` \(`null`\)/i,
+      /do not state how many tools are visible/i,
+      /\| A \| Public catalog total/i,
+      /E \| Tools the client retained/i,
       /`clientVisibleToolCount` is always `null`/i,
       /Never switch workspace on your own to repair any of these/i,
       /self-service `ops_\*` tools are not\s+guaranteed in a direct corporate-workspace login/i,
@@ -109,11 +119,20 @@ const checks = [
   },
   {
     file: 'skills/open-work-context/SKILL.md',
-    forbid: [/ask the user to reload the MCP connection \(no new sign-in is needed\); never invent/i],
+    forbid: [
+      /ask the user to reload the MCP connection \(no new sign-in is needed\); never invent/i,
+      /do not re-list or reconnect, and do not ask the user to/i,
+    ],
     require: [
       /strategy: effective/i,
       /strategy: union/i,
-      /do not re-list or reconnect, and do not ask the user to/i,
+      /list_refresh/i,
+      /a new client session may be needed/i,
+      /discovery\.refreshRecommended/i,
+      /listState=current/i,
+      /listState=incomplete/i,
+      /basis=announcement/i,
+      /current_catalog_degraded/i,
       /confirm with `ops_accounts_list`/i,
     ],
   },
@@ -123,14 +142,25 @@ const checks = [
     require: [
       /`effective` follows the active workspace/i,
       /`union` announces every linked workspace/i,
-      /list_refresh: not_required/i,
-      /Never change\s+workspace to bypass a denied operation or to repair discovery/i,
+      /do not\s+assume the refresh rule from the strategy alone/i,
+      /`not_required`: keep the session/i,
+      /current_catalog_degraded/i,
+      /Never change\s+workspace\s+to\s+bypass a denied operation or to repair discovery/i,
     ],
   },
   {
     file: 'skills/plan-and-usage/SKILL.md',
-    forbid: [/`catalog.mode` is `stable`, switching workspace needs no catalog reconnection/i],
-    require: [/catalog\.publicToolCount/i, /never present an estimate as announced/i, /discoveryStrategy/i],
+    forbid: [
+      /`catalog.mode` is `stable`, switching workspace needs no catalog reconnection/i,
+      /is `union`, switching workspace needs no refresh or reconnection;\s+when it is `effective`/i,
+    ],
+    require: [
+      /catalog\.publicToolCount/i,
+      /never present an estimate as announced/i,
+      /discoveryStrategy/i,
+      /refreshRecommended/i,
+      /retained by the client/i,
+    ],
   },
   {
     file: 'commands/opsphere-setup.md',
@@ -153,13 +183,31 @@ const checks = [
   },
   {
     file: 'skills/reconnect/SKILL.md',
-    forbid: [/invalid_grant.*automatically retry indefinitely/i],
+    forbid: [
+      /invalid_grant.*automatically retry indefinitely/i,
+      /under\s+`union` the list never changes on a switch and no reconnection is needed/i,
+      /refresh is required \(`false`, a complete list\)/i,
+    ],
     require: [
+      /discovery\.refreshRecommended/i,
+      /discovery\.refreshBasis/i,
+      /current_catalog_degraded/i,
+      /ask for a new client session only if the host\s+keeps the old list/i,
       /zero additional Opsphere tool calls/i,
       /exactly once/i,
       /Opsphere unavailable/i,
       /ten-minute negative cache/i,
     ],
+  },
+  {
+    file: 'scripts/claude-package/overlays/skills/reconnect/SKILL.md',
+    forbid: [/refresh is required \(`false`, a complete list\)/i],
+    require: [/discovery\.refreshBasis/i, /listState/i, /incomplete/i],
+  },
+  {
+    file: 'opsphere-claude/skills/reconnect/SKILL.md',
+    forbid: [/refresh is required \(`false`, a complete list\)/i],
+    require: [/discovery\.refreshBasis/i, /listState/i],
   },
   {
     file: 'docs/PLANS.md',

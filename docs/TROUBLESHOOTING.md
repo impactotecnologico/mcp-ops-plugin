@@ -425,22 +425,42 @@ permissions are checked on every call in the **active** workspace. Switching wor
 requires re-signing in, and nothing here should switch workspace automatically.
 
 Discovery has two strategies (`ops_accounts_list` → `discovery.strategy`, or
-`_meta["io.opsphere/catalog"].mode`):
+`_meta["io.opsphere/catalog"].mode`), and the gateway reports whether a refresh is worth
+requesting (`tools_discovery.list_refresh` after a switch, `discovery.refreshRecommended` and
+`discovery.listState` in `ops_accounts_list`):
 
 | Strategy | The list | After `ops_context_open` / `ops_context_close` |
 |---|---|---|
-| `effective` | follows the active workspace, so the count differs per workspace | ask the host to list tools again (`list_refresh: recommended`); hosts that deliver `notifications/tools/list_changed` do it automatically |
-| `union` | announces the tools of every linked workspace and does not change on a switch | nothing to refresh or reconnect (`list_refresh: not_required`); `stale: true` only means the execution context changed |
+| `effective` | follows the active workspace, so the count differs per workspace | `list_refresh: recommended`: ask the host to list tools again; hosts that deliver `notifications/tools/list_changed` do it automatically |
+| `union` | announces the tools of every linked workspace and, when complete, does not change on a switch | `list_refresh: not_required` while the list is complete and unchanged; `recommended` if it was produced incomplete or changed |
+
+| Signal | Meaning | What to do |
+|---|---|---|
+| `not_required` / `false` | healthy list, nothing indicates it changed | keep the session; no refresh, reconnection or new sign-in |
+| `recommended` / `true` | `effective` strategy, or a list produced incomplete or changed (`listState` `incomplete` / `outdated`) | request `tools/list` again if the host allows it; if it cannot repeat `tools/list`, a new client session may be needed (the sign-in stays valid) |
+| `unknown` / `null` | the gateway has no usable evidence of the list this session holds | ask once if the host allows it; do not reconnect and do not claim how many tools are visible |
+
+`stale: true` only means the execution context changed, and a `MODULE_DISABLED_IN_WORKSPACE`
+denial alone does not mean the list is outdated.
 
 **Symptom (Codex, Grok Build and similar hosts)**: after switching workspace the tool count
 and the tools do not change (for example 269 tools after moving to a workspace that has 343).
-**Cause**: the host does not list tools again after the switch. **What to do**: under `union`
-this is expected and not a fault — a tool enabled only in another workspace is announced and
-is denied with a message naming the active workspace and where it is enabled until you confirm
-a switch. Under `effective`, reload the connection or ask the Opsphere administrator to enable
-the all-workspaces tool list for that host. To see where you are, ask _"Which workspace am I
-in?"_: the assistant answers from `ops_accounts_list` (active workspace and its plan, since
-when, signed-in email, session and discovery).
+**Cause**: the host does not list tools again after the switch. **What to do**: under a
+complete `union` list this is expected and not a fault — a tool enabled only in another
+workspace is announced and is denied with a message naming the active workspace and where it is
+enabled until you confirm a switch. If `ops_accounts_list` says the list is incomplete
+(`discovery.degraded` is not empty or `listState` is `incomplete`), a later list can contain
+more: request `tools/list` again if the host allows it, otherwise start a new client session
+(the sign-in stays valid). Under `effective`, reload the connection or ask the Opsphere
+administrator to enable the all-workspaces tool list for that host. To see where you are, ask
+_"Which workspace am I in?"_: the assistant answers from `ops_accounts_list` (active workspace
+and its plan, since when, signed-in email, session and discovery).
+
+**Reading the numbers.** They answer different questions and do not contradict each other:
+A public catalog, B configured in a workspace, C effectively enabled after plan and modules,
+D announced to this session, E retained by the client (unknown unless the host says so). For
+example, 438 announced under `union`, 124 enabled in the active workspace and 263 configured in
+another workspace are all correct.
 
 Clients already connected before stable discovery was activated need one catalog
 reload. New product tools or schema changes may also require one reload in clients

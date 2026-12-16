@@ -43,9 +43,18 @@ eligibility apart. The Hub billing plan and the active workspace's operational p
 different (`ops_accounts_list` shows both). The stable public
 catalog is not an authorization list. Usage and subscription remain Hub-level;
 operational configuration belongs to the active workspace, not the Hub. Unknown
-availability must stay unknown, not become zero or "not configured". When
-`catalog.discoveryStrategy` is `union`, switching workspace needs no refresh or reconnection;
-when it is `effective`, the list follows the active workspace (see `open-work-context`).
+availability must stay unknown, not become zero or "not configured". Use
+`discovery.strategy` (`discoveryStrategy` in structured results) with `discovery.listState` and
+`discovery.refreshBasis` before advising refresh. When `catalog.refreshRecommended` is `false`
+with `listState=current` (inspection agrees the announced
+list matches what the gateway serves now), switching workspace needs no refresh or reconnection;
+when it is `false` with `listState=incomplete`, warn that tools may be missing temporarily but do
+not reconnect; when it is `true` (outdated, recoverable incomplete, or `effective` following the
+active workspace) request `tools/list` again if the host allows it; when it is `null` do not state
+a visible count
+(see `open-work-context`). When you show counts, keep them apart: A public catalog, B configured
+in a workspace, C effectively enabled after plan and modules, D announced to this session, E
+retained by the client (unknown unless the host says so).
 For "where am I / which workspace / which email", call `ops_accounts_list`.
 
 ## Response presentation (mandatory)

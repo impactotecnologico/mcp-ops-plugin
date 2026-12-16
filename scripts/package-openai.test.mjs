@@ -57,7 +57,7 @@ test('public ZIP is reproducible, complete, and isolated from desktop/client con
     }
     const manifest = JSON.parse(entries['.codex-plugin/plugin.json']);
     const source = JSON.parse(fs.readFileSync(path.join(root, '.codex-plugin/plugin.json')));
-    assert.equal(manifest.version, '1.0.29');
+    assert.equal(manifest.version, '1.0.30');
     assert.equal(manifest.name, source.name);
     assert.equal(source.name, 'opsphere');
     assert.equal(manifest.mcpServers, './.mcp.json');

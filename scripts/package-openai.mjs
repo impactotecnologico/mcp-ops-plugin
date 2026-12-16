@@ -23,7 +23,7 @@ const digest = data => createHash('sha256').update(data).digest('hex');
 const readJson = name => JSON.parse(fs.readFileSync(path.join(root, name), 'utf8'));
 const manifest = readJson('.codex-plugin/plugin.json');
 // The directory package version is independent of every Git marketplace manifest.
-manifest.version = '1.0.29';
+manifest.version = '1.0.30';
 if (!/^\d+\.\d+\.\d+$/.test(manifest.version)) throw new Error('Invalid release version');
 const files = new Map();
 function put(name, data) {
@@ -104,7 +104,7 @@ try {
         test_cases: readJson('scripts/openai-review-cases.json'),
       },
       publication: {
-        release_notes: '1.0.29: Describe the two tool-discovery strategies and confirm workspace switches with ops_accounts_list.',
+        release_notes: '1.0.30: Follow the gateway refresh signal (not_required, recommended, unknown) after a workspace change and report tool counts separately.',
       },
     },
   };

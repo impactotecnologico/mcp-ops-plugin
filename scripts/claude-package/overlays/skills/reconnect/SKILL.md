@@ -9,7 +9,7 @@ Use this skill when Opsphere authentication or connectivity fails. It must remai
 
 ## Not a reconnect case
 
-A workspace switch that "did not change the tools" with no authentication error reported is a discovery question, not an authentication failure. Call `ops_accounts_list` and read `discovery.strategy`: under `union` the list never changes on a switch and no reconnection is needed; under `effective` re-list, and only ask for a new client session if the host keeps the old list. Reconnect only for the authentication failures below.
+A workspace switch that "did not change the tools" with no authentication error reported is a discovery question, not an authentication failure. Call `ops_accounts_list` and read `discovery.strategy`, `discovery.listState`, `discovery.refreshRecommended`, and `discovery.refreshBasis`. `refreshRecommended === false` is not a guarantee of a complete list: when `listState` is `incomplete` or `unknown`, explain the limitation instead of treating the session as verified. When `refreshBasis` is `announcement` only, treat `not_required` as provisional and rely on `listState` plus `refreshReasons`. If refresh is recommended (`true`), request `tools/list` again when the host allows it, and ask for a new client session only if the host keeps the old list (the sign-in stays valid). For `null`, follow the matrix in the shared reconnect skill (unknown without composition failure may try once; `current_catalog_degraded` must not refresh blindly). Reconnect only for the authentication failures below.
 
 ## Classify before acting
 
