@@ -9,8 +9,8 @@ Use this skill when Opsphere authentication or connectivity fails. It must remai
 
 ## Not a reconnect case
 
-A workspace switch that "did not change the tools" is a discovery question, not an
-authentication failure. Call `ops_accounts_list` and read `discovery.strategy`: under
+A workspace switch that "did not change the tools" with no
+authentication error reported is a discovery question, not an authentication failure. Call `ops_accounts_list` and read `discovery.strategy`: under
 `union` the list never changes on a switch and no reconnection is needed; under `effective`
 re-list, and only ask for a new client session if the host keeps the old list. Reconnect
 only for the authentication failures below.
