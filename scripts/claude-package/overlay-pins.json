@@ -1,7 +1,7 @@
 {
   "skills/reconnect/SKILL.md": {
     "source": "skills/reconnect/SKILL.md",
-    "sha256": "75255bceefb054f5ab29a35a2ba0e2dc90c782d026109c784d5ae666a274de45"
+    "sha256": "6a69e50357a33be7c99c13054d475e049ac770b00811a88738f5a420fa3ca4aa"
   },
   "skills/opsphere-welcome/SKILL.md": {
     "source": "commands/opsphere-welcome.md",
