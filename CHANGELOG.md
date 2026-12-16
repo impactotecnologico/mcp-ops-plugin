@@ -4,6 +4,15 @@
 
 - Updated setup and QA instructions for service selection, ambiguous AWS profiles and equivalent access verification. Codex 1.0.27, Cursor 1.0.32 and Claude 1.1.1 include the updated guidance.
 
+## [1.0.34] - 2026-12-16 (Tool discovery strategies)
+
+- The gateway serves one of two tool lists and says which: `effective` (the list follows the active workspace) or `union` (the list announces the tools of every linked workspace and does not change on a switch). The onboarding rule and skills, `open-work-context`, `plan-and-usage`, `reconnect`, the connectivity catalog, `docs/TOOLS.md`, `docs/TROUBLESHOOTING.md` and the generated client guides now give the rule for each strategy instead of one rule for all: re-list under `effective`, nothing to refresh or reconnect under `union`.
+- After `ops_context_open` or `ops_context_close` the assistant confirms the result with `ops_accounts_list`, which now also returns the active workspace's operational plan and a `discovery` block (strategy, public catalog size, tools the active workspace enables, the list the gateway would serve now and the last list it produced). It never claims to know how many tools the host holds (`clientVisibleToolCount` is `null`), and `null` or `degraded` means unknown, never zero.
+- `plan-and-usage` reports the catalog numbers separately (`publicToolCount`, `configuredWorkspaceToolCount`, `estimatedConfiguredToolCount`, `effectiveWorkspaceToolCount`, `lastAnnouncement`) and never presents an estimate as the announced count.
+- A missing or refused tool is classified before acting (not authenticated, direct tenant login, incomplete Hub catalog, stale client list, disabled in the active workspace, plan, unconfigured integration, missing credentials); the assistant never switches workspace on its own to repair any of them.
+- Requires the gateway release that emits these fields. No marketplace is published by this change.
+- Distribution versions: Cursor **1.0.34**, Codex **1.0.29**, Claude **1.1.3**.
+
 ## [1.0.33] - 2026-12-15 (Workspace switching guidance)
 
 - One refresh rule everywhere: after `ops_context_open` or `ops_context_close`, request `tools/list` again; if the host cannot, reload the MCP connection once (no new sign-in). The earlier "no refresh or reconnection is needed in stable mode" wording is removed from the onboarding and workspace skills, the onboarding rule, the connectivity catalog and the generated client guides.
