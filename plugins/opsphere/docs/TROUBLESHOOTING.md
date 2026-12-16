@@ -420,22 +420,27 @@ Contact us at **contact@opsphere.io** with:
 - Your Cursor version (`Help → About`).
 # Stable catalog and workspace changes
 
-The tools announced by `tools/list` follow the active workspace, so the count can
-differ between workspaces. A listed tool is not a grant: configured modules,
-integration credentials and execution permissions are checked on every call in the
-active workspace. After `ops_context_open` or `ops_context_close` the announced tools follow the
-active workspace: ask the host to list tools again (hosts that support
-`notifications/tools/list_changed` do it automatically). Switching workspace never
-requires re-signing in. Check workspace availability and `ops_list_integrations`;
-never switch automatically to work around a denial.
+A listed tool is not a grant: configured modules, integration credentials and execution
+permissions are checked on every call in the **active** workspace. Switching workspace never
+requires re-signing in, and nothing here should switch workspace automatically.
 
-**Symptom (Grok Build and similar hosts)**: after switching workspace the tool count
-and the tools do not change (for example 130 tools after moving to a workspace that
-has 269). **Cause**: the host does not list tools again after the switch. **What to do**:
-reload the connection; or ask the Opsphere administrator to enable the all-workspaces
-tool list for that host. To see where you are, ask _"Which workspace am I in?"_: the
-assistant answers from `ops_accounts_list` (active workspace, since when, signed-in
-email, session and plan).
+Discovery has two strategies (`ops_accounts_list` → `discovery.strategy`, or
+`_meta["io.opsphere/catalog"].mode`):
+
+| Strategy | The list | After `ops_context_open` / `ops_context_close` |
+|---|---|---|
+| `effective` | follows the active workspace, so the count differs per workspace | ask the host to list tools again (`list_refresh: recommended`); hosts that deliver `notifications/tools/list_changed` do it automatically |
+| `union` | announces the tools of every linked workspace and does not change on a switch | nothing to refresh or reconnect (`list_refresh: not_required`); `stale: true` only means the execution context changed |
+
+**Symptom (Codex, Grok Build and similar hosts)**: after switching workspace the tool count
+and the tools do not change (for example 269 tools after moving to a workspace that has 343).
+**Cause**: the host does not list tools again after the switch. **What to do**: under `union`
+this is expected and not a fault — a tool enabled only in another workspace is announced and
+is denied with a message naming the active workspace and where it is enabled until you confirm
+a switch. Under `effective`, reload the connection or ask the Opsphere administrator to enable
+the all-workspaces tool list for that host. To see where you are, ask _"Which workspace am I
+in?"_: the assistant answers from `ops_accounts_list` (active workspace and its plan, since
+when, signed-in email, session and discovery).
 
 Clients already connected before stable discovery was activated need one catalog
 reload. New product tools or schema changes may also require one reload in clients

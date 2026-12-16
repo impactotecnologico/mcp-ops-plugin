@@ -7,6 +7,14 @@ description: Recover Opsphere authentication when Codex reports an expired sessi
 
 Use this skill when Opsphere authentication or connectivity fails. It must remain useful while MCP tools are unavailable. Never ask for passwords or OAuth tokens and never edit the plugin manifest.
 
+## Not a reconnect case
+
+A workspace switch that "did not change the tools" with no
+authentication error reported is a discovery question, not an authentication failure. Call `ops_accounts_list` and read `discovery.strategy`: under
+`union` the list never changes on a switch and no reconnection is needed; under `effective`
+re-list, and only ask for a new client session if the host keeps the old list. Reconnect
+only for the authentication failures below.
+
 ## Classify before acting
 
 - **`invalid_grant`**, unknown/expired/revoked refresh token, or revoked session means the saved authorization is terminal. Explain that the session expired and requires **Reconnect**; this does not mean Opsphere is unavailable or that account data was lost.

@@ -17,8 +17,11 @@ proof that a provider or tool is active in the current workspace.
 - MCP `tools/list` describes callable definitions, not workspace authorization.
 - Use `result._meta["io.opsphere/catalog"]` (`modules`, `announcedToolCount`,
   `entitlementFingerprint`) to orient discovery; invoke only names in `result.tools`.
-  Re-run `tools/list` after every `ops_context_open` / `ops_context_close`, when
-  the fingerprint changes or when the host sends `notifications/tools/list_changed`.
+  Read `_meta["io.opsphere/catalog"].mode` (or `discovery.strategy` in `ops_accounts_list`):
+  `effective` means the list follows the active workspace, so re-run `tools/list`
+  after `ops_context_open` / `ops_context_close` and when the fingerprint changes or the host
+  sends `notifications/tools/list_changed`; `union` means the list already announces every
+  linked workspace and does not change on a switch, so do **not** re-list or reconnect.
 - Use `ops_my_usage`, workspace availability and `ops_list_integrations` to
   distinguish usable capabilities from setup, plan or permission requirements.
 - Do not describe absent provider tools as active integrations. If setup/status
@@ -27,8 +30,28 @@ proof that a provider or tool is active in the current workspace.
 - Mention an inactive provider only as a clearly labelled setup/admin possibility;
   never mix it into the list of capabilities available now.
 - After switching workspace, re-evaluate workspace availability, not permission
-  inferred from visible tools. Request `tools/list` again after every switch (no
-  new sign-in is needed). Unknown status is not evidence of missing setup.
+  inferred from visible tools. With the `effective` strategy request `tools/list`
+  again after every switch (no new sign-in is needed); with `union` the list is
+  unchanged and only the execution context moved. Confirm the active workspace with
+  `ops_accounts_list`. Unknown status is not evidence of missing setup.
+- `ops_accounts_list` is the source of truth for "where am I / who am I / which
+  strategy": its `discovery` block never claims to know what you hold
+  (`clientVisibleToolCount` is always `null`) and `null` or `degraded` means unknown,
+  not zero. `ops_my_usage` complements it with plan, quota and configured counts.
+- **A tool you expect is missing or refused: classify before acting.**
+
+  | State | How to tell | Action |
+  |---|---|---|
+  | Not authenticated | 401 / `invalid_grant` | `/opsphere-reconnect` |
+  | Direct tenant login (no Hub) | no `ops_accounts_list` | Workspace tools follow the login; nothing to switch |
+  | Hub catalog incomplete | `discovery.degraded` is not empty | Retry once; report the degraded block |
+  | Stale client list (effective) | `discovery.refreshRecommended` is `true` | Re-list; if the host cannot, a new client session |
+  | Tool disabled in the active workspace | denial names the workspace and where it is enabled | Ask the user before switching |
+  | Plan excludes the tool | gateway plan restriction | Upgrade guidance only on a reported restriction |
+  | Integration unconfigured | `workspace_availability` / `ops_list_integrations` | Offer `configure-integration` |
+  | Credentials missing or expired | provider error at call time | Re-configure the integration |
+
+  Never switch workspace on your own to repair any of these.
 
 ## Tool categories (routing reference only)
 

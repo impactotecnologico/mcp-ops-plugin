@@ -275,7 +275,7 @@ Full guide: [TROUBLESHOOTING.md#codex--chatgpt-cli](TROUBLESHOOTING.md#codex--ch
 **Opsphere:** contact@opsphere.io  
 **Repository:** https://github.com/opsphere-io/opsphere-plugin
 
-## OpenAI ZIP release 1.0.28
+## OpenAI ZIP release 1.0.29
 
 Run `npm run package:openai -- --output-dir /absolute/path/to/release`.
 Inspect the extracted ZIP and inventory, then use **Create draft from ZIP** in
@@ -283,7 +283,7 @@ the existing portal entry. The existing app already has authentication configure
 the portal rejects an OAuth auth override in an update ZIP. Keep the same server
 URL and let the existing connection supply authentication.
 
-Verify the import shows 1.0.28, all expected skills including get-started, the same
+Verify the import shows 1.0.29, all expected skills including get-started, the same
 MCP URL, and the existing authentication. Test the exact artifact in ChatGPT and
 Codex with a dedicated test account before submitting for review. Review cases
 imported from chatgpt-app-submission.json have not been executed by the build.
