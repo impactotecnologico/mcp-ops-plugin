@@ -32,12 +32,21 @@ Good fallback:
 
 ## Catalog and workspace measurements
 
-Report `catalog.announcedToolCount` separately from workspace configured tools,
-enabled modules, configured providers and plan eligibility. The stable public
+Report the catalog numbers separately and never as one: `catalog.publicToolCount`
+(the whole public catalog), `catalog.configuredWorkspaceToolCount` (configuration),
+`catalog.estimatedConfiguredToolCount` (an estimate), `catalog.effectiveWorkspaceToolCount`
+(enabled in the active workspace) and `catalog.lastAnnouncement` (the last list the gateway
+produced, not what the client holds). The live announced count is only in `tools/list`
+`_meta["io.opsphere/catalog"].announcedToolCount`; never present an estimate as announced.
+Also keep workspace configured tools, enabled modules, configured providers and plan
+eligibility apart. The Hub billing plan and the active workspace's operational plan are
+different (`ops_accounts_list` shows both). The stable public
 catalog is not an authorization list. Usage and subscription remain Hub-level;
 operational configuration belongs to the active workspace, not the Hub. Unknown
 availability must stay unknown, not become zero or "not configured". When
-`catalog.mode` is `stable`, switching workspace needs no catalog reconnection.
+`catalog.discoveryStrategy` is `union`, switching workspace needs no refresh or reconnection;
+when it is `effective`, the list follows the active workspace (see `open-work-context`).
+For "where am I / which workspace / which email", call `ops_accounts_list`.
 
 ## Response presentation (mandatory)
 
