@@ -4,7 +4,13 @@
 
 - Updated setup and QA instructions for service selection, ambiguous AWS profiles and equivalent access verification. Codex 1.0.27, Cursor 1.0.32 and Claude 1.1.1 include the updated guidance.
 
-## Session facts and workspace switching (gateway release pending)
+## [1.0.33] - 2026-12-15 (Workspace switching guidance)
+
+- One refresh rule everywhere: after `ops_context_open` or `ops_context_close`, request `tools/list` again; if the host cannot, reload the MCP connection once (no new sign-in). The earlier "no refresh or reconnection is needed in stable mode" wording is removed from the onboarding and workspace skills, the onboarding rule, the connectivity catalog and the generated client guides.
+- `ops_accounts_list` is the answer to "which workspace am I in / which account did I sign in with" (see the entry below).
+- Distribution versions: Cursor **1.0.33**, Codex **1.0.28**, Claude **1.1.2**.
+
+## Session facts and workspace switching
 
 - `ops_accounts_list` also answers where and who you are: signed-in email, role and organization, session start and client, the active workspace (since when) and the Hub plan and link quota. It is read-only and the model is told to answer from it instead of switching workspace.
 - Hosts that never ask for `tools/list` again after `ops_context_open` (observed with Grok Build) keep the previous workspace's list. The gateway can announce the tools of every linked workspace to such hosts; each call is still authorized in the active workspace and a denial names the workspaces that enable the tool. Until that is enabled for your host, reload the connection after a switch. No plugin package version is published by this note.

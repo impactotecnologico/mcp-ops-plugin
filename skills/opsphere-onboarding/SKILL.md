@@ -17,9 +17,8 @@ proof that a provider or tool is active in the current workspace.
 - MCP `tools/list` describes callable definitions, not workspace authorization.
 - Use `result._meta["io.opsphere/catalog"]` (`modules`, `announcedToolCount`,
   `entitlementFingerprint`) to orient discovery; invoke only names in `result.tools`.
-  Re-run `tools/list` when the fingerprint changes, when the host sends
-  `notifications/tools/list_changed`, or when context open/close returns
-  `tools_discovery.stale`.
+  Re-run `tools/list` after every `ops_context_open` / `ops_context_close`, when
+  the fingerprint changes or when the host sends `notifications/tools/list_changed`.
 - Use `ops_my_usage`, workspace availability and `ops_list_integrations` to
   distinguish usable capabilities from setup, plan or permission requirements.
 - Do not describe absent provider tools as active integrations. If setup/status
@@ -28,8 +27,8 @@ proof that a provider or tool is active in the current workspace.
 - Mention an inactive provider only as a clearly labelled setup/admin possibility;
   never mix it into the list of capabilities available now.
 - After switching workspace, re-evaluate workspace availability, not permission
-  inferred from visible tools. With `catalog.mode: stable`, no catalog refresh
-  or reconnection is needed. Unknown status is not evidence of missing setup.
+  inferred from visible tools. Request `tools/list` again after every switch (no
+  new sign-in is needed). Unknown status is not evidence of missing setup.
 
 ## Tool categories (routing reference only)
 

@@ -8,7 +8,8 @@ import { readJsonc, editJsonc } from '../opsphere-opencode/jsonc.mjs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'opsphere-opencode-test-'));
+// Resolve the temp root first: on macOS os.tmpdir() sits under the /var symlink, which the installer refuses on purpose.
+const temp = () => fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'opsphere-opencode-test-'));
 const server = JSON.parse(fs.readFileSync(new URL('../opsphere-opencode/mcp/opsphere.json', import.meta.url), 'utf8')).mcp.opsphere;
 
 test('install/uninstall preserves other servers, rules and user-edited skills, with recoverable backup', () => {
