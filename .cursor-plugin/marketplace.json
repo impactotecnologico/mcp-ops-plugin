@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Opsphere DevOps, SRE, and QA intelligence plugins for Cursor.",
-    "version": "1.0.34",
+    "version": "1.0.35",
     "pluginRoot": "plugins"
   },
   "plugins": [

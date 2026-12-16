@@ -4,6 +4,14 @@
 
 - Updated setup and QA instructions for service selection, ambiguous AWS profiles and equivalent access verification. Codex 1.0.27, Cursor 1.0.32 and Claude 1.1.1 include the updated guidance.
 
+## [1.0.35] - 2026-12-16 (Refresh signal recovery)
+
+- The refresh rule no longer depends on the strategy alone. Under `union` the earlier text said never to re-list or reconnect, which left a session stuck with an incomplete list (a linked workspace that was briefly unreachable, or a failure of the whole union) even after the gateway could produce a full one. The onboarding rule and skills, `open-work-context`, `plan-and-usage`, `reconnect`, the connectivity catalog, `docs/TOOLS.md`, `docs/TROUBLESHOOTING.md` and the generated client guides now follow the signal the gateway reports: `tools_discovery.list_refresh` after `ops_context_open` / `ops_context_close` and `discovery.refreshRecommended` / `discovery.listState` in `ops_accounts_list`.
+- `not_required`: keep the session (no re-list, reconnect or new sign-in). `recommended`: request `tools/list` again if the host allows it; a host that cannot repeat `tools/list` while the list is really out of date is told that a new client session may be needed, and the sign-in stays valid. `unknown` (no usable evidence of the list this session holds): ask once if the host allows it, never reconnect, and do not state how many tools are visible. A `MODULE_DISABLED_IN_WORKSPACE` denial alone does not mean the list is outdated, and the assistant never switches workspace to repair discovery.
+- Tool counts are presented as five separate numbers: A public catalog, B configured in a workspace, C effectively enabled after plan and modules, D announced to this session, E retained by the client (unknown unless the host says so). A user with three linked workspaces can legitimately see 438 announced under `union`, 124 enabled in the active workspace and 263 configured in another.
+- Requires the gateway release that emits `list_state`, `refresh_reasons` and the `unknown` refresh value. No marketplace is published by this change.
+- Distribution versions: Cursor **1.0.35**, Codex **1.0.30**, Claude **1.1.4**.
+
 ## [1.0.34] - 2026-12-16 (Tool discovery strategies)
 
 - The gateway serves one of two tool lists and says which: `effective` (the list follows the active workspace) or `union` (the list announces the tools of every linked workspace and does not change on a switch). The onboarding rule and skills, `open-work-context`, `plan-and-usage`, `reconnect`, the connectivity catalog, `docs/TOOLS.md`, `docs/TROUBLESHOOTING.md` and the generated client guides now give the rule for each strategy instead of one rule for all: re-list under `effective`, nothing to refresh or reconnect under `union`.
