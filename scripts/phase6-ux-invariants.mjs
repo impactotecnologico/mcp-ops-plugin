@@ -184,15 +184,27 @@ const checks = [
     forbid: [
       /invalid_grant.*automatically retry indefinitely/i,
       /under\s+`union` the list never changes on a switch and no reconnection is needed/i,
+      /refresh is required \(`false`, a complete list\)/i,
     ],
     require: [
       /discovery\.refreshRecommended/i,
+      /discovery\.refreshBasis/i,
       /ask for a new client session only if the host\s+keeps the old list/i,
       /zero additional Opsphere tool calls/i,
       /exactly once/i,
       /Opsphere unavailable/i,
       /ten-minute negative cache/i,
     ],
+  },
+  {
+    file: 'scripts/claude-package/overlays/skills/reconnect/SKILL.md',
+    forbid: [/refresh is required \(`false`, a complete list\)/i],
+    require: [/discovery\.refreshBasis/i, /listState/i, /incomplete/i],
+  },
+  {
+    file: 'opsphere-claude/skills/reconnect/SKILL.md',
+    forbid: [/refresh is required \(`false`, a complete list\)/i],
+    require: [/discovery\.refreshBasis/i, /listState/i],
   },
   {
     file: 'docs/PLANS.md',

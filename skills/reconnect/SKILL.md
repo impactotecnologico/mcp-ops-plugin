@@ -12,7 +12,7 @@ Use this skill when Opsphere authentication or connectivity fails. It must remai
 A workspace switch that "did not change the tools" with no
 authentication error reported is a discovery question, not an authentication failure. Call
 `ops_accounts_list` and read `discovery.strategy`, `discovery.listState` and
-`discovery.refreshRecommended`. If `ops_accounts_list` says no refresh is required with `listState=current` and `refreshBasis=current`,
+`discovery.refreshRecommended`, and `discovery.refreshBasis`. If `ops_accounts_list` says no refresh is required with `listState=current` and `discovery.refreshBasis=current`,
 the session is fine and no reconnection is needed. `false` with `listState=incomplete` still means
 some tools may be missing — that is not an authentication failure. If discovery recommends refresh (`true`), request
 `tools/list` again when the host allows it, and ask for a new client session only if the host
