@@ -12,7 +12,7 @@ Warp local, OpenCode, Antigravity and GitHub Copilot CLI are available across al
 
 MCP-only supplies tools, resources and OAuth. The optional plugin/package adds skills, rules and agents, not extra permissions.
 
-When ops_my_usage reports catalog.mode=stable, tools/list is the public connector catalog, independent of workspace and plan. Listed does not mean permitted, configured or connected. After a workspace switch, request tools/list again; hosts that ignore change notifications may need a connection reload, but never a new sign-in. Every call validates the selected workspace, plan, enabled tools, permissions, credentials and limits. Never force Personal or switch automatically. One reload may be needed after activation or future tool/schema releases in clients that ignore change notifications.
+When ops_my_usage reports catalog.mode=stable, tool schemas are the same for every workspace, but the tools/list membership follows the active workspace, its plan and its enabled modules: the public catalog is the full set of connectors and a workspace is announced a subset of it. Listed does not mean permitted, configured or connected. After a workspace switch, request tools/list again; hosts that ignore change notifications may need a connection reload, but never a new sign-in. Every call validates the selected workspace, plan, enabled tools, permissions, credentials and limits. Never force Personal or switch automatically. One reload may be needed after activation or future tool/schema releases in clients that ignore change notifications.
 
 Endpoint: https://mcp-cursor.opsphere.io/mcp (Streamable HTTP). OAuth authorization code, PKCE S256 and discovery; do not configure a static bearer token or client secret.
 
