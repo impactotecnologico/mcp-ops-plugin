@@ -21,9 +21,12 @@ proof that a provider or tool is active in the current workspace.
   then follow the refresh signal the gateway reports instead of a fixed rule:
   `tools_discovery.list_refresh` after `ops_context_open` / `ops_context_close` and
   `discovery.refreshRecommended` / `discovery.listState` in `ops_accounts_list`.
-  - `not_required` (`false`): the list is healthy and nothing indicates it changed (for
-    example a complete `union` list). Keep the session; do not re-list, reconnect or sign in
-    again.
+  - When `tools_discovery` and `discovery` disagree, **`ops_accounts_list` wins** (inspection,
+    `refreshBasis=current`) over the cheap workspace-change path (`basis=announcement`).
+    `incomplete` with `refreshRecommended=false` means retrying `tools/list` now would not help,
+    not that the list is healthy.
+  - `not_required` (`false`) with `basis=current`: nothing indicates a refresh is needed. With
+    only `basis=announcement`, call `ops_accounts_list` before claiming the list is current.
   - `recommended` (`true`): the `effective` strategy follows the active workspace, or the list
     was produced incomplete or has changed. Request `tools/list` again if the host allows it
     (some hosts do it on `notifications/tools/list_changed`). If the host cannot repeat
