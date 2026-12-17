@@ -38,7 +38,7 @@ It uses four MCP tools from the backend:
 
 ## Provider Setup
 
-Provider-specific credential steps live in [references/providers.md](references/providers.md). Read **only** the section for the provider being configured (headings `## Provider: <Name>`): Datadog, Vercel, GitHub Enterprise, Bitbucket, GitLab, Cloudflare, Jira, Xray, Confluence, Sentry, SonarQube, AWS, Algolia, Railway.
+Provider-specific credential steps live in [references/providers.md](references/providers.md). Read **only** the section for the provider being configured (headings `## Provider: <Name>`): Datadog, Vercel, GitHub Enterprise, Bitbucket, GitLab, Cloudflare, Jira, Xray, Confluence, Sentry, SonarQube, AWS, Algolia, Railway, MongoDB Atlas.
 
 ---
 
@@ -46,7 +46,7 @@ Provider-specific credential steps live in [references/providers.md](references/
 
 If a user tries a tool and gets an error about missing credentials or an unconfigured integration:
 
-1. Identify the provider from the error or the tool name prefix (`dd_` → Datadog, `vercel_` → Vercel, `railway_` → Railway, `ghe_` → GitHub, `bb_` → Bitbucket, `gl_` → GitLab, `sq_` → SonarQube, `cf_` → Cloudflare, `jira_` → Jira, `xray_` → Xray, `sentry_` → Sentry, `alg_` → Algolia Search API, `aws_` → AWS). **`alg_status` and `alg_incidents` never require credentials** — if those fail, it is not a missing-integration error.
+1. Identify the provider from the error or the tool name prefix (`dd_` → Datadog, `vercel_` → Vercel, `railway_` → Railway, `atlas_` → MongoDB Atlas, `ghe_` → GitHub, `bb_` → Bitbucket, `gl_` → GitLab, `sq_` → SonarQube, `cf_` → Cloudflare, `jira_` → Jira, `xray_` → Xray, `sentry_` → Sentry, `alg_` → Algolia Search API, `aws_` → AWS). **`alg_status` and `alg_incidents` never require credentials** — if those fail, it is not a missing-integration error.
 2. Call `ops_list_integrations` to confirm the provider is not configured.
    Inspect `runtime_status` too: credential state is not the same as module enablement, Cloud Catalog setup, AWS session state, or GitHub default-org routing.
 3. Offer to set it up: "It looks like [Provider] is not configured yet. Would you like me to help you connect it?"
