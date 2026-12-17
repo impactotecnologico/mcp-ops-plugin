@@ -461,3 +461,54 @@ Each INT/TST/PRE/PRD Application has its **own** Application ID and restricted k
 - Empty project list → project token may not include the target project, or workspace filter is wrong.
 
 **Incident tip:** Start with `railway_health_summary` or `railway_incident_diagnosis`, then drill into `railway_deployment_get` + `railway_logs`. Combine `railway_domains` with `dns_lookup` / `http_check` for live edge verification.
+
+---
+
+## Provider: MongoDB Atlas
+
+**Required credentials** (use **one** auth path):
+
+| Key | Required | Description | Where to find it |
+|-----|----------|-------------|-----------------|
+| `ATLAS_CLIENT_ID` | OAuth path | Service account client ID | Atlas → Organization Access → Service Accounts |
+| `ATLAS_CLIENT_SECRET` | OAuth path | Service account client secret | Created with the service account (shown once) |
+| `ATLAS_PUBLIC_KEY` | Digest path | API public key | Atlas → Organization Access → API Keys |
+| `ATLAS_PRIVATE_KEY` | Digest path | API private key | Shown once when the API key is created |
+
+**Optional defaults** (non-secret routing):
+
+| Key | Required | Description |
+|-----|----------|-------------|
+| `ATLAS_GROUP_ID` | No | Default project (group) id when tools omit `project_id` |
+| `ATLAS_CLUSTER_NAME` | No | Default cluster name when tools omit `cluster_name` |
+| `ATLAS_API_VERSION` | No | Admin API version header (gateway default when omitted) |
+| `ATLAS_API_BASE_URL` | No | API base URL (default `https://cloud.mongodb.com`) |
+
+> **Security:** Grant read-only Organization or Project roles for the credentials you create. Opsphere tools are read-only against the Administration API; they do not create clusters, users, or backups. Never paste connection strings or database user passwords — the gateway does not store them.
+
+**Setup steps**:
+
+1. Ask whether the user prefers a **service account** (OAuth) or a legacy **API key pair** (digest).
+2. **OAuth:** In MongoDB Atlas → Organization Access → Service Accounts, create a service account with read access to the projects you need. Copy the client ID and secret.
+3. **Digest:** In Organization Access → API Keys, create a key with appropriate read roles. Copy the public and private key when shown.
+4. Optionally ask for a default project id (`ATLAS_GROUP_ID`, 24 hex characters) and cluster name to shorten later tool calls.
+5. Call `ops_configure_integration` once with the chosen keys:
+   ```
+   ops_configure_integration(provider: "atlas", credentials: {
+     "ATLAS_CLIENT_ID": "<client_id>",
+     "ATLAS_CLIENT_SECRET": "<client_secret>",
+     "ATLAS_GROUP_ID": "<optional_project_id>",
+     "ATLAS_CLUSTER_NAME": "<optional_cluster>"
+   })
+   ```
+   For digest auth, pass `ATLAS_PUBLIC_KEY` and `ATLAS_PRIVATE_KEY` instead of the OAuth pair.
+6. Call `ops_test_integration(provider: "atlas")` to verify.
+7. On success: "MongoDB Atlas is connected! Start with `atlas_projects_list` or `atlas_quick_status`, then use Performance Advisor and metrics tools as needed."
+
+**Common issues**:
+- 401 → wrong key pair, expired secret, or mismatched OAuth client. Recreate credentials in Atlas.
+- Missing project → pass `project_id` on the tool or set `ATLAS_GROUP_ID`.
+- `atlas_metrics_summary` / `atlas_measurements_query` need a process id from `atlas_processes_list` when none is configured.
+- Module disabled → enable **MongoDB Atlas** in Opsphere Admin → Tools for the workspace; plan must include the tool tier (Community has five core `atlas_*` tools; Developer+ unlocks the full set).
+
+**Incident tip:** `atlas_quick_status` → `atlas_alerts_active` + `atlas_events_recent` → `atlas_slow_queries_recent` or `atlas_performance_advisor_indexes` for query pain; pair with application traces from Datadog or Sentry when the active work context includes them.

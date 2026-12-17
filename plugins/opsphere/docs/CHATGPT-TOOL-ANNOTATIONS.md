@@ -6,8 +6,8 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 - `destructiveHint`: puede borrar, sobrescribir, revocar o ejecutar una acción irreversible.
 - `openWorldHint`: puede cambiar un sistema público o un tercero externo.
 
-- Tools auditadas: 530
-- Solo lectura: 466
+- Tools auditadas: 551
+- Solo lectura: 487
 - Con efectos o cambios de estado: 64
 - Destructivas o irreversibles: 35
 - Cambian sistemas públicos o externos: 19
@@ -37,6 +37,27 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `argocd_get_app` | true | false | false | Solo consulta | Permitida |
 | `argocd_list_apps` | true | false | false | Solo consulta | Permitida |
 | `argocd_list_clusters` | true | false | false | Solo consulta | Permitida |
+| `atlas_access_list_get` | true | false | false | Solo consulta | Permitida |
+| `atlas_alerts_active` | true | false | false | Solo consulta | Permitida |
+| `atlas_backup_policy_get` | true | false | false | Solo consulta | Permitida |
+| `atlas_backups_list` | true | false | false | Solo consulta | Permitida |
+| `atlas_cluster_get` | true | false | false | Solo consulta | Permitida |
+| `atlas_clusters_list` | true | false | false | Solo consulta | Permitida |
+| `atlas_database_users_list` | true | false | false | Solo consulta | Permitida |
+| `atlas_events_recent` | true | false | false | Solo consulta | Permitida |
+| `atlas_maintenance_window_get` | true | false | false | Solo consulta | Permitida |
+| `atlas_measurements_query` | true | false | false | Solo consulta | Permitida |
+| `atlas_metrics_summary` | true | false | false | Solo consulta | Permitida |
+| `atlas_performance_advisor_indexes` | true | false | false | Solo consulta | Permitida |
+| `atlas_performance_advisor_summary` | true | false | false | Solo consulta | Permitida |
+| `atlas_private_endpoints_list` | true | false | false | Solo consulta | Permitida |
+| `atlas_processes_list` | true | false | false | Solo consulta | Permitida |
+| `atlas_project_status` | true | false | false | Solo consulta | Permitida |
+| `atlas_projects_list` | true | false | false | Solo consulta | Permitida |
+| `atlas_quick_status` | true | false | false | Solo consulta | Permitida |
+| `atlas_search_indexes_list` | true | false | false | Solo consulta | Permitida |
+| `atlas_slow_queries_recent` | true | false | false | Solo consulta | Permitida |
+| `atlas_tls_summary` | true | false | false | Solo consulta | Permitida |
 | `aws_athena_query` | false | false | false | Cambia estado privado de forma acotada | Permitida |
 | `aws_bedrock_agent_alias_update` | false | false | false | Cambia estado privado de forma acotada | Bloqueada |
 | `aws_bedrock_agent_diagnose` | true | false | false | Solo consulta | Permitida |

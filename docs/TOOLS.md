@@ -1224,6 +1224,47 @@ Read-only Management API diagnostics. The module is off until the tenant enables
 
 ---
 
+## MongoDB Atlas
+
+Requires: **OAuth service account** (`ATLAS_CLIENT_ID` + `ATLAS_CLIENT_SECRET`) **or** legacy **digest API keys** (`ATLAS_PUBLIC_KEY` + `ATLAS_PRIVATE_KEY`). Optional defaults: `ATLAS_GROUP_ID` (24-character hex project id), `ATLAS_CLUSTER_NAME`, `ATLAS_API_VERSION`, `ATLAS_API_BASE_URL` (default `https://cloud.mongodb.com`). The gateway calls only the Atlas Administration API. Connection strings, private keys for clusters, and database user passwords are never returned.
+
+Read-only Atlas Administration API v2 diagnostics. The module stays off until the workspace enables it. **Community** receives the five core tools below. **Developer**, **Team**, **Enterprise**, and **Custom** receive all tools in both tables when the module is on.
+
+### Core (Community and above)
+
+| Tool | Purpose |
+|------|---------|
+| `atlas_projects_list` | Projects (groups) visible to the credential |
+| `atlas_clusters_list` | Clusters in a project with high-level status |
+| `atlas_alerts_active` | OPEN alerts (optional TRACKING) |
+| `atlas_events_recent` | Recent project events in a bounded time window |
+| `atlas_quick_status` | Composite project, clusters, and open alerts |
+
+### Extended (Developer and above)
+
+| Tool | Purpose |
+|------|---------|
+| `atlas_project_status` | One project summary and limits |
+| `atlas_cluster_get` | Cluster configuration without connection strings |
+| `atlas_processes_list` | Mongod/mongos processes (`host:port`) for metrics |
+| `atlas_metrics_summary` | Allowlisted process measurements (CPU, connections, disk) |
+| `atlas_measurements_query` | Time series for allowlisted metrics with bounded period |
+| `atlas_backups_list` | Cloud backup snapshots for a cluster |
+| `atlas_backup_policy_get` | Backup retention schedule (does not restore) |
+| `atlas_maintenance_window_get` | Maintenance window and defer settings |
+| `atlas_access_list_get` | Project IP/CIDR access list entries |
+| `atlas_slow_queries_recent` | Performance Advisor slow query logs (capped) |
+| `atlas_performance_advisor_indexes` | Suggested indexes for a cluster |
+| `atlas_performance_advisor_summary` | Whether Performance Advisor data is available |
+| `atlas_database_users_list` | Database users and roles metadata (no passwords) |
+| `atlas_search_indexes_list` | Atlas Search index metadata |
+| `atlas_private_endpoints_list` | Private Link / private endpoint status |
+| `atlas_tls_summary` | TLS minimum version and encryption hints from cluster metadata |
+
+**Example**: _"Are there open Atlas alerts on production, and what slow queries did Performance Advisor surface this week?"_
+
+---
+
 ## Protocol operations
 
 Read-only EVM and Solana checks against the profile an admin stores for the tenant. The whole `protocol-ops` module is on or off together. Developer tenants start with it on. Team, Enterprise and Custom start with it off. Community does not include it. EVM uses Chainlink feeds. Solana uses Pyth price accounts, the BPF loader, ELF artifacts and slot cursors, under the same tool names.
