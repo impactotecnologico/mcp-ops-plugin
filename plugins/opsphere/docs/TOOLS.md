@@ -1302,6 +1302,36 @@ Both tools are read-only. A missing total stays unknown. A review covers a relea
 
 ---
 
+## QuickNode (Blockchain & Web3 Infrastructure)
+
+Read-only QuickNode Admin API diagnostics against `https://api.quicknode.com` (fixed origin; optional tenant base override). Covers RPC endpoint inventory, usage, metrics, logs, streams, and webhooks metadata. JSON-RPC probes use only endpoint ids resolved via Admin API—never arbitrary RPC URLs. The API key is never returned.
+
+| Plan | Tools included |
+|------|----------------|
+| Community | **0** (module visible; no tools in plan) |
+| Developer | **8** triage reads (endpoints, health, usage, errors, logs, metrics, transaction status) |
+| Team+ | **15** full catalog |
+
+For Solana enriched reads use **Helius**. For on-chain contract/oracle state use **protocol-ops** (for example BSC `chain_id` 56 with Chainlink feeds).
+
+| Tool | Purpose |
+|------|---------|
+| `quicknode_list_endpoints` | List RPC endpoints (paginated) |
+| `quicknode_get_endpoint` | One endpoint metadata without token URLs |
+| `quicknode_check_endpoint_health` | Metadata plus allowlisted `eth_blockNumber` probe |
+| `quicknode_get_rpc_usage` | RPC credit usage for a time window |
+| `quicknode_get_error_summary` | Aggregated HTTP/RPC errors |
+| `quicknode_get_endpoint_logs` | Bounded request logs |
+| `quicknode_get_endpoint_metrics` | Allowlisted metrics for a period |
+| `quicknode_get_transaction_status` | Receipt via allowlisted JSON-RPC |
+| `quicknode_list_chains` | Account chain catalog (Team+) |
+| `quicknode_get_endpoint_rate_limits` | Rate limit configuration (Team+) |
+| `quicknode_get_endpoint_security` | Security posture without secrets (Team+) |
+| `quicknode_list_streams` / `quicknode_get_stream` | Streams inventory (Team+) |
+| `quicknode_list_webhooks` / `quicknode_get_webhook` | Webhooks metadata (Team+) |
+
+---
+
 ## Helius
 
 Read-only lookups against `https://api.helius.xyz`. The module does not replace `onchain_rpc_health` and does not sign, transfer, or edit webhooks. Community and Developer do not include these tools. Team includes them. Enterprise and Custom inherit them. The module stays off until the workspace enables it. The API key is never returned.

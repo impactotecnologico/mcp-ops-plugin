@@ -6,8 +6,8 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 - `destructiveHint`: puede borrar, sobrescribir, revocar o ejecutar una acción irreversible.
 - `openWorldHint`: puede cambiar un sistema público o un tercero externo.
 
-- Tools auditadas: 551
-- Solo lectura: 487
+- Tools auditadas: 566
+- Solo lectura: 502
 - Con efectos o cambios de estado: 64
 - Destructivas o irreversibles: 35
 - Cambian sistemas públicos o externos: 19
@@ -468,6 +468,21 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `qa_release_snapshot` | true | false | false | Solo consulta | Permitida |
 | `qa_source_confirm` | false | false | false | Cambia estado privado de forma acotada | Permitida |
 | `qa_sources_discover` | true | false | false | Solo consulta | Permitida |
+| `quicknode_check_endpoint_health` | true | false | false | Solo consulta | Permitida |
+| `quicknode_get_endpoint` | true | false | false | Solo consulta | Permitida |
+| `quicknode_get_endpoint_logs` | true | false | false | Solo consulta | Permitida |
+| `quicknode_get_endpoint_metrics` | true | false | false | Solo consulta | Permitida |
+| `quicknode_get_endpoint_rate_limits` | true | false | false | Solo consulta | Permitida |
+| `quicknode_get_endpoint_security` | true | false | false | Solo consulta | Permitida |
+| `quicknode_get_error_summary` | true | false | false | Solo consulta | Permitida |
+| `quicknode_get_rpc_usage` | true | false | false | Solo consulta | Permitida |
+| `quicknode_get_stream` | true | false | false | Solo consulta | Permitida |
+| `quicknode_get_transaction_status` | true | false | false | Solo consulta | Permitida |
+| `quicknode_get_webhook` | true | false | false | Solo consulta | Permitida |
+| `quicknode_list_chains` | true | false | false | Solo consulta | Permitida |
+| `quicknode_list_endpoints` | true | false | false | Solo consulta | Permitida |
+| `quicknode_list_streams` | true | false | false | Solo consulta | Permitida |
+| `quicknode_list_webhooks` | true | false | false | Solo consulta | Permitida |
 | `railway_dashboard` | true | false | false | Solo consulta | Permitida |
 | `railway_deployment_get` | true | false | false | Solo consulta | Permitida |
 | `railway_deployments_latest` | true | false | false | Solo consulta | Permitida |
