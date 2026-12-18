@@ -29,11 +29,11 @@ Until Opsphere is listed in Cursor's public directory, no clone is required:
 3. After import, open the new **Opsphere** marketplace tab and install **opsphere**.
 4. Run **Developer: Reload Window**, then use **Connect / Sign in** on the Opsphere plugin card.
 
-The repository uses Cursor's strict multi-plugin layout: `.cursor-plugin/marketplace.json` resolves the installable package from `plugins/opsphere`. The importer tracks `main`; after an update, refresh the imported marketplace before reinstalling or updating the plugin.
+The repository uses Cursor's strict multi-plugin layout: `.cursor-plugin/marketplace.json` resolves the installable package from `plugins/opsphere`. A personal GitHub import does not always follow `main`. See [Plugin updates](#plugin-updates) for personal imports, team marketplaces, and how to tell a published package from the one that is installed and loaded.
 
 ### Test locally (before marketplace install)
 
-Cursor’s [plugin submission checklist](https://cursor.com/docs/reference/plugins) expects the plugin to be tested locally. From a clone of this repository:
+Cursor’s [plugin submission checklist](https://cursor.com/docs/plugins) expects the plugin to be tested locally. Copy the Cursor bundle `plugins/opsphere/`, not the whole clone. That avoids copying `.git`, `node_modules`, internal evidence, and the Codex, Claude, and Copilot packages.
 
 ```bash
 git clone https://github.com/opsphere-io/opsphere-plugin.git
@@ -41,12 +41,49 @@ cd opsphere-plugin
 npm test   # optional: same validation as CI
 
 mkdir -p ~/.cursor/plugins/local
-cp -R . ~/.cursor/plugins/local/opsphere
+cp -R plugins/opsphere ~/.cursor/plugins/local/opsphere
 ```
 
-Then in Cursor: **Reload Window** (`Cmd+Shift+P` → Reload Window) → **Settings → MCP** → connect **Opsphere** → type **`/opsphere-welcome`** in chat.
+If you edited root `docs/`, `skills/`, or other Cursor sources, run `npm run sync:cursor-marketplace` before the copy so `plugins/opsphere/` matches those sources.
 
-To remove the local copy: `rm -rf ~/.cursor/plugins/local/opsphere` and reload again.
+Then **Developer: Reload Window** and confirm the plugin under **Customize**. Local plugin imports must be allowed. On Enterprise they stay off until an admin enables **Allow local plugin imports**.
+
+Do not keep a marketplace install and this local `opsphere` directory at the same time. The editor loads both, and neither copy replaces the other. Remove the one you are not testing.
+
+To remove only the local folder you created: `rm -rf ~/.cursor/plugins/local/opsphere`, then reload. Do not delete plugin caches, edit the editor's internal databases, or overwrite install folders whose names are commit SHAs.
+
+The editor and the legacy `cursor-agent` CLI can load `~/.cursor/plugins/local` when local imports are allowed. The Terminal UI uses a different plugin directory. Check **Customize** and the CLI's own plugin list before assuming they share one registry.
+
+### Plugin updates
+
+Keep three versions separate:
+
+| Version | What it is |
+|---------|------------|
+| Published | The commit on the branch the marketplace tracks, and the `version` in that commit's `.cursor-plugin/plugin.json`. Codex (`.codex-plugin/plugin.json`) and Claude (`.claude-plugin/plugin.json`) are different packages. |
+| Installed | The snapshot this client stored. It can lag the published commit. |
+| Loaded | The package the current window is actually using. After an update that changed the installed package, reload the window or start a new session. A Cloud Agent keeps the plugin versions it started with. |
+
+Updating the package does not by itself require a new Opsphere sign-in. Reconnect only when the session is actually expired ([TROUBLESHOOTING.md](TROUBLESHOOTING.md#session-expired-or-opsphere-unavailable)).
+
+#### Personal import from GitHub
+
+The steps under [Install from the official GitHub repository](#install-from-the-official-github-repository) add a user-scoped marketplace directly from GitHub.
+
+Cursor staff have documented that this kind of install can stay pinned to the commit that was imported. **Update** or installing again can put that same snapshot back, not the latest `main`. Do not try to force a newer copy by clearing plugin caches, editing internal databases, or replacing SHA-named install folders.
+
+Source: [Plugin update and version management](https://forum.cursor.com/t/plugin-update-version-management-how-are-installed-plugins-updated/166454/8).
+
+#### Team marketplace
+
+Import the repository from **Dashboard → Plugins & MCPs** as a team marketplace. That path tracks the repository branch:
+
+- **Refresh**: an admin re-indexes the tracked branch manually.
+- **Auto Refresh**: on a GitHub import, an admin can enable it. It requires the Cursor GitHub App and re-indexes at most once every 10 minutes.
+
+Clients pick up a refreshed marketplace on the next restart or when the window gains focus. Compare the loaded `.cursor-plugin/plugin.json` version with the published one before assuming the update is in effect.
+
+Docs: [Plugins](https://cursor.com/docs/plugins).
 
 ## Step 2 — Connect your account
 
