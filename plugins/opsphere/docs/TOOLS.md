@@ -354,6 +354,12 @@ Executes the plan within execution budget, normalizes events (OCSF-like), merges
 
 **Example**: _"Run the credential abuse investigation for suspicious API spikes"_
 
+**SSE (Fase 3):** With MCP `progressToken`, the gateway atomic-stream path emits progress events (`percent`, step id/status, event counts) — no raw evidence or tool payloads. Non-streaming calls return the same final DTO.
+
+**Persistence degrade:** If ops-db migrations 232/233 are not applied yet, `run` still returns the verdict; `persistence_status` omits `investigation_id` with an explicit notice. `list` / `get` / `export` return structured `PERSISTENCE_UNAVAILABLE`.
+
+**Deploy order:** Ship the Fase 3 **gateway** before `migrate.yml` 232+233 (see gateway `docs/vigentes/seguridad/fase3-deploy-order.md`). Migrating entitlements (233) ahead of the new gateway risks entitled tools without handlers.
+
 ---
 
 ### `security_investigation_list` (Fase 3)
@@ -396,7 +402,9 @@ Generates **Markdown** or printable **HTML** for an investigation: summary, cove
 | Developer | 90 days |
 | Team | 365 days |
 
-Validated IOCs (IP, access key id, ARN, SHA-256, domain) are stored per tenant with TTL for exact lookup; arbitrary or instruction-like strings are rejected. Distilled summaries for **similar investigations** use the operational memory module (Bedrock-hosted **Cohere embed** in `eu-west-1`); only redacted summaries are embedded — never raw symptom, attacker text, or logs. Retrieved memory is **historical context** only and does not increase confidence.
+Validated IOCs (IP, access key id, ARN, SHA-256, domain) are stored per tenant with TTL for exact lookup; arbitrary or instruction-like strings are rejected (`security_ioc_pivot` fails closed). Distilled summaries for **similar investigations** use the operational memory module (Bedrock-hosted **Cohere embed** in `eu-west-1`); only redacted summaries are embedded — never raw symptom, attacker text, or logs. Retrieved memory is **historical context** only and does not increase confidence. Embedding cost is reflected in run `execution.embedding_cost_units` and gateway metrics.
+
+**Catalog margin:** The public gateway catalog announces **584** tools; union-list performance tests cap the linked-workspace list at **590**. Above that, CI `catalog-performance` fails until tools are consolidated, gated by plan/tenant, or the cap is raised with justification.
 
 ---
 
