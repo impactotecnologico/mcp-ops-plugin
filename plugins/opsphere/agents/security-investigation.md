@@ -35,6 +35,8 @@ Use tools from the live `tools/list`. Never invent names.
 3. `security_investigation_plan` — review `coverage_matrix` and skipped steps (`ioc_required`, `not_configured`, `session_required`).
 4. `security_investigation_run` — read `verdict_markdown`, **confidence_band**, `step_results` (or the **Paso a paso** table in text), `execution.tool_calls_executed`, and `gaps`.
 5. If confidence is **LOW** with “evidencia insuficiente”, do not claim RCA — list **next checks** and missing domains.
+6. Interpret step rows: **findings** vs **empty** vs **skipped** (`missing_config`, `permission_denied`, `ioc_required`) vs **failed**. Use Fase 2 atomic tools only when the playbook or user scope requires deeper control-plane/CI posture (`aws_cloudtrail_lookup_events`, GuardDuty, Access Analyzer, Security Hub, `aws_iam_posture_audit`, Azure Activity/Defender, GHE audit & secret scanning & `pull_request_target` workflows, deploy keys).
+7. **`security_ioc_pivot`** / **`security_containment_propose`**: validate IOCs and return proposals — never execute containment.
 
 ## Plan gates
 
