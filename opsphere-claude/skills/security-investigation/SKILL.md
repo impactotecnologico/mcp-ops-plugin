@@ -26,7 +26,9 @@ Playbook for Opsphere **security investigation** tools (Fase 1+2). Read-only; no
 
 - Distinguish **planned** coverage from **collected** evidence (`findings` vs `empty`).
 - Azure Log Analytics / Key Vault / default CloudWatch log group missing in catalog → **`skipped` / `missing_config`**, not failed.
-- Partial domains are expected — list under gaps; do not claim RCA on LOW + “evidencia insuficiente”.
+- Azure Activity Log / Defender (Fase 2): **no verificados en vivo** sin tenant Azure; espera `azure_login_required` o pasos omitidos en plan si Azure no está configurado.
+- Atomic tools may return **ok vacío** or **degraded** (`gaps` in structured data) — treat as skipped/missing in run, not success with evidence.
+- Partial domains are expected — list under gaps; do not claim RCA on LOW + “evidencia insuficiente”. Veredicto text must match `confidence_band` (never HIGH copy when band is LOW).
 
 ## Related
 

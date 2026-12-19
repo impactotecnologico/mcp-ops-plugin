@@ -372,9 +372,13 @@ Produces **non-executing** containment proposals (WAF block rule, access key dis
 
 AWS (delegated SSO session): `aws_cloudtrail_lookup_events` (management events, max 90d), `aws_guardduty_list_findings` / `aws_guardduty_get_finding`, `aws_access_analyzer_list_findings` / `aws_access_analyzer_get_finding`, `aws_securityhub_list_findings`, `aws_iam_posture_audit` (trust/OIDC, stale keys, MFA gaps).
 
-Azure: `azure_activity_log_query` (Resource Graph, bounded window), `azure_defender_alerts_list`.
+Azure: `azure_activity_log_query` (Resource Graph, bounded window), `azure_defender_alerts_list`. **No verificadas en vivo** en la entrega Fase 2 (sin tenant Azure de prueba): contrato cubierto por tests con fixtures real-shaped y degradación `gaps: ['azure_login_required']` cuando no hay sesión delegada. En workspace sin Azure configurado, el plan omite esos pasos (`not_configured` / dominio partial).
 
-GitHub: `ghe_org_audit_log_list`, `ghe_secret_scanning_alerts_list`, `ghe_workflows_pr_target_list`, `ghe_deploy_keys_list` — degrade to `skipped` with `permission_denied` or `plan_gated` when the API denies access.
+GitHub: `ghe_org_audit_log_list`, `ghe_secret_scanning_alerts_list`, `ghe_workflows_pr_target_list`, `ghe_deploy_keys_list`. Verificación prod en workspace Opsphere: deploy keys y PR-target **ok** (vacío o con datos); org audit **404** y secret scanning **deshabilitado en repo** → degradación con `gaps` (no error de contrato). En `security_investigation_run` aparecen como **skipped** / `missing_config`, no `failed`.
+
+**Entitlements (migración 231):** las 15 tools Fase 2 incluidas en `community`, `developer` y `team` con `counts_toward_plan_cap=false` (no consumen cupo del plan; siguen sujetas a módulos/sesión del tenant).
+
+**Verificación prod (gateway `9cd89c1`, ECS ≥`:604`, post-#458):** `aws_cloudtrail_lookup_events` y `aws_access_analyzer_list_findings` ok con datos; `aws_iam_posture_audit`, `aws_guardduty_list_findings` (sin detector), `security_ioc_pivot`, `security_containment_propose` ok; Security Hub **no suscrito** (degradación AWS); Azure **no verificado en vivo** (ver arriba).
 
 **Capability gaps:** `AccessDenied` surfaces as `permission_denied` / `missing_iam_action` with the concrete IAM action when known. Minimum read IAM per tool: gateway repo `docs/vigentes/seguridad/permisos-minimos-lectura.md` (tenant principal, not ECS deploy role).
 
