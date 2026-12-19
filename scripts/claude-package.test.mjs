@@ -80,7 +80,7 @@ test('skills and agents contain Claude-only guidance', () => {
 
 test('every skill folder matches its frontmatter name and has a description', () => {
   const skills = fs.readdirSync(path.join(pkg, 'skills'));
-  assert.equal(skills.length, 22);
+  assert.equal(skills.length, 23);
   for (const skill of skills) {
     const text = fs.readFileSync(path.join(pkg, 'skills', skill, 'SKILL.md'), 'utf8');
     const frontmatter = text.match(/^---\n([\s\S]*?)\n---\n/);
@@ -88,5 +88,5 @@ test('every skill folder matches its frontmatter name and has a description', ()
     assert.match(frontmatter[1], new RegExp(`^name: ${skill}$`, 'm'));
     assert.match(frontmatter[1], /^description: \S.+$/m);
   }
-  assert.equal(fs.readdirSync(path.join(pkg, 'agents')).length, 6);
+  assert.equal(fs.readdirSync(path.join(pkg, 'agents')).length, 7);
 });

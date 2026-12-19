@@ -16,6 +16,7 @@ const skills = [
   'qa-release-readiness',
   'configure-deployment-catalog',
   'configure-integration',
+  'security-investigation',
 ];
 const portableRules = [{ source: 'rules/onboarding-guide.mdc', destination: 'rules/onboarding-guide.mdc' }];
 const portableAgents = [

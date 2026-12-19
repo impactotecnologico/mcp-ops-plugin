@@ -14,6 +14,7 @@ const EXPECTED_AGENT_FILES = [
   'postmortem-writer.md',
   'qa-release-readiness.md',
   'qa-test-investigator.md',
+  'security-investigation.md',
 ];
 
 const EXPECTED_SKILL_DIRS = [
@@ -34,13 +35,14 @@ const EXPECTED_SKILL_DIRS = [
   'qa-test-investigation',
   'reconnect',
   'run-macro-workflows',
+  'security-investigation',
   'set-work-context',
 ];
 
-test('PLUGIN-INVENTORY.md documents the canonical six subagents and eighteen skills', () => {
+test('PLUGIN-INVENTORY.md documents the canonical subagents and skills', () => {
   const doc = fs.readFileSync(inventoryPath, 'utf8');
-  assert.match(doc, /\*\*6\*\* read-only subagents/u);
-  assert.match(doc, /\*\*18\*\* skills at the repository root/u);
+  assert.match(doc, /\*\*7\*\* read-only subagents/u);
+  assert.match(doc, /\*\*19\*\* skills at the repository root/u);
   for (const file of EXPECTED_AGENT_FILES) {
     assert.match(doc, new RegExp(String.raw`\`${file.replace('.md', '')}\.md\``));
   }

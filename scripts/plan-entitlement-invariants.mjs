@@ -13,6 +13,8 @@ const activeFiles = [
   'agents/ci-investigator.md',
   'agents/endpoint-health.md',
   'agents/postmortem-writer.md',
+  'agents/security-investigation.md',
+  'skills/security-investigation/SKILL.md',
   'skills/ci-investigation/SKILL.md',
   'skills/endpoint-health/SKILL.md',
   'skills/opsphere-onboarding/SKILL.md',
