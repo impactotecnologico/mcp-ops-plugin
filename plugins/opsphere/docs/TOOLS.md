@@ -324,6 +324,32 @@ Read-only compact incident timeline: active Datadog alerts, `deployment_status`,
 
 ---
 
+## Security investigation [built-in]
+
+Read-only declarative playbooks for security incidents. Available on **Community / Developer / Team** (see `tools/list` and `mcp-ops-db` entitlements). Prefer **`/security-investigation`** subagent or **`/security-investigation`** skill when the user wants plan → run with explicit gaps and calibrated confidence — not a scatter of atomic tools.
+
+### `security_investigation_plan`
+
+Builds a coverage matrix and ordered steps from tenant integrations, plan modules, and sessions (AWS/Azure). Returns skipped steps with reasons (`not_configured`, `session_required`, `ioc_required`, etc.).
+
+**Parameters:** `incident_type?`, `symptom?`, `window_hours?` (1–168), `iocs?` (max 20)
+
+**IOC notes:** `cf_waf_ip_audit` requires an **IPv4** in `iocs`; without it the step is `skipped` / `ioc_required`.
+
+**Example**: _"Plan a credential abuse investigation for the last 24h"_
+
+---
+
+### `security_investigation_run`
+
+Executes the plan within execution budget, normalizes events (OCSF-like), merges a timeline, and returns **Veredicto** markdown plus `structuredContent.data` (`step_results`, `confidence_band`, `execution`, `gaps`).
+
+**Confidence:** LOW when evidence is insufficient for a causal verdict; MEDIUM when findings span one domain or coverage is partial; HIGH only with supports/rejects across multiple domains with findings.
+
+**Example**: _"Run the credential abuse investigation for suspicious API spikes"_
+
+---
+
 ## Vercel
 
 Requires: `VERCEL_TOKEN` (and optionally `VERCEL_TEAM_ID` for team projects).
