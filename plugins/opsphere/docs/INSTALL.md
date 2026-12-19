@@ -181,6 +181,18 @@ See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for common issues.
 
 Opsphere ships a **Codex plugin** manifest at `.codex-plugin/plugin.json` (version **1.0.25**, separate from Cursor). Both clients use the same gateway: `https://mcp-cursor.opsphere.io/mcp`. The root plugin has **18** skills and **6** subagents — see [PLUGIN-INVENTORY.md](./PLUGIN-INVENTORY.md). Skills are shared across clients (including **`link-account`**, **`open-work-context`**, **`qa-test-investigation`**, and **`qa-release-readiness`**).
 
+### ChatGPT — MCP App global (Más → Opsphere)
+
+When Opsphere is linked as a **ChatGPT MCP App** (sidebar entry **Más → Opsphere**, fullscreen):
+
+| What you see | What it means |
+|--------------|----------------|
+| **Más → Opsphere** | Global MCP App entrypoint (investigation UI served by the **gateway**, not the plugin ZIP). |
+| **Probar ahora** / plugin detail | Codex **plugin** marketplace flow — separate from the global app. Use **Try now** only for the bundled plugin chat, not as a substitute for **Más**. |
+| OAuth at install / first MCP use | Signs you into **Opsphere** (hub). That is **not** the same as configuring Datadog, Grafana, AWS, etc. in your workspace. |
+
+After OAuth succeeds, the app may open on a **welcome screen** until you choose **Iniciar lectura**. Empty latency cards usually mean **integrations are missing in the active workspace**, not a broken login — configure them in the Opsphere admin portal or ask the model to run `ops_list_integrations`. **Developer mode** is only needed to add the Git marketplace for the Codex plugin; it is not required for the reviewed global app path once your account has access.
+
 ### Codex CLI (recommended path)
 
 From a clone of this repository:
