@@ -344,9 +344,39 @@ Builds a coverage matrix and ordered steps from tenant integrations, plan module
 
 Executes the plan within execution budget, normalizes events (OCSF-like), merges a timeline, and returns **Veredicto** markdown plus `structuredContent.data` (`step_results`, `confidence_band`, `execution`, `gaps`).
 
-**Confidence:** LOW when evidence is insufficient for a causal verdict; MEDIUM when findings span one domain or coverage is partial; HIGH only with supports/rejects across multiple domains with findings.
+**Confidence:** LOW when evidence is insufficient for a causal verdict; MEDIUM when findings span one domain or coverage is partial; HIGH only with declarative **polarity** (`supports` / `rejects`) on timeline evidence across domains — not LLM opinion.
+
+**Step outcomes:** `ok` + `findings`, `ok` + `empty`, `skipped` (`missing_config`, `ioc_required`, `session_required`, `not_configured`, `permission_denied`), `failed` (provider/runtime). Missing tenant bindings (Log Analytics workspace, Key Vault URL, default log group) → **`skipped` / `missing_config`**, never failed.
 
 **Example**: _"Run the credential abuse investigation for suspicious API spikes"_
+
+---
+
+### `security_ioc_pivot` (Fase 2)
+
+Validates IOC shape (IPv4/IPv6, access key id, ARN, SHA-256, domain/FQDN) and fans out **read-only** probes to entitled domains within execution budget. Returns a unified timeline slice and per-probe status.
+
+**Parameters:** `ioc`, `window_hours?`, `domains?`, `budget_hint?`
+
+---
+
+### `security_containment_propose` (Fase 2)
+
+Produces **non-executing** containment proposals (WAF block rule, access key disable, IAM trust restrict) with impact, reversibility, and risks. Does not apply changes or expose execution endpoints.
+
+**Parameters:** `incident_type`, `evidence_summary?`, `proposals_requested?`
+
+---
+
+### Read-only control plane & posture (Fase 2)
+
+AWS (delegated SSO session): `aws_cloudtrail_lookup_events` (management events, max 90d), `aws_guardduty_list_findings` / `aws_guardduty_get_finding`, `aws_access_analyzer_list_findings` / `aws_access_analyzer_get_finding`, `aws_securityhub_list_findings`, `aws_iam_posture_audit` (trust/OIDC, stale keys, MFA gaps).
+
+Azure: `azure_activity_log_query` (Resource Graph, bounded window), `azure_defender_alerts_list`.
+
+GitHub: `ghe_org_audit_log_list`, `ghe_secret_scanning_alerts_list`, `ghe_workflows_pr_target_list`, `ghe_deploy_keys_list` — degrade to `skipped` with `permission_denied` or `plan_gated` when the API denies access.
+
+**Capability gaps:** `AccessDenied` surfaces as `permission_denied` / `missing_iam_action` with the concrete IAM action when known. Minimum read IAM per tool: gateway repo `docs/vigentes/seguridad/permisos-minimos-lectura.md` (tenant principal, not ECS deploy role).
 
 ---
 
