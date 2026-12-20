@@ -150,6 +150,15 @@ After **Sign up free / login**, Community accounts get a **Connection Hub** with
 
 See [TOOLS.md — Connection Hub](TOOLS.md#connection-hub-personal-workspace--external-links).
 
+### OAuth vs workspace integrations (MCP Apps)
+
+| Layer | What it does | What it does **not** do |
+|-------|----------------|-------------------------|
+| **Opsphere OAuth** (Sign in / Connect on the plugin or MCP client) | Creates or resumes your **Connection Hub** session and selects the active workspace. Required before any tool runs. | Configure Datadog, Grafana, AWS, GitHub, Jira, or other provider credentials. |
+| **Workspace integrations** | Store per-provider keys and links for the **active** workspace (portal admin or `ops_configure_integration` / `ops_list_integrations` in chat). | Replace hub login; each workspace has its own integration set. |
+
+If OAuth succeeded but an investigation shows empty evidence, `missing_config` gaps, or “integración no configurada”, the hub login is fine — add or fix integrations for that workspace. OAuth again only helps when the MCP session is expired (401) or the plugin card is red.
+
 ---
 
 ## Step 4 — Configure your first integration
@@ -177,21 +186,60 @@ See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for common issues.
 
 ---
 
+## MCP Apps — operational investigation UI
+
+The gateway tool **`ops_investigation_app`** serves the embedded Opsphere investigation view (HTML from the gateway, not files in this plugin ZIP). It is **read-only**: with default arguments it returns an **idle** landing shell; **no provider reads run until you pass `start: true`**.
+
+Supported `intent` values: `incident`, `service`, `changes`, `stack_explore`, `performance` (default when omitted on a run). Optional scope: `env`, `service`, `window`, and other fields documented in `tools/list`.
+
+### ChatGPT — global MCP App (**Más → Opsphere**)
+
+When Opsphere is linked as a **ChatGPT MCP App** (sidebar **Más → Opsphere**, fullscreen):
+
+| What you see | What it means |
+|--------------|----------------|
+| **Más → Opsphere** | Global MCP App entrypoint (investigation UI from the **gateway**). |
+| **Probar ahora** / Codex plugin detail | Separate **plugin chat** marketplace flow — not a substitute for **Más**. |
+| Hub OAuth at install / first MCP use | Signs you into **Opsphere** only — see [OAuth vs workspace integrations](#oauth-vs-workspace-integrations-mcp-apps). |
+
+**Home launcher (five ways to investigate):** the first paint is a **home** screen (“¿Qué quieres investigar?”), not an automatic Datadog/Grafana pull. Nothing calls third parties until you confirm **Iniciar lectura** on a card or start a run from chat.
+
+| # | Where | What it does |
+|---|--------|----------------|
+| 1 | **Investigar incidente** | `intent: incident` — compact timeline and signals for the window you choose. |
+| 2 | **Analizar servicio** | `intent: service` — latency, errors, and logs for a named service. |
+| 3 | **Revisar cambios** | `intent: changes` — recent deploys and CI activity. |
+| 4 | **Explorar tu stack** | `intent: stack_explore` — environment health and integration inventory (read-only). |
+| 5 | **Chat (no home card)** | Ask e.g. *“Run ops_investigation_app with start true and intent performance for prod”* — generic latency / performance path when you do not pick a home card. |
+
+On each home card you can set **Parámetros** (environment, service, window), then **Iniciar lectura** — the iframe calls `ops_investigation_app` with `start: true` and the matching `intent`. After results load, **Profundizar en el chat** sends context back to the ChatGPT composer; **Volver al inicio** returns to the launcher.
+
+**Developer mode** is only needed to add the Git marketplace for the Codex **plugin**; it is not required for the reviewed **Más → Opsphere** global app once your account has access.
+
+### Cursor, Claude, and VS Code (inline MCP Apps)
+
+These hosts do **not** use the ChatGPT **Más** sidebar entry. When the client supports MCP Apps (Cursor / Grok Build with MCP Apps, Claude Code or hosted Claude with the Opsphere connector, VS Code with Copilot MCP Apps in the IDE), the model can render the **same** investigation iframe **inline** in chat by calling:
+
+```text
+ops_investigation_app with start: true
+```
+
+Add optional arguments (`intent`, `env`, `service`, `window`, …) the same way as in ChatGPT. Examples:
+
+- *“Open the Opsphere investigation app for service checkout in prod (start true, intent service).”*
+- *“Call ops_investigation_app with start true and intent changes for the last 1h.”*
+
+Without `start: true`, the tool returns the idle shell only. If the entitlement is missing from your plan, `ops_investigation_app` will not appear in `tools/list` — contact support or your workspace admin.
+
+Install paths: **Cursor** — marketplace steps above; **Claude** — [`opsphere-claude/`](../opsphere-claude/README.md) or Anthropic plugin directory; **VS Code** — [`opsphere-vscode/`](../opsphere-vscode/README.md) or Copilot plugin marketplace. Complete **hub OAuth** on the connector before expecting the app UI.
+
+---
+
 ## Codex / ChatGPT
 
 Opsphere ships a **Codex plugin** manifest at `.codex-plugin/plugin.json` (version **1.0.25**, separate from Cursor). Both clients use the same gateway: `https://mcp-cursor.opsphere.io/mcp`. The root plugin has **18** skills and **6** subagents — see [PLUGIN-INVENTORY.md](./PLUGIN-INVENTORY.md). Skills are shared across clients (including **`link-account`**, **`open-work-context`**, **`qa-test-investigation`**, and **`qa-release-readiness`**).
 
-### ChatGPT — MCP App global (Más → Opsphere)
-
-When Opsphere is linked as a **ChatGPT MCP App** (sidebar entry **Más → Opsphere**, fullscreen):
-
-| What you see | What it means |
-|--------------|----------------|
-| **Más → Opsphere** | Global MCP App entrypoint (investigation UI served by the **gateway**, not the plugin ZIP). |
-| **Probar ahora** / plugin detail | Codex **plugin** marketplace flow — separate from the global app. Use **Try now** only for the bundled plugin chat, not as a substitute for **Más**. |
-| OAuth at install / first MCP use | Signs you into **Opsphere** (hub). That is **not** the same as configuring Datadog, Grafana, AWS, etc. in your workspace. |
-
-After OAuth succeeds, the app may open on a **welcome screen** until you choose **Iniciar lectura**. Empty latency cards usually mean **integrations are missing in the active workspace**, not a broken login — configure them in the Opsphere admin portal or ask the model to run `ops_list_integrations`. **Developer mode** is only needed to add the Git marketplace for the Codex plugin; it is not required for the reviewed global app path once your account has access.
+For the fullscreen ChatGPT investigation experience and the five home/chat investigation paths, see [MCP Apps — operational investigation UI](#mcp-apps--operational-investigation-ui) above. The sections below cover the Codex **plugin** marketplace and CLI.
 
 ### Codex CLI (recommended path)
 
