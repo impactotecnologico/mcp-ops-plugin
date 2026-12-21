@@ -58,7 +58,6 @@ infra/local
 **/secure/
 **/may-2026/
 .reg.txt
-mcp_partner_shared
 logs/
 **/logs/
 *.log
