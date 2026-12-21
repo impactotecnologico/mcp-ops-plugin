@@ -66,8 +66,6 @@ test('MCP config carries no credentials and a fixed https endpoint', () => {
 test('skills and agents contain Claude-only guidance', () => {
   const hostForbidden = /Cursor|Codex|CallMcpTool|Settings → Extensions|alwaysApply|\.mdc\b|codex mcp|claude mcp login opsphere\b|(^|[\s`(*"'])\/opsphere-[a-z]/m;
   for (const file of files.filter(f => f.endsWith('.md') && /^(skills|agents)\//.test(f))) {
-    // The connect-another-client guide intentionally lists every other Opsphere client.
-    if (file.startsWith('skills/connect-another-client/')) continue;
     const text = fs.readFileSync(path.join(pkg, file), 'utf8');
     assert.doesNotMatch(text, hostForbidden, `host-specific guidance in opsphere-claude/${file}`);
   }
@@ -80,7 +78,8 @@ test('skills and agents contain Claude-only guidance', () => {
 
 test('every skill folder matches its frontmatter name and has a description', () => {
   const skills = fs.readdirSync(path.join(pkg, 'skills'));
-  assert.equal(skills.length, 23);
+  assert.equal(skills.length, 22);
+  assert.ok(!skills.includes('connect-another-client'), 'connect-another-client must not ship in the Claude package');
   for (const skill of skills) {
     const text = fs.readFileSync(path.join(pkg, 'skills', skill, 'SKILL.md'), 'utf8');
     const frontmatter = text.match(/^---\n([\s\S]*?)\n---\n/);

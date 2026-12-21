@@ -1,7 +1,7 @@
 {
   "name": "opsphere",
   "displayName": "Opsphere — DevOps & SRE Intelligence",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "Investigate outages, failed CI pipelines, deployments, endpoint health and release readiness from Claude, using your Datadog, GitHub, Vercel, AWS, Kubernetes, Sentry, Jira and other connected tools through the Opsphere remote MCP gateway.",
   "author": {
     "name": "Opsphere",
