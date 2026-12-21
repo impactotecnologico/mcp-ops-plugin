@@ -20,6 +20,7 @@ import {
   FULL_OVERLAYS,
   REPLACEMENTS,
   REWRITE_EXEMPT_PREFIXES,
+  SKILLS_EXCLUDED,
   SLASH_TARGETS,
 } from './claude-package/config.mjs';
 
@@ -73,6 +74,7 @@ function buildPackage() {
   const out = new Map();
   const skillsRoot = path.join(root, 'skills');
   for (const skill of fs.readdirSync(skillsRoot, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name).sort()) {
+    if (Object.hasOwn(SKILLS_EXCLUDED, skill)) continue;
     for (const relative of filesUnder(path.join(skillsRoot, skill))) {
       out.set(`skills/${skill}/${relative}`, read(`skills/${skill}/${relative}`));
     }

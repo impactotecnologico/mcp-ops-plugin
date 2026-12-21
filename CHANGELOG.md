@@ -1,5 +1,9 @@
 # Changelog
 
+## Claude package 1.1.5 (Directory policy)
+
+- The Claude package no longer ships the `connect-another-client` skill. Its guide listed install commands for the plugins of other clients, which the Claude directory policy treats as asking the user to install another plugin. Other clients keep the skill unchanged. Claude **1.1.5**.
+
 ## Cloud Catalog access guidance
 
 - Updated setup and QA instructions for service selection, ambiguous AWS profiles and equivalent access verification. Codex 1.0.27, Cursor 1.0.32 and Claude 1.1.1 include the updated guidance.

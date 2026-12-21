@@ -9,7 +9,7 @@ export const COMMANDS_SKIPPED = {
   'link-account': 'duplicate of skills/link-account',
   'noibu-analytics': 'duplicate of skills/noibu-analytics',
   'open-work-context': 'duplicate of skills/open-work-context',
-  'opsphere-connect-another-client': 'covered by skills/connect-another-client',
+  'opsphere-connect-another-client': 'connect-another-client is not shipped in the Claude package',
   'opsphere-reconnect': 'covered by skills/reconnect (Claude overlay)',
 };
 
@@ -21,7 +21,6 @@ export const SLASH_TARGETS = {
   'opsphere-setup': 'opsphere-setup',
   'opsphere-welcome': 'opsphere-welcome',
   'opsphere-reconnect': 'reconnect',
-  'opsphere-connect-another-client': 'connect-another-client',
   'opsphere-onboarding': 'opsphere-onboarding',
   'integration-status': 'integration-status',
   'execution-budget': 'execution-budget',
@@ -33,8 +32,17 @@ export const SLASH_TARGETS = {
   'qa-release-readiness': 'qa-release-readiness',
 };
 
-/** This generated client guide intentionally describes every other Opsphere client. */
-export const REWRITE_EXEMPT_PREFIXES = ['skills/connect-another-client/'];
+/**
+ * Root skills that are not shipped in the Claude package. connect-another-client carries install
+ * commands for the plugins of other clients, which the Claude directory policy treats as asking the
+ * user to install another plugin.
+ */
+export const SKILLS_EXCLUDED = {
+  'connect-another-client': 'lists install commands for other clients\' plugins',
+};
+
+/** Generated files that may mention other Opsphere clients (none today). */
+export const REWRITE_EXEMPT_PREFIXES = [];
 
 /**
  * Full-file Claude overlays (scripts/claude-package/overlays/<path>). Each is pinned to the
