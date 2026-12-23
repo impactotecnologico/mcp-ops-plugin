@@ -6,8 +6,8 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 - `destructiveHint`: puede borrar, sobrescribir, revocar o ejecutar una acción irreversible.
 - `openWorldHint`: puede cambiar un sistema público o un tercero externo.
 
-- Tools auditadas: 566
-- Solo lectura: 502
+- Tools auditadas: 587
+- Solo lectura: 523
 - Con efectos o cambios de estado: 64
 - Destructivas o irreversibles: 35
 - Cambian sistemas públicos o externos: 19
@@ -58,6 +58,8 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `atlas_search_indexes_list` | true | false | false | Solo consulta | Permitida |
 | `atlas_slow_queries_recent` | true | false | false | Solo consulta | Permitida |
 | `atlas_tls_summary` | true | false | false | Solo consulta | Permitida |
+| `aws_access_analyzer_get_finding` | true | false | false | Solo consulta | Permitida |
+| `aws_access_analyzer_list_findings` | true | false | false | Solo consulta | Permitida |
 | `aws_athena_query` | false | false | false | Cambia estado privado de forma acotada | Permitida |
 | `aws_bedrock_agent_alias_update` | false | false | false | Cambia estado privado de forma acotada | Bloqueada |
 | `aws_bedrock_agent_diagnose` | true | false | false | Solo consulta | Permitida |
@@ -72,6 +74,7 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `aws_bedrock_metrics_summary` | true | false | false | Solo consulta | Permitida |
 | `aws_budget_status` | true | false | false | Solo consulta | Permitida |
 | `aws_cli_query` | true | false | false | Solo consulta | Permitida |
+| `aws_cloudtrail_lookup_events` | true | false | false | Solo consulta | Permitida |
 | `aws_cloudwatch_log_groups_list` | true | false | false | Solo consulta | Permitida |
 | `aws_cloudwatch_log_streams_list` | true | false | false | Solo consulta | Permitida |
 | `aws_cloudwatch_logs_anomalies_list` | true | false | false | Solo consulta | Permitida |
@@ -92,11 +95,15 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `aws_dynamodb_query` | true | false | false | Solo consulta | Permitida |
 | `aws_ecr_images` | true | false | false | Solo consulta | Permitida |
 | `aws_ecr_repos` | true | false | false | Solo consulta | Permitida |
+| `aws_guardduty_get_finding` | true | false | false | Solo consulta | Permitida |
+| `aws_guardduty_list_findings` | true | false | false | Solo consulta | Permitida |
+| `aws_iam_posture_audit` | true | false | false | Solo consulta | Permitida |
 | `aws_lambda_agent_diagnose` | true | false | false | Solo consulta | Permitida |
 | `aws_rds_data_query` | true | false | false | Solo consulta | Permitida |
 | `aws_s3_find` | true | false | false | Solo consulta | Permitida |
 | `aws_secretsmanager_describe` | true | false | false | Solo consulta | Permitida |
 | `aws_secretsmanager_list` | true | false | false | Solo consulta | Permitida |
+| `aws_securityhub_list_findings` | true | false | false | Solo consulta | Permitida |
 | `aws_session_revoke` | false | true | false | Sobrescribe, elimina o revoca estado privado | Bloqueada |
 | `aws_session_status` | false | false | false | Cambia estado privado de forma acotada | Permitida |
 | `aws_sso_login` | false | false | false | Cambia estado privado de forma acotada | Bloqueada |
@@ -107,6 +114,7 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `aws_sso_login_remote` | false | false | false | Cambia estado privado de forma acotada | Bloqueada |
 | `aws_sso_logout` | false | true | false | Sobrescribe, elimina o revoca estado privado | Bloqueada |
 | `aws_sts_whoami` | true | false | false | Solo consulta | Permitida |
+| `azure_activity_log_query` | true | false | false | Solo consulta | Permitida |
 | `azure_ai_deployment_status` | true | false | false | Solo consulta | Permitida |
 | `azure_ai_deployments` | true | false | false | Solo consulta | Permitida |
 | `azure_blob_find` | true | false | false | Solo consulta | Permitida |
@@ -116,6 +124,7 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `azure_copilot_agents` | true | false | false | Solo consulta | Permitida |
 | `azure_cost_breakdown` | true | false | false | Solo consulta | Permitida |
 | `azure_cost_summary` | true | false | false | Solo consulta | Permitida |
+| `azure_defender_alerts_list` | true | false | false | Solo consulta | Permitida |
 | `azure_devops_pipeline_run_get` | true | false | false | Solo consulta | Permitida |
 | `azure_devops_pipelines_latest` | true | false | false | Solo consulta | Permitida |
 | `azure_devops_projects` | true | false | false | Solo consulta | Permitida |
@@ -284,6 +293,8 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `ghe_billing_summary` | true | false | false | Solo consulta | Permitida |
 | `ghe_branches_list` | true | false | false | Solo consulta | Permitida |
 | `ghe_commits_list` | true | false | false | Solo consulta | Permitida |
+| `ghe_deploy_keys_list` | true | false | false | Solo consulta | Permitida |
+| `ghe_org_audit_log_list` | true | false | false | Solo consulta | Permitida |
 | `ghe_org_repos` | true | false | false | Solo consulta | Permitida |
 | `ghe_pr_detail` | true | false | false | Solo consulta | Permitida |
 | `ghe_pr_diff` | true | false | false | Solo consulta | Permitida |
@@ -291,10 +302,12 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `ghe_repo_prs` | true | false | false | Solo consulta | Permitida |
 | `ghe_repo_summary` | true | false | false | Solo consulta | Permitida |
 | `ghe_search_code` | true | false | false | Solo consulta | Permitida |
+| `ghe_secret_scanning_alerts_list` | true | false | false | Solo consulta | Permitida |
 | `ghe_tags_list` | true | false | false | Solo consulta | Permitida |
 | `ghe_workflow_dispatch` | false | true | true | Cambio externo o irreversible | Bloqueada |
 | `ghe_workflow_list` | true | false | false | Solo consulta | Permitida |
 | `ghe_workflow_runs_list` | true | false | false | Solo consulta | Permitida |
+| `ghe_workflows_pr_target_list` | true | false | false | Solo consulta | Permitida |
 | `gl_billing_summary` | true | false | false | Solo consulta | Permitida |
 | `gl_branches_list` | true | false | false | Solo consulta | Permitida |
 | `gl_ci_usage` | true | false | false | Solo consulta | Permitida |
@@ -434,6 +447,7 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `ops_execution_budget` | true | false | false | Solo consulta | Permitida |
 | `ops_get_work_context` | true | false | false | Solo consulta | Permitida |
 | `ops_incident_rollup` | true | false | false | Solo consulta | Permitida |
+| `ops_investigation_app` | true | false | false | Solo consulta | Permitida |
 | `ops_list_integrations` | true | false | false | Solo consulta | Permitida |
 | `ops_my_usage` | true | false | false | Solo consulta | Permitida |
 | `ops_remove_integration` | false | true | false | Sobrescribe, elimina o revoca estado privado | Permitida |
@@ -507,6 +521,13 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `repos_list` | true | false | false | Solo consulta | Permitida |
 | `repos_search_text` | true | false | false | Solo consulta | Permitida |
 | `repos_var_where` | true | false | false | Solo consulta | Permitida |
+| `security_containment_propose` | true | false | false | Solo consulta | Permitida |
+| `security_investigation_export` | true | false | false | Solo consulta | Permitida |
+| `security_investigation_get` | true | false | false | Solo consulta | Permitida |
+| `security_investigation_list` | true | false | false | Solo consulta | Permitida |
+| `security_investigation_plan` | true | false | false | Solo consulta | Permitida |
+| `security_investigation_run` | true | false | false | Solo consulta | Permitida |
+| `security_ioc_pivot` | true | false | false | Solo consulta | Permitida |
 | `sentry_event_get` | true | false | false | Solo consulta | Permitida |
 | `sentry_events_search` | true | false | false | Solo consulta | Permitida |
 | `sentry_issues_export` | true | false | false | Solo consulta | Permitida |
