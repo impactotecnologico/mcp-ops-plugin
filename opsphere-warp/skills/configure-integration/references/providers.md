@@ -512,3 +512,37 @@ Each INT/TST/PRE/PRD Application has its **own** Application ID and restricted k
 - Module disabled → enable **MongoDB Atlas** in Opsphere Admin → Tools for the workspace; plan must include the tool tier (Community has five core `atlas_*` tools; Developer+ unlocks the full set).
 
 **Incident tip:** `atlas_quick_status` → `atlas_alerts_active` + `atlas_events_recent` → `atlas_slow_queries_recent` or `atlas_performance_advisor_indexes` for query pain; pair with application traces from Datadog or Sentry when the active work context includes them.
+
+---
+
+## Provider: Privy
+
+**Required credentials**:
+
+| Key | Required | Description | Where to find it |
+|-----|----------|-------------|------------------|
+| `PRIVY_APP_ID` | Yes | Privy application id | Privy dashboard → Settings → Basics |
+| `PRIVY_APP_SECRET` | Yes | Read-only App Secret | Privy dashboard → Settings → App secrets → **read-only** secret |
+
+> **Security:** Create an App Secret with **read-only** permissions only. Opsphere calls `https://api.privy.io` with Basic Auth and header `privy-app-id`. Never paste wallet private keys, authorization keys, or user-controlled secrets — the gateway does not store them. User-facing tools sanitize linked-account PII.
+
+**Setup steps**:
+
+1. Ask: "I need your Privy App ID and a read-only App Secret from the Privy dashboard."
+2. Direct to Privy → Settings → Basics for the App ID.
+3. Create a new **read-only** App Secret under Settings → App secrets (not full-access).
+4. In Opsphere Web Admin → Capabilities → **Privy**, save App ID and App Secret, or call:
+   ```
+   ops_configure_integration(provider: "privy", credentials: {
+     "PRIVY_APP_ID": "<app_id>",
+     "PRIVY_APP_SECRET": "<read_only_secret>"
+   })
+   ```
+   when the plugin whitelist includes `privy` after gateway release.
+5. Call `ops_test_integration(provider: "privy")` after configure (gateway) or use Admin **Test connection** (`GET /v1/wallets?limit=1`).
+6. On success: "Privy is connected for read-only wallet operations. Start with `privy_list_wallets` or `privy_get_wallet_controls` for policy incidents."
+
+**Common issues**:
+- 401 → wrong App ID or secret.
+- 403 with `insufficient_app_secret_permissions` → secret is not read-only or lacks GET wallet access; recreate a read-only secret.
+- PII concerns → prefer `privy_get_user` / targeted lookups over `privy_list_users`; responses are minimized but still treat output as sensitive.

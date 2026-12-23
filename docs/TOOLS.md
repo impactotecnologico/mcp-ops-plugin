@@ -1473,6 +1473,28 @@ Read-only lookups against `https://api.pinata.cloud`. The JWT or API key is neve
 
 ---
 
+## Privy
+
+Read-only REST lookups against `https://api.privy.io` using Basic Auth (App ID + read-only App Secret) and the `privy-app-id` header. The module supports operational intelligence on embedded wallets, policies, quorums, transactions, and minimized user facts — not Privy login for Opsphere itself. Community and Developer do not include these tools until entitlements land with the gateway release. Team and above are the expected tier; Enterprise and Custom inherit them. The module stays off until the workspace enables it. App ID may display as plaintext; the App Secret is never returned. Presenters minimize PII (no full emails, phone numbers, or linked-account tokens).
+
+| Tool | Purpose |
+|------|---------|
+| `privy_list_wallets` | Paginated wallet inventory (`GET /v1/wallets`) |
+| `privy_get_wallet` | One wallet by `wallet_id` or lookup by on-chain `address` |
+| `privy_list_policies` | Policy metadata without embedded rules |
+| `privy_get_policy` | Policy including `rules` |
+| `privy_get_wallet_controls` | Composed read-only view: wallet policies, owner, signers, quorums |
+| `privy_list_key_quorums` / `privy_get_key_quorum` | Authorization quorums and thresholds |
+| `privy_get_transaction` | Transaction status by Privy id |
+| `privy_get_transaction_by_reference` | Transactions by `reference_id` |
+| `privy_get_user` | Minimized user operational profile (strict PII sanitization) |
+| `privy_list_users` | Paginated users — restricted diagnostic use; responses minimized |
+| `privy_get_wallet_balances` | Aggregated balances per wallet (`GET /v1/wallets/{id}/balance`) |
+
+Connection test (Admin API): `GET /v1/wallets?limit=1` with the stored read-only secret.
+
+---
+
 ## Plan-gated tools
 
 The following categories may be available when their individual tools are included in the current plan and their tenant modules/integrations are configured:
