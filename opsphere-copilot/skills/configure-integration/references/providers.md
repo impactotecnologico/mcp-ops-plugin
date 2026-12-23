@@ -540,9 +540,11 @@ Each INT/TST/PRE/PRD Application has its **own** Application ID and restricted k
    ```
    when the plugin whitelist includes `privy` after gateway release.
 5. Call `ops_test_integration(provider: "privy")` after configure (gateway) or use Admin **Test connection** (`GET /v1/wallets?limit=1`).
-6. On success: "Privy is connected for read-only wallet operations. Start with `privy_list_wallets` or `privy_get_wallet_controls` for policy incidents."
+6. Enable **Privy** in Opsphere Web Admin → **Tools** for the workspace (credentials alone do not enable the module). Team plan includes all twelve `privy_*` tools; Developer includes eight core reads; Community has none until upgraded.
+7. On success (connection verified **and** module enabled): "Privy is connected for read-only wallet operations. Start with `privy_list_wallets` or `privy_get_wallet_controls` for policy incidents."
 
 **Common issues**:
 - 401 → wrong App ID or secret.
 - 403 with `insufficient_app_secret_permissions` → secret is not read-only or lacks GET wallet access; recreate a read-only secret.
+- Module disabled or `MODULE_DISABLED_IN_WORKSPACE` → enable **Privy** under Admin → Tools; confirm the plan includes the needed `privy_*` entitlements.
 - PII concerns → prefer `privy_get_user` / targeted lookups over `privy_list_users`; responses are minimized but still treat output as sensitive.
