@@ -603,6 +603,119 @@ Multi-project overview: status rollup across accessible projects.
 
 ---
 
+## Neon
+
+Requires: `neon.api_key` (Neon API key with access to the target organization/project). Optional `neon.org_id` (required for `neon_consumption_get`) and `neon.default_project_id`.
+
+Read-only integration with the Neon Control API (`https://console.neon.tech`). The gateway issues **GET requests only** to an allowlisted path set; endpoints that return passwords, connection URIs, JWKS, or email-provider secrets are not callable. Responses are sanitized (credential fields stripped; DDL and text redacted/truncated). Module is **disabled by default** until enabled per workspace.
+
+**Plan entitlements:** Developer — 8 tools (cap 300); Team/Enterprise — all 15. Community has the module catalog entries but no included tools until upgraded.
+
+### `neon_advisors_list`
+List Neon security and performance advisor issues (provider alpha API; needs the Data API). Read-only.
+
+**Example**: _"List Neon security and performance advisors"_
+
+---
+
+### `neon_branch_get`
+Read one Neon branch. Read-only.
+
+**Example**: _"Details for Neon branch main"_
+
+---
+
+### `neon_branches_list`
+List database branches of a Neon project with default, protected state and size. Read-only.
+
+**Example**: _"List branches on my Neon project"_
+
+---
+
+### `neon_consumption_get`
+Read compute, storage and transfer consumption (paid Neon plans) of one project, the configured default one, or the organization. Read-only.
+
+**Example**: _"Show Neon compute and storage consumption for my org"_
+
+---
+
+### `neon_databases_list`
+List databases on a Neon branch. Read-only.
+
+**Example**: _"List databases on Neon branch main"_
+
+---
+
+### `neon_endpoints_list`
+List Neon compute endpoints: host, autoscaling limits, suspend timeout, pooler and state. No passwords.
+
+**Example**: _"List compute endpoints for my Neon project"_
+
+---
+
+### `neon_operations_list`
+List recent Neon project operations with status and failures. Read-only.
+
+**Example**: _"Show recent Neon operations and failures"_
+
+---
+
+### `neon_project_get`
+Read one Neon project: settings, quotas, history retention, autoscaling defaults and IP allowlist. Read-only.
+
+**Example**: _"Show settings for Neon project cool-darkness-12345678"_
+
+---
+
+### `neon_project_overview`
+Summarize one Neon project: configuration, branches, computes and recent failed operations. Read-only.
+
+**Example**: _"Give me an overview of my Neon production project"_
+
+---
+
+### `neon_projects_list`
+List Neon Postgres projects with region and Postgres version. Start here to get project_id. Read-only.
+
+**Example**: _"List my Neon projects"_
+
+---
+
+### `neon_roles_list`
+List Postgres roles on a Neon branch. Passwords are never returned.
+
+**Example**: _"List Postgres roles on Neon branch main"_
+
+---
+
+### `neon_schema_compare`
+Diff the schema of a Neon branch against its parent, another branch or a point in time. Read-only.
+
+**Example**: _"Compare Neon branch main schema against production"_
+
+---
+
+### `neon_schema_get`
+Read the DDL of one database on a Neon branch. No table data. Read-only.
+
+**Example**: _"Show schema DDL for database neondb on branch main"_
+
+---
+
+### `neon_services_get`
+Read Neon Auth and Data API configuration of a branch, without secrets. Pass database_name for the Data API.
+
+**Example**: _"Read Neon Auth and Data API config without secrets"_
+
+---
+
+### `neon_snapshots_list`
+List Neon snapshots; pass branch_id to include its backup schedule. Read-only.
+
+**Example**: _"List snapshots and backup schedule for Neon branch main"_
+
+---
+
 ## GitHub Enterprise
 
 Requires: `GHE_TOKEN` (and optionally `GHE_BASE_URL` for self-hosted instances).

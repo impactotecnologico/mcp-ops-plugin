@@ -464,6 +464,43 @@ Each INT/TST/PRE/PRD Application has its **own** Application ID and restricted k
 
 ---
 
+## Provider: Neon
+
+**Required credentials**:
+
+| Key | Required | Description | Where to find it |
+|-----|----------|-------------|------------------|
+| `neon.api_key` | Yes | Neon API key (Personal or Organization; project-scoped keys may limit visibility) | Neon Console → Account → API keys |
+| `neon.org_id` | No | Organization id | Required for `neon_consumption_get`; Neon Console → Organization settings |
+| `neon.default_project_id` | No | Default Neon project id | Optional shortcut when the user omits `project_id` on tool calls |
+
+> **Read-only enforcement:** Opsphere only issues GET requests to Neon’s Control API and blocks secret-bearing endpoints. The API key itself is stored encrypted and never returned by list APIs.
+
+**Setup steps**:
+
+1. Ask: "I need your Neon API key. Organization-scoped keys work best if you use consumption tools; project keys are fine for single-project investigations."
+2. Direct to Neon Console → Account → API keys → Create API key. Confirm whether the org is managed via Vercel (key capabilities may differ).
+3. Call `ops_configure_integration`:
+   ```
+   ops_configure_integration(provider: "neon", credentials: {
+     "neon.api_key": "<key>",
+     "neon.org_id": "<optional-org-id>",
+     "neon.default_project_id": "<optional-project-id>"
+   })
+   ```
+4. Call `ops_test_integration(provider: "neon")` to verify (lists projects when the key is valid).
+5. On success: "Neon is connected. Start with `neon_projects_list`, `neon_project_overview`, or branch/schema tools — plan entitlements may limit some Team-only tools on Developer."
+
+**Common issues**:
+
+- 401/403 → invalid key or insufficient scope for the requested project/org.
+- Missing `neon.org_id` on consumption → pass org id in credentials or tool args where supported.
+- Module disabled → enable the `neon` module for the workspace in Web Admin before tools execute.
+
+**Investigation tip:** Use `neon_project_overview` for a bounded fan-out, then `neon_operations_list` for failed ops, `neon_schema_get` / `neon_schema_compare` for DDL drift, and `neon_services_get` for Auth/Data API posture (sanitized).
+
+---
+
 ## Provider: MongoDB Atlas
 
 **Required credentials** (use **one** auth path):
