@@ -6,8 +6,8 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 - `destructiveHint`: puede borrar, sobrescribir, revocar o ejecutar una acción irreversible.
 - `openWorldHint`: puede cambiar un sistema público o un tercero externo.
 
-- Tools auditadas: 587
-- Solo lectura: 523
+- Tools auditadas: 614
+- Solo lectura: 550
 - Con efectos o cambios de estado: 64
 - Destructivas o irreversibles: 35
 - Cambian sistemas públicos o externos: 19
@@ -412,6 +412,21 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `memory_search` | false | false | false | Cambia estado privado de forma acotada | Permitida |
 | `memory_session_touch` | false | false | false | Cambia estado privado de forma acotada | Permitida |
 | `memory_store` | false | true | false | Sobrescribe, elimina o revoca estado privado | Permitida |
+| `neon_advisors_list` | true | false | false | Solo consulta | Permitida |
+| `neon_branch_get` | true | false | false | Solo consulta | Permitida |
+| `neon_branches_list` | true | false | false | Solo consulta | Permitida |
+| `neon_consumption_get` | true | false | false | Solo consulta | Permitida |
+| `neon_databases_list` | true | false | false | Solo consulta | Permitida |
+| `neon_endpoints_list` | true | false | false | Solo consulta | Permitida |
+| `neon_operations_list` | true | false | false | Solo consulta | Permitida |
+| `neon_project_get` | true | false | false | Solo consulta | Permitida |
+| `neon_project_overview` | true | false | false | Solo consulta | Permitida |
+| `neon_projects_list` | true | false | false | Solo consulta | Permitida |
+| `neon_roles_list` | true | false | false | Solo consulta | Permitida |
+| `neon_schema_compare` | true | false | false | Solo consulta | Permitida |
+| `neon_schema_get` | true | false | false | Solo consulta | Permitida |
+| `neon_services_get` | true | false | false | Solo consulta | Permitida |
+| `neon_snapshots_list` | true | false | false | Solo consulta | Permitida |
 | `noibu_company_get` | true | false | false | Solo consulta | Permitida |
 | `noibu_domain_get` | true | false | false | Solo consulta | Permitida |
 | `noibu_domains_list` | true | false | false | Solo consulta | Permitida |
@@ -469,6 +484,18 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `pingdom_check_uptime` | true | false | false | Solo consulta | Permitida |
 | `pingdom_checks_list` | true | false | false | Solo consulta | Permitida |
 | `pingdom_summary` | true | false | false | Solo consulta | Permitida |
+| `privy_get_key_quorum` | true | false | false | Solo consulta | Permitida |
+| `privy_get_policy` | true | false | false | Solo consulta | Permitida |
+| `privy_get_transaction` | true | false | false | Solo consulta | Permitida |
+| `privy_get_transaction_by_reference` | true | false | false | Solo consulta | Permitida |
+| `privy_get_user` | true | false | false | Solo consulta | Permitida |
+| `privy_get_wallet` | true | false | false | Solo consulta | Permitida |
+| `privy_get_wallet_balances` | true | false | false | Solo consulta | Permitida |
+| `privy_get_wallet_controls` | true | false | false | Solo consulta | Permitida |
+| `privy_list_key_quorums` | true | false | false | Solo consulta | Permitida |
+| `privy_list_policies` | true | false | false | Solo consulta | Permitida |
+| `privy_list_users` | true | false | false | Solo consulta | Permitida |
+| `privy_list_wallets` | true | false | false | Solo consulta | Permitida |
 | `prom_alerts` | true | false | false | Solo consulta | Permitida |
 | `prom_label_values` | true | false | false | Solo consulta | Permitida |
 | `prom_query` | true | false | false | Solo consulta | Permitida |

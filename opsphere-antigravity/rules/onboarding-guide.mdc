@@ -49,6 +49,7 @@ Tools can include the following once authenticated, entitled, and configured:
 | Deployments | Multi-stack (catalog) | **`deployment_status`** (preferred) — Vercel, CI, GitOps, S3+CloudFront, ECS from your configured sources |
 | Deployments | Vercel (direct) | `vercel_deploys_latest`, `vercel_project_status` — only when user asks Vercel-only or `deployment_status` gaps suggest it |
 | Deployments | Railway (direct) | `railway_projects_list`, `railway_project_status`, `railway_deployments_latest`, `railway_logs`, `railway_health_summary`, `railway_incident_diagnosis` — 17 read-only tools when Railway module is enabled |
+| Databases | Neon (paid) | `neon_projects_list`, `neon_project_overview`, `neon_branches_list`, `neon_schema_get`, `neon_operations_list` — 15 read-only tools when Neon module is enabled (Developer: 8 tools) |
 | Source Control | GitHub Enterprise | `ghe_repo_summary`, `ghe_actions_latest` |
 | Source Control | Bitbucket | `bb_pipelines_latest`, `bb_pipeline_diagnose` |
 | CDN / DNS | Cloudflare | `cf_quick_status`, `cf_dns_records`, `cf_cache_purge_history`, `cf_cache_analytics`, `cf_cache_probe` |
@@ -165,6 +166,7 @@ If a tool returns an error about missing credentials or an unconfigured provider
    - `dd_` → Datadog
    - `vercel_` → Vercel
    - `railway_` → Railway
+   - `neon_` → Neon
    - `ghe_` → GitHub
    - `bb_` → Bitbucket
    - `gl_` → GitLab
@@ -376,6 +378,9 @@ Users might say things like:
 - "Show failed Railway deployments in production" — `railway_deployments_latest` with status filter
 - "Diagnose my Railway API outage" — `railway_incident_diagnosis` → `railway_logs`
 - "Configure my Railway" — triggers the `configure-integration` skill (account, workspace, or project API token)
+- "Overview of my Neon production project" — `neon_project_overview` when Neon is configured and module enabled
+- "Show failed Neon operations" — `neon_operations_list`
+- "Configure Neon" — triggers the `configure-integration` skill (Neon API key; optional org/project ids)
 - "¿Cuál fue el último despliegue?" / "What was the last deployment?" — **`deployment_status(scope=auto)`** first
 - "When did we last publish to production?" — **`deployment_status`**
 - "Search Datadog logs for errors in the last hour"
