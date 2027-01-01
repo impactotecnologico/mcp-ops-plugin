@@ -6,8 +6,8 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 - `destructiveHint`: puede borrar, sobrescribir, revocar o ejecutar una acción irreversible.
 - `openWorldHint`: puede cambiar un sistema público o un tercero externo.
 
-- Tools auditadas: 614
-- Solo lectura: 550
+- Tools auditadas: 656
+- Solo lectura: 592
 - Con efectos o cambios de estado: 64
 - Destructivas o irreversibles: 35
 - Cambian sistemas públicos o externos: 19
@@ -370,6 +370,18 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `infra_tfvars_find` | true | false | false | Solo consulta | Permitida |
 | `investigation_close` | true | false | false | Solo consulta | Permitida |
 | `investigation_open` | true | false | false | Solo consulta | Permitida |
+| `jenkins_artifacts_list` | true | false | false | Solo consulta | Permitida |
+| `jenkins_build_get` | true | false | false | Solo consulta | Permitida |
+| `jenkins_build_log` | true | false | false | Solo consulta | Permitida |
+| `jenkins_builds_latest` | true | false | false | Solo consulta | Permitida |
+| `jenkins_job_get` | true | false | false | Solo consulta | Permitida |
+| `jenkins_jobs_list` | true | false | false | Solo consulta | Permitida |
+| `jenkins_nodes_list` | true | false | false | Solo consulta | Permitida |
+| `jenkins_pipeline_diagnose` | true | false | false | Solo consulta | Permitida |
+| `jenkins_queue_list` | true | false | false | Solo consulta | Permitida |
+| `jenkins_status` | true | false | false | Solo consulta | Permitida |
+| `jenkins_test_report` | true | false | false | Solo consulta | Permitida |
+| `jenkins_views_list` | true | false | false | Solo consulta | Permitida |
 | `jira_issue_comments` | true | false | false | Solo consulta | Permitida |
 | `jira_issue_fulldetails` | true | false | false | Solo consulta | Permitida |
 | `jira_issue_get` | true | false | false | Solo consulta | Permitida |
@@ -395,6 +407,13 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `k8s_rollout_history` | true | false | false | Solo consulta | Permitida |
 | `kairo_findings_list` | true | false | false | Solo consulta | Permitida |
 | `kairo_pr_findings` | true | false | false | Solo consulta | Permitida |
+| `loki_index_stats` | true | false | false | Solo consulta | Permitida |
+| `loki_label_values` | true | false | false | Solo consulta | Permitida |
+| `loki_labels_list` | true | false | false | Solo consulta | Permitida |
+| `loki_query` | true | false | false | Solo consulta | Permitida |
+| `loki_query_range` | true | false | false | Solo consulta | Permitida |
+| `loki_series` | true | false | false | Solo consulta | Permitida |
+| `loki_status` | true | false | false | Solo consulta | Permitida |
 | `macro_cf_ecom_abuse_triage` | true | false | false | Solo consulta | Permitida |
 | `macro_cost_overview` | true | false | false | Solo consulta | Permitida |
 | `macro_digital_experience_overview` | true | false | false | Solo consulta | Permitida |
@@ -569,6 +588,16 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `sentry_sessions_by_release` | true | false | false | Solo consulta | Permitida |
 | `sentry_usage_breakdown` | true | false | false | Solo consulta | Permitida |
 | `sentry_usage_summary` | true | false | false | Solo consulta | Permitida |
+| `splunk_alerts_fired` | true | false | false | Solo consulta | Permitida |
+| `splunk_dashboard_get` | true | false | false | Solo consulta | Permitida |
+| `splunk_dashboards_list` | true | false | false | Solo consulta | Permitida |
+| `splunk_index_get` | true | false | false | Solo consulta | Permitida |
+| `splunk_indexes_list` | true | false | false | Solo consulta | Permitida |
+| `splunk_saved_search_get` | true | false | false | Solo consulta | Permitida |
+| `splunk_saved_searches_list` | true | false | false | Solo consulta | Permitida |
+| `splunk_search` | true | false | false | Solo consulta | Permitida |
+| `splunk_search_job_get` | true | false | false | Solo consulta | Permitida |
+| `splunk_status` | true | false | false | Solo consulta | Permitida |
 | `sq_analyses_latest` | true | false | false | Solo consulta | Permitida |
 | `sq_branches_list` | true | false | false | Solo consulta | Permitida |
 | `sq_duplications_show` | true | false | false | Solo consulta | Permitida |
@@ -604,6 +633,19 @@ Generada desde el catálogo MCP local completo. Las etiquetas visibles para Chat
 | `synthetics_summary_by_location` | true | false | false | Solo consulta | Permitida |
 | `system_update` | false | true | false | Sobrescribe, elimina o revoca estado privado | Bloqueada |
 | `tcp_connect` | true | false | false | Solo consulta | Permitida |
+| `tfc_assessment_result` | true | false | false | Solo consulta | Permitida |
+| `tfc_organizations_list` | true | false | false | Solo consulta | Permitida |
+| `tfc_policy_checks_list` | true | false | false | Solo consulta | Permitida |
+| `tfc_projects_list` | true | false | false | Solo consulta | Permitida |
+| `tfc_run_apply_log` | true | false | false | Solo consulta | Permitida |
+| `tfc_run_get` | true | false | false | Solo consulta | Permitida |
+| `tfc_run_plan_log` | true | false | false | Solo consulta | Permitida |
+| `tfc_runs_list` | true | false | false | Solo consulta | Permitida |
+| `tfc_state_versions_list` | true | false | false | Solo consulta | Permitida |
+| `tfc_status` | true | false | false | Solo consulta | Permitida |
+| `tfc_vars_list` | true | false | false | Solo consulta | Permitida |
+| `tfc_workspace_get` | true | false | false | Solo consulta | Permitida |
+| `tfc_workspaces_list` | true | false | false | Solo consulta | Permitida |
 | `traceroute` | true | false | false | Solo consulta | Permitida |
 | `trello_card_comments` | true | false | false | Solo consulta | Permitida |
 | `trello_card_fulldetails` | true | false | false | Solo consulta | Permitida |
