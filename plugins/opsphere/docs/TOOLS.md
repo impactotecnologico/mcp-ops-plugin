@@ -796,7 +796,7 @@ Read one dashboard definition, truncated. Read-only.
 
 ## Terraform Cloud
 
-Requires: `tfc.api_token`. Optional `tfc.organization`, `tfc.api_base_url` (default `https://app.terraform.io`) and `tfc.default_timeout_ms`. Distinct from `infra_tfvars_*` and from the public `terraform` slug.
+Requires: `tfc.api_token`. Optional `tfc.organization`, `tfc.api_base_url` (default `https://app.terraform.io`; set the tenant HTTPS origin for Terraform Enterprise) and `tfc.default_timeout_ms`. Distinct from `infra_tfvars_*` and from the public `terraform` slug.
 
 Read-only Terraform Cloud / HCP Terraform API. Variable values and state contents are not returned. Plan and apply logs are bounded and redacted. Module is **disabled by default** until enabled per workspace.
 
@@ -987,7 +987,7 @@ List artifact names without downloading bytes. Read-only. Enterprise/Custom.
 
 ## Loki
 
-Requires: `loki.base_url` (HTTPS origin). Optional `loki.tenant_id`, `loki.bearer_token`, `loki.basic_user` plus `loki.basic_password`, and `loki.default_timeout_ms`. Distinct from Grafana credentials (`grafana_*`).
+Requires: `loki.base_url` (HTTPS origin). Optional `loki.tenant_id`, `loki.default_timeout_ms`, and either `loki.bearer_token` (self-hosted bearer proxy) or `loki.basic_user` plus `loki.basic_password`. Grafana Cloud Logs uses basic auth: instance ID as `loki.basic_user` and a `logs:read` access-policy token as `loki.basic_password`. Distinct from Grafana credentials (`grafana_*`).
 
 Read-only Loki LogQL. Queries are bounded to a 6-hour window. Module is **disabled by default** until enabled per workspace.
 

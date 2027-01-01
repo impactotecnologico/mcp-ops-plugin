@@ -554,13 +554,14 @@ Each INT/TST/PRE/PRD Application has its **own** Application ID and restricted k
 
 **Setup steps**:
 
-1. Ask: "I need a Terraform Cloud API token. An organization name is optional."
-2. Direct the user to Terraform Cloud → User settings → Tokens.
-3. Call `ops_configure_integration`:
+1. Ask: "I need a Terraform Cloud API token. An organization name is optional. If you use Terraform Enterprise or a custom API origin, I also need that HTTPS origin."
+2. Direct the user to Terraform Cloud → User settings → Tokens. For Terraform Enterprise, collect the tenant HTTPS origin as `tfc.api_base_url`.
+3. Call `ops_configure_integration`. Omit `tfc.api_base_url` for HCP Terraform / Terraform Cloud (`https://app.terraform.io`). Include it for Terraform Enterprise:
    ```
    ops_configure_integration(provider: "tfc", credentials: {
      "tfc.api_token": "<token>",
-     "tfc.organization": "<optional-org>"
+     "tfc.organization": "<optional-org>",
+     "tfc.api_base_url": "https://tfe.example.com"
    })
    ```
 4. Call `ops_test_integration(provider: "tfc")` to verify.
@@ -568,7 +569,7 @@ Each INT/TST/PRE/PRD Application has its **own** Application ID and restricted k
 
 **Common issues**:
 
-- 401 → invalid or expired token.
+- 401 → invalid or expired token, or the request went to `https://app.terraform.io` while the token belongs to Terraform Enterprise. Set `tfc.api_base_url` to the tenant HTTPS origin.
 - Missing organization → pass `tfc.organization` or the `organization` argument.
 - Module disabled → enable the `tfc` module for the workspace in Web Admin before tools execute.
 
@@ -618,18 +619,26 @@ Each INT/TST/PRE/PRD Application has its **own** Application ID and restricted k
 |-----|----------|-------------|------------------|
 | `loki.base_url` | Yes | HTTPS origin of the Loki API | Loki or Grafana Cloud Logs endpoint |
 | `loki.tenant_id` | No | `X-Scope-OrgID` tenant | Required by multi-tenant Loki |
-| `loki.bearer_token` | Bearer path | Bearer token | Grafana Cloud access policy token, or equivalent |
-| `loki.basic_user` | Basic path | Basic auth user | Used with `loki.basic_password` |
-| `loki.basic_password` | Basic path | Basic auth password | Used with `loki.basic_user` |
+| `loki.bearer_token` | Bearer path | Bearer token | Self-hosted Loki behind a bearer-token proxy |
+| `loki.basic_user` | Basic path | Basic auth user | Grafana Cloud Logs instance ID, or a self-hosted basic user |
+| `loki.basic_password` | Basic path | Basic auth password | Grafana Cloud access-policy token with `logs:read`, or the matching basic password |
 | `loki.default_timeout_ms` | No | Request timeout | Optional |
 
-> **Read-only enforcement:** Opsphere runs bounded LogQL reads (6-hour window). Loki credentials are distinct from Grafana (`grafana_*`).
+> **Read-only enforcement:** Opsphere runs bounded LogQL reads (6-hour window). Loki credentials are distinct from Grafana (`grafana_*`). If `loki.bearer_token` is set, the gateway sends Bearer and ignores basic auth.
 
 **Setup steps**:
 
-1. Ask: "I need the Loki HTTPS origin. Tenant id and either a bearer token or basic auth are optional depending on the deployment."
-2. For Grafana Cloud Logs, direct the user to the stack details and an access policy token with logs read.
-3. Call `ops_configure_integration`:
+1. Ask: "I need the Loki HTTPS origin. Grafana Cloud Logs uses basic auth: the instance ID as user and an access-policy token as password. Self-hosted Loki may use a bearer token or basic auth. Tenant id is optional unless the deployment is multi-tenant."
+2. For Grafana Cloud Logs, direct the user to the stack details for the Logs instance ID and an access policy token with `logs:read`. Store those as `loki.basic_user` and `loki.basic_password`. Do not put the Grafana Cloud token in `loki.bearer_token`.
+3. Call `ops_configure_integration`. Grafana Cloud example:
+   ```
+   ops_configure_integration(provider: "loki", credentials: {
+     "loki.base_url": "https://logs-prod.example.grafana.net",
+     "loki.basic_user": "<logs-instance-id>",
+     "loki.basic_password": "<access-policy-token>"
+   })
+   ```
+   Self-hosted bearer example:
    ```
    ops_configure_integration(provider: "loki", credentials: {
      "loki.base_url": "https://logs.example.com",
@@ -642,7 +651,7 @@ Each INT/TST/PRE/PRD Application has its **own** Application ID and restricted k
 
 **Common issues**:
 
-- 401/403 → missing tenant header or invalid token.
+- 401/403 → missing tenant header, invalid credentials, or a Grafana Cloud token stored as `loki.bearer_token` instead of basic auth.
 - HTTP origin, localhost or a private IP → rejected; use a public HTTPS origin.
 - Module disabled → enable the `loki` module for the workspace in Web Admin before tools execute.
 - Do not reuse Grafana dashboard credentials unless they are the Loki API credentials for this origin.
