@@ -49,7 +49,11 @@ Tools can include the following once authenticated, entitled, and configured:
 | Deployments | Multi-stack (catalog) | **`deployment_status`** (preferred) — Vercel, CI, GitOps, S3+CloudFront, ECS from your configured sources |
 | Deployments | Vercel (direct) | `vercel_deploys_latest`, `vercel_project_status` — only when user asks Vercel-only or `deployment_status` gaps suggest it |
 | Deployments | Railway (direct) | `railway_projects_list`, `railway_project_status`, `railway_deployments_latest`, `railway_logs`, `railway_health_summary`, `railway_incident_diagnosis` — 17 read-only tools when Railway module is enabled |
-| Databases | Neon (paid) | `neon_projects_list`, `neon_project_overview`, `neon_branches_list`, `neon_schema_get`, `neon_operations_list` — 15 read-only tools when Neon module is enabled (Developer: 8 tools) |
+| Databases | Neon (paid) | `neon_projects_list`, `neon_project_overview`, `neon_branches_list`, `neon_schema_get`, `neon_operations_list` — 15 read-only tools when Neon module is enabled (Developer and Team: 8 tools) |
+| Logs | Splunk (Enterprise/Custom) | `splunk_status`, `splunk_indexes_list`, `splunk_search`, `splunk_alerts_fired` — 10 read-only tools when Splunk is enabled; Community/Developer/Team have no grants |
+| IaC | Terraform Cloud | `tfc_status`, `tfc_workspaces_list`, `tfc_runs_list`, `tfc_run_get`, `tfc_run_plan_log` — Team: 7 tools; Enterprise/Custom: 13 |
+| CI | Jenkins | `jenkins_status`, `jenkins_jobs_list`, `jenkins_builds_latest`, `jenkins_build_log`, `jenkins_queue_list` — Team: 7 tools; Enterprise/Custom: 12 |
+| Logs | Loki | `loki_status`, `loki_labels_list`, `loki_query`, `loki_query_range` — Team: 5 tools; Enterprise/Custom: 7 |
 | Source Control | GitHub Enterprise | `ghe_repo_summary`, `ghe_actions_latest` |
 | Source Control | Bitbucket | `bb_pipelines_latest`, `bb_pipeline_diagnose` |
 | CDN / DNS | Cloudflare | `cf_quick_status`, `cf_dns_records`, `cf_cache_purge_history`, `cf_cache_analytics`, `cf_cache_probe` |
@@ -167,6 +171,10 @@ If a tool returns an error about missing credentials or an unconfigured provider
    - `vercel_` → Vercel
    - `railway_` → Railway
    - `neon_` → Neon
+   - `splunk_` → Splunk
+   - `tfc_` → Terraform Cloud
+   - `jenkins_` → Jenkins
+   - `loki_` → Loki
    - `ghe_` → GitHub
    - `bb_` → Bitbucket
    - `gl_` → GitLab
@@ -381,6 +389,11 @@ Users might say things like:
 - "Overview of my Neon production project" — `neon_project_overview` when Neon is configured and module enabled
 - "Show failed Neon operations" — `neon_operations_list`
 - "Configure Neon" — triggers the `configure-integration` skill (Neon API key; optional org/project ids)
+- "Check Splunk status" — `splunk_status` when Splunk is configured, the module is enabled, and the plan includes Splunk
+- "List Terraform Cloud workspaces" — `tfc_workspaces_list` when Terraform Cloud is configured
+- "Show latest Jenkins builds" — `jenkins_builds_latest` when Jenkins is configured
+- "Query Loki for recent errors" — `loki_query` when Loki is configured
+- "Configure Splunk" / "Configure Terraform Cloud" / "Configure Jenkins" / "Configure Loki" — triggers the `configure-integration` skill
 - "¿Cuál fue el último despliegue?" / "What was the last deployment?" — **`deployment_status(scope=auto)`** first
 - "When did we last publish to production?" — **`deployment_status`**
 - "Search Datadog logs for errors in the last hour"

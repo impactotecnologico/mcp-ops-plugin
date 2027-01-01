@@ -609,7 +609,7 @@ Requires: `neon.api_key` (Neon API key with access to the target organization/pr
 
 Read-only integration with the Neon Control API (`https://console.neon.tech`). The gateway issues **GET requests only** to an allowlisted path set; endpoints that return passwords, connection URIs, JWKS, or email-provider secrets are not callable. Responses are sanitized (credential fields stripped; DDL and text redacted/truncated). Module is **disabled by default** until enabled per workspace.
 
-**Plan entitlements:** Developer — 8 tools (cap 300); Team/Enterprise — all 15. Community has the module catalog entries but no included tools until upgraded.
+**Plan entitlements:** Developer and Team — 8 tools. Enterprise/Custom — all 15. Community has the module catalog entries but no included tools until upgraded. Check the live `tools/list` for the active workspace.
 
 ### `neon_advisors_list`
 List Neon security and performance advisor issues (provider alpha API; needs the Data API). Read-only.
@@ -713,6 +713,332 @@ Read Neon Auth and Data API configuration of a branch, without secrets. Pass dat
 List Neon snapshots; pass branch_id to include its backup schedule. Read-only.
 
 **Example**: _"List snapshots and backup schedule for Neon branch main"_
+
+---
+
+## Splunk
+
+Requires: `splunk.base_url` (HTTPS origin). Authenticate with `splunk.api_token`, or with `splunk.username` plus `splunk.password`. Optional `splunk.app` (default `search`) and `splunk.default_timeout_ms`.
+
+Read-only Splunk REST integration. The gateway does **not** use HTTP Event Collector. Searches are bounded and limited to an allowlisted SPL set. Module is **disabled by default** until enabled per workspace.
+
+**Plan entitlements:** Enterprise/Custom only (10 tools). Community, Developer and Team have no Splunk grants. Check the live `tools/list`.
+
+### `splunk_status`
+Read Splunk server info and the current authentication context. Read-only.
+
+**Example**: _"Check Splunk status"_
+
+---
+
+### `splunk_indexes_list`
+List Splunk indexes without event payloads. Read-only.
+
+**Example**: _"List Splunk indexes"_
+
+---
+
+### `splunk_index_get`
+Read one Splunk index metadata. Read-only.
+
+**Example**: _"Show Splunk index main"_
+
+---
+
+### `splunk_search`
+Run a bounded read-only Splunk search. Read-only.
+
+**Example**: _"Search Splunk errors in the last 15 minutes"_
+
+---
+
+### `splunk_search_job_get`
+Read status of an existing Splunk search job. Read-only.
+
+**Example**: _"Show Splunk search job status"_
+
+---
+
+### `splunk_saved_searches_list`
+List saved searches without dispatching them. Read-only.
+
+**Example**: _"List Splunk saved searches"_
+
+---
+
+### `splunk_saved_search_get`
+Read one saved search definition without dispatch. Read-only.
+
+**Example**: _"Show Splunk saved search definition"_
+
+---
+
+### `splunk_alerts_fired`
+List recently fired Splunk alerts. Read-only.
+
+**Example**: _"List recently fired Splunk alerts"_
+
+---
+
+### `splunk_dashboards_list`
+List Splunk dashboards. Read-only.
+
+**Example**: _"List Splunk dashboards"_
+
+---
+
+### `splunk_dashboard_get`
+Read one dashboard definition, truncated. Read-only.
+
+**Example**: _"Show Splunk dashboard definition"_
+
+---
+
+## Terraform Cloud
+
+Requires: `tfc.api_token`. Optional `tfc.organization`, `tfc.api_base_url` (default `https://app.terraform.io`; set the tenant HTTPS origin for Terraform Enterprise) and `tfc.default_timeout_ms`. Distinct from `infra_tfvars_*` and from the public `terraform` slug.
+
+Read-only Terraform Cloud / HCP Terraform API. Variable values and state contents are not returned. Plan and apply logs are bounded and redacted. Module is **disabled by default** until enabled per workspace.
+
+**Plan entitlements:** Team — 7 tools (`tfc_status`, `tfc_organizations_list`, `tfc_workspaces_list`, `tfc_workspace_get`, `tfc_runs_list`, `tfc_run_get`, `tfc_run_plan_log`). Enterprise/Custom — all 13. Community and Developer have no TFC grants. Check the live `tools/list`.
+
+### `tfc_status`
+Check the Terraform Cloud token. Read-only.
+
+**Example**: _"Check Terraform Cloud status"_
+
+---
+
+### `tfc_organizations_list`
+List visible organizations. Read-only.
+
+**Example**: _"List Terraform Cloud organizations"_
+
+---
+
+### `tfc_workspaces_list`
+List workspaces in an organization. Read-only.
+
+**Example**: _"List Terraform Cloud workspaces"_
+
+---
+
+### `tfc_workspace_get`
+Read one workspace. Read-only.
+
+**Example**: _"Show Terraform Cloud workspace details"_
+
+---
+
+### `tfc_runs_list`
+List recent runs for a workspace. Read-only.
+
+**Example**: _"List recent Terraform Cloud runs"_
+
+---
+
+### `tfc_run_get`
+Read one run. Read-only.
+
+**Example**: _"Show Terraform Cloud run status"_
+
+---
+
+### `tfc_run_plan_log`
+Read a bounded redacted plan log. Read-only.
+
+**Example**: _"Show Terraform Cloud plan log"_
+
+---
+
+### `tfc_projects_list`
+List projects. Read-only. Enterprise/Custom.
+
+**Example**: _"List Terraform Cloud projects"_
+
+---
+
+### `tfc_vars_list`
+List variable metadata without values. Read-only. Enterprise/Custom.
+
+**Example**: _"List Terraform Cloud variable names"_
+
+---
+
+### `tfc_state_versions_list`
+List state version metadata without state contents. Read-only. Enterprise/Custom.
+
+**Example**: _"List Terraform Cloud state versions"_
+
+---
+
+### `tfc_policy_checks_list`
+List policy checks for a run. Read-only. Enterprise/Custom.
+
+**Example**: _"List Terraform Cloud policy checks"_
+
+---
+
+### `tfc_assessment_result`
+Read a drift assessment. Read-only. Enterprise/Custom.
+
+**Example**: _"Show Terraform Cloud drift assessment"_
+
+---
+
+### `tfc_run_apply_log`
+Read a bounded redacted apply log. Read-only. Enterprise/Custom.
+
+**Example**: _"Show Terraform Cloud apply log"_
+
+---
+
+## Jenkins
+
+Requires: `jenkins.base_url` (HTTPS origin), `jenkins.username` and `jenkins.api_token`. Optional `jenkins.default_timeout_ms`. Distinct from Jenkinsfile detection in `repo_pipeline_summary`.
+
+Read-only Jenkins API. Console logs are truncated and redacted. Artifact tools list names only. Module is **disabled by default** until enabled per workspace.
+
+**Plan entitlements:** Team — 7 tools (`jenkins_status`, `jenkins_jobs_list`, `jenkins_job_get`, `jenkins_builds_latest`, `jenkins_build_get`, `jenkins_build_log`, `jenkins_queue_list`). Enterprise/Custom — all 12. Community and Developer have no Jenkins grants. Check the live `tools/list`.
+
+### `jenkins_status`
+Read Jenkins controller status. Read-only.
+
+**Example**: _"Check Jenkins status"_
+
+---
+
+### `jenkins_jobs_list`
+List jobs with bounded depth. Read-only.
+
+**Example**: _"List Jenkins jobs"_
+
+---
+
+### `jenkins_job_get`
+Read one job summary. Read-only.
+
+**Example**: _"Show Jenkins job summary"_
+
+---
+
+### `jenkins_builds_latest`
+List recent builds for a job. Read-only.
+
+**Example**: _"Show latest Jenkins builds"_
+
+---
+
+### `jenkins_build_get`
+Read one build summary. Read-only.
+
+**Example**: _"Show Jenkins build details"_
+
+---
+
+### `jenkins_build_log`
+Read a truncated redacted console log. Read-only.
+
+**Example**: _"Show Jenkins build log"_
+
+---
+
+### `jenkins_queue_list`
+List queued Jenkins items. Read-only.
+
+**Example**: _"List Jenkins queue"_
+
+---
+
+### `jenkins_pipeline_diagnose`
+Correlate job, build, log and queue. Read-only. Enterprise/Custom.
+
+**Example**: _"Diagnose a failed Jenkins pipeline"_
+
+---
+
+### `jenkins_nodes_list`
+List Jenkins nodes. Read-only. Enterprise/Custom.
+
+**Example**: _"List Jenkins nodes"_
+
+---
+
+### `jenkins_views_list`
+List Jenkins views. Read-only. Enterprise/Custom.
+
+**Example**: _"List Jenkins views"_
+
+---
+
+### `jenkins_test_report`
+Read JUnit counts for a build. Read-only. Enterprise/Custom.
+
+**Example**: _"Show Jenkins test report"_
+
+---
+
+### `jenkins_artifacts_list`
+List artifact names without downloading bytes. Read-only. Enterprise/Custom.
+
+**Example**: _"List Jenkins artifact names"_
+
+---
+
+## Loki
+
+Requires: `loki.base_url` (HTTPS origin). Optional `loki.tenant_id`, `loki.default_timeout_ms`, and either `loki.bearer_token` (self-hosted bearer proxy) or `loki.basic_user` plus `loki.basic_password`. Grafana Cloud Logs uses basic auth: instance ID as `loki.basic_user` and a `logs:read` access-policy token as `loki.basic_password`. Distinct from Grafana credentials (`grafana_*`).
+
+Read-only Loki LogQL. Queries are bounded to a 6-hour window. Module is **disabled by default** until enabled per workspace.
+
+**Plan entitlements:** Team — 5 tools (`loki_status`, `loki_labels_list`, `loki_label_values`, `loki_query`, `loki_query_range`). Enterprise/Custom — all 7. Community and Developer have no Loki grants. Check the live `tools/list`.
+
+### `loki_status`
+Check Loki readiness. Read-only.
+
+**Example**: _"Check Loki status"_
+
+---
+
+### `loki_labels_list`
+List Loki label names. Read-only.
+
+**Example**: _"List Loki labels"_
+
+---
+
+### `loki_label_values`
+List values for one label. Read-only.
+
+**Example**: _"List Loki values for label app"_
+
+---
+
+### `loki_query`
+Run a bounded LogQL instant query. Read-only.
+
+**Example**: _"Query Loki for recent errors"_
+
+---
+
+### `loki_query_range`
+Run a bounded LogQL range query. Read-only.
+
+**Example**: _"Query Loki logs for the last hour"_
+
+---
+
+### `loki_series`
+List series for a bounded selector. Read-only. Enterprise/Custom.
+
+**Example**: _"List Loki series"_
+
+---
+
+### `loki_index_stats`
+Read index statistics for a bounded query. Read-only. Enterprise/Custom.
+
+**Example**: _"Show Loki index stats"_
 
 ---
 

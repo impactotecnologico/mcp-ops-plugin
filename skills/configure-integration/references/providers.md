@@ -501,6 +501,163 @@ Each INT/TST/PRE/PRD Application has its **own** Application ID and restricted k
 
 ---
 
+## Provider: Splunk
+
+**Required credentials**:
+
+| Key | Required | Description | Where to find it |
+|-----|----------|-------------|------------------|
+| `splunk.base_url` | Yes | HTTPS origin of the Splunk management API | Splunk Web URL, typically port 8089 for the REST API |
+| `splunk.api_token` | Token path | Splunk REST authentication token | Splunk → Settings → Tokens |
+| `splunk.username` | Basic path | Splunk username | Used with `splunk.password` when no token is available |
+| `splunk.password` | Basic path | Splunk password | Used with `splunk.username` |
+| `splunk.app` | No | App context (default `search`) | Optional |
+| `splunk.default_timeout_ms` | No | Request timeout | Optional |
+
+> **Read-only enforcement:** Opsphere uses Splunk REST only. It does not send events through HTTP Event Collector. Searches are bounded and limited to an allowlisted SPL set.
+
+**Setup steps**:
+
+1. Ask: "I need the HTTPS origin of your Splunk REST API, plus either a REST token or a username and password."
+2. Direct the user to Splunk → Settings → Tokens to create a REST token when that path is available.
+3. Call `ops_configure_integration`:
+   ```
+   ops_configure_integration(provider: "splunk", credentials: {
+     "splunk.base_url": "https://splunk.example.com:8089",
+     "splunk.api_token": "<token>"
+   })
+   ```
+4. Call `ops_test_integration(provider: "splunk")` to verify.
+5. On success: "Splunk is connected. Start with `splunk_status` or `splunk_indexes_list`. Splunk tools are Enterprise/Custom only; check the live `tools/list`."
+
+**Common issues**:
+
+- 401/403 → invalid token or insufficient REST capability.
+- HTTP origin, localhost or a private IP → rejected; use a public HTTPS origin.
+- Module disabled → enable the `splunk` module for the workspace in Web Admin before tools execute.
+- Plan restriction → Community, Developer and Team do not include Splunk tools.
+
+---
+
+## Provider: Terraform Cloud
+
+**Required credentials**:
+
+| Key | Required | Description | Where to find it |
+|-----|----------|-------------|------------------|
+| `tfc.api_token` | Yes | Terraform Cloud / HCP Terraform API token | User settings → Tokens, or a team/organization token |
+| `tfc.organization` | No | Default organization name | Optional shortcut when tools omit `organization` |
+| `tfc.api_base_url` | No | API origin (default `https://app.terraform.io`) | Use the tenant HTTPS origin for Terraform Enterprise |
+| `tfc.default_timeout_ms` | No | Request timeout | Optional |
+
+> **Read-only enforcement:** Opsphere lists organizations, workspaces, runs and redacted logs. Variable values and state contents are not returned. This is distinct from `infra_tfvars_*`.
+
+**Setup steps**:
+
+1. Ask: "I need a Terraform Cloud API token. An organization name is optional. If you use Terraform Enterprise or a custom API origin, I also need that HTTPS origin."
+2. Direct the user to Terraform Cloud → User settings → Tokens. For Terraform Enterprise, collect the tenant HTTPS origin as `tfc.api_base_url`.
+3. Call `ops_configure_integration`. Omit `tfc.api_base_url` for HCP Terraform / Terraform Cloud (`https://app.terraform.io`). Include it for Terraform Enterprise:
+   ```
+   ops_configure_integration(provider: "tfc", credentials: {
+     "tfc.api_token": "<token>",
+     "tfc.organization": "<optional-org>",
+     "tfc.api_base_url": "https://tfe.example.com"
+   })
+   ```
+4. Call `ops_test_integration(provider: "tfc")` to verify.
+5. On success: "Terraform Cloud is connected. Start with `tfc_status` or `tfc_workspaces_list`. Team includes 7 tools; Enterprise/Custom include the full catalog. Check the live `tools/list`."
+
+**Common issues**:
+
+- 401 → invalid or expired token, or the request went to `https://app.terraform.io` while the token belongs to Terraform Enterprise. Set `tfc.api_base_url` to the tenant HTTPS origin.
+- Missing organization → pass `tfc.organization` or the `organization` argument.
+- Module disabled → enable the `tfc` module for the workspace in Web Admin before tools execute.
+
+---
+
+## Provider: Jenkins
+
+**Required credentials**:
+
+| Key | Required | Description | Where to find it |
+|-----|----------|-------------|------------------|
+| `jenkins.base_url` | Yes | HTTPS origin of the Jenkins controller | Jenkins URL |
+| `jenkins.username` | Yes | Jenkins username | User that owns the API token |
+| `jenkins.api_token` | Yes | Jenkins API token | User → Configure → API Token |
+| `jenkins.default_timeout_ms` | No | Request timeout | Optional |
+
+> **Read-only enforcement:** Opsphere reads jobs, builds, queue and truncated redacted logs. It does not trigger builds. This is distinct from Jenkinsfile detection in `repo_pipeline_summary`.
+
+**Setup steps**:
+
+1. Ask: "I need the Jenkins HTTPS origin, username and API token."
+2. Direct the user to Jenkins → user menu → Configure → API Token.
+3. Call `ops_configure_integration`:
+   ```
+   ops_configure_integration(provider: "jenkins", credentials: {
+     "jenkins.base_url": "https://jenkins.example.com",
+     "jenkins.username": "<user>",
+     "jenkins.api_token": "<token>"
+   })
+   ```
+4. Call `ops_test_integration(provider: "jenkins")` to verify.
+5. On success: "Jenkins is connected. Start with `jenkins_status` or `jenkins_jobs_list`. Team includes 7 tools; Enterprise/Custom include the full catalog. Check the live `tools/list`."
+
+**Common issues**:
+
+- 401/403 → invalid username or API token.
+- HTTP origin, localhost or a private IP → rejected; use a public HTTPS origin.
+- Module disabled → enable the `jenkins` module for the workspace in Web Admin before tools execute.
+
+---
+
+## Provider: Loki
+
+**Required credentials**:
+
+| Key | Required | Description | Where to find it |
+|-----|----------|-------------|------------------|
+| `loki.base_url` | Yes | HTTPS origin of the Loki API | Loki or Grafana Cloud Logs endpoint |
+| `loki.tenant_id` | No | `X-Scope-OrgID` tenant | Required by multi-tenant Loki |
+| `loki.bearer_token` | Bearer path | Bearer token | Self-hosted Loki behind a bearer-token proxy |
+| `loki.basic_user` | Basic path | Basic auth user | Grafana Cloud Logs instance ID, or a self-hosted basic user |
+| `loki.basic_password` | Basic path | Basic auth password | Grafana Cloud access-policy token with `logs:read`, or the matching basic password |
+| `loki.default_timeout_ms` | No | Request timeout | Optional |
+
+> **Read-only enforcement:** Opsphere runs bounded LogQL reads (6-hour window). Loki credentials are distinct from Grafana (`grafana_*`). If `loki.bearer_token` is set, the gateway sends Bearer and ignores basic auth.
+
+**Setup steps**:
+
+1. Ask: "I need the Loki HTTPS origin. Grafana Cloud Logs uses basic auth: the instance ID as user and an access-policy token as password. Self-hosted Loki may use a bearer token or basic auth. Tenant id is optional unless the deployment is multi-tenant."
+2. For Grafana Cloud Logs, direct the user to the stack details for the Logs instance ID and an access policy token with `logs:read`. Store those as `loki.basic_user` and `loki.basic_password`. Do not put the Grafana Cloud token in `loki.bearer_token`.
+3. Call `ops_configure_integration`. Grafana Cloud example:
+   ```
+   ops_configure_integration(provider: "loki", credentials: {
+     "loki.base_url": "https://logs-prod.example.grafana.net",
+     "loki.basic_user": "<logs-instance-id>",
+     "loki.basic_password": "<access-policy-token>"
+   })
+   ```
+   Self-hosted bearer example:
+   ```
+   ops_configure_integration(provider: "loki", credentials: {
+     "loki.base_url": "https://logs.example.com",
+     "loki.tenant_id": "<optional-tenant>",
+     "loki.bearer_token": "<optional-token>"
+   })
+   ```
+4. Call `ops_test_integration(provider: "loki")` to verify.
+5. On success: "Loki is connected. Start with `loki_status` or `loki_labels_list`. Team includes 5 tools; Enterprise/Custom include series and index stats. Check the live `tools/list`."
+
+**Common issues**:
+
+- 401/403 → missing tenant header, invalid credentials, or a Grafana Cloud token stored as `loki.bearer_token` instead of basic auth.
+- HTTP origin, localhost or a private IP → rejected; use a public HTTPS origin.
+- Module disabled → enable the `loki` module for the workspace in Web Admin before tools execute.
+- Do not reuse Grafana dashboard credentials unless they are the Loki API credentials for this origin.
+
+---
+
 ## Provider: MongoDB Atlas
 
 **Required credentials** (use **one** auth path):
